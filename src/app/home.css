@@ -124,3 +124,6 @@
 @media (max-width:900px){.bh .bh-three{grid-template-columns:1fr}.bh .bh-three > li{padding-bottom:22px}}
 .bh .bh-three.up2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.bh .bh-three.up2{grid-template-columns:1fr}}
+.bh .bh-prose{display:grid;gap:20px}
+.bh .bh-prose .bh-lede{margin:0}
+.bh .bh-strap{margin:18px 0 28px;font-size:15px;opacity:.9}

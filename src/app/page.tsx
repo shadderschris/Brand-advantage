@@ -3,7 +3,7 @@ import { WORDMARK } from '@/generated/wordmark';
 
 export const metadata = {
   title: 'Brand Advantage by More & Other',
-  description: 'Brand Advantage reads your category and tells you where you have an edge, and what to do about it.',
+  description: 'Brand Advantage puts your advertising, your reviews and your rivals side by side, and shows what only you can claim.',
 };
 
 const CONTACT = 'https://www.moreandother.com/contact/';
@@ -14,29 +14,22 @@ const onLight = WORDMARK.replace(/style="[^"]*"/, 'style="--l:#3341FF;--r:#FF9CC
 const Mark = ({ svg }: { svg: string }) => <span dangerouslySetInnerHTML={{ __html: svg }} />;
 const Arrow = () => <span className="ar" aria-hidden="true">→</span>;
 
-const GIVES = [
-  ['A reason to be chosen', 'Where your advantage sits, in a paragraph the board can repeat.'],
-  ['Moves you can brief', 'Every finding ends in something specific to do.'],
-  ['Decisions you can defend', 'The evidence sits under every claim.'],
-];
 const STEPS = [
-  ['Brief', 'Name the brand, its competitors and the decision.'],
-  ['Evidence', 'Bring in what the brands say and what the market says back.'],
-  ['Compare', 'See where they overlap and where one stands apart.'],
-  ['Findings', 'Read the answer. Edit it, accept it or set it aside.'],
-  ['Plan', 'Turn accepted findings into briefs.'],
+  ['Brief', 'Say which brand, which rivals and what you need to decide.'],
+  ['Evidence', 'Paste in adverts, websites, reviews, press and search data.'],
+  ['Compare', 'Every source is tagged by what it claims, so you can see who says what.'],
+  ['Findings', 'A first read of where you stand. Edit it, accept it or bin it.'],
+  ['Plan', 'Accepted findings become briefs.'],
 ];
-const LAYERS = ['Advertising', 'Websites', 'Social', 'Reviews', 'Press', 'Search demand', 'Strategy and guidelines'];
 const SCHOOLS = [
-  ['var(--cobalt)', 'var(--cream)', 'Distinctiveness', 'Is it unmistakably yours?'],
-  ['var(--yellow)', 'var(--ink)', 'Meaningful difference', 'What can only you say?'],
-  ['var(--pink)', 'var(--ink)', 'Behavioural science', 'What makes choosing you easier?'],
-  ['var(--mint)', 'var(--ink)', 'Long and short', 'Are you building for later, or only for now?'],
+  ['var(--cobalt)', 'var(--cream)', 'Distinctiveness', 'Would people know it was you with the logo covered?'],
+  ['var(--yellow)', 'var(--ink)', 'Meaningful difference', 'What do you offer that nobody else does?'],
+  ['var(--pink)', 'var(--ink)', 'Behavioural science', 'What makes you the easy choice?'],
+  ['var(--mint)', 'var(--ink)', 'Long and short', 'Are you building for next year, or only this quarter?'],
 ];
 const CHECKS = [
-  ['Every quote is checked', 'If the words are not in the evidence, the finding is dropped.'],
-  ['No invented figures', 'Numbers come from the evidence or they do not appear.'],
-  ['A strategist decides', 'AI drafts. A person accepts, edits or sets aside.'],
+  ['Quotes are checked word for word', 'If the words are not in your evidence, the finding is dropped.'],
+  ['Figures come from the evidence', 'AI drafts the read. A strategist accepts, edits or bins it.'],
 ];
 
 export default function Home() {
@@ -54,8 +47,8 @@ export default function Home() {
           <div className="bh-hero">
             <div className="cols">
               <div>
-                <h1 className="bh-h1">Find the advantage your brand already{NB}has</h1>
-                <p className="bh-lede">Brand Advantage reads your category and tells you where you have an edge, and what to do about{NB}it.</p>
+                <h1 className="bh-h1">What do customers say about you that your advertising doesn’t?</h1>
+                <p className="bh-lede">Brand Advantage puts your advertising, your reviews and your rivals side by side, and shows you what only you can{NB}claim.</p>
                 <div className="bh-row cta">
                   <a className="bh-btn cream" href={CONTACT}>Request access <Arrow /></a>
                   <a className="bh-btn line" href="#how">See how it works</a>
@@ -78,20 +71,12 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="bh-band bh-cream">
-          <div className="bh-wrap">
-            <div className="bh-head"><h2 className="bh-h2">Where do you have an edge, and can you prove{NB}it?</h2></div>
-            <ul className="bh-rules bh-three">{GIVES.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
-          </div>
-        </section>
-
         <section className="bh-band bh-white">
           <div className="bh-wrap">
             <div className="bh-two">
               <div>
-                <p className="bh-kick">What you get</p>
-                <h2 className="bh-h2">Findings you can act{NB}on</h2>
-                <p className="bh-lede">Each one makes an argument, shows its evidence, and says what to do.</p>
+                <h2 className="bh-h2">One finding, start to{NB}finish</h2>
+                <p className="bh-lede">A claim, the evidence behind it, and what to do next.</p>
               </div>
               <article className="bh-finding" aria-label="An example finding, using a fictional brand">
                 <h3 className="bh-h3">Customers renew for the accountant, and the advertising leaves her{NB}out</h3>
@@ -107,21 +92,14 @@ export default function Home() {
 
         <section className="bh-band bh-ink on-dark" id="how">
           <div className="bh-wrap">
-            <div className="bh-head"><p className="bh-kick">How it works</p><h2 className="bh-h2">From a brief to a plan in five{NB}stages</h2></div>
+            <div className="bh-head"><h2 className="bh-h2">How it{NB}works</h2></div>
             <ol className="bh-rules bh-steps">{STEPS.map(([t, d], k) => <li key={t}><span className="num">{k + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
           </div>
         </section>
 
         <section className="bh-band bh-cream">
           <div className="bh-wrap">
-            <div className="bh-head"><p className="bh-kick">What it reads</p><h2 className="bh-h2">Seven kinds of evidence, read{NB}together</h2></div>
-            <ul className="bh-tags">{LAYERS.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-        </section>
-
-        <section className="bh-band bh-white">
-          <div className="bh-wrap">
-            <div className="bh-head"><p className="bh-kick">How it thinks</p><h2 className="bh-h2">Four schools of thought, and no house{NB}view</h2></div>
+            <div className="bh-head"><h2 className="bh-h2">Strategists disagree about what makes brands grow, so you get four{NB}readings</h2></div>
             <div className="bh-cards four" style={{ ['--n' as string]: 4 }}>
               {SCHOOLS.map(([bg, fg, name, q]) => <div className="bh-card" key={name}><p className="top" style={{ background: bg, color: fg }}>{name}</p><div className="body"><p className="bh-q">{q}</p></div></div>)}
             </div>
@@ -130,14 +108,14 @@ export default function Home() {
 
         <section className="bh-band bh-pink">
           <div className="bh-wrap">
-            <div className="bh-head"><p className="bh-kick">Why you can trust it</p><h2 className="bh-h2">AI does the reading, and every claim can be{NB}checked</h2></div>
-            <ul className="bh-rules bh-three">{CHECKS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+            <div className="bh-head"><h2 className="bh-h2">Checked before you see{NB}it</h2></div>
+            <ul className="bh-rules bh-three up2">{CHECKS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
           </div>
         </section>
 
         <section className="bh-band bh-cobalt on-dark">
           <div className="bh-wrap">
-            <h2 className="bh-h2">See what the evidence says about your{NB}brand</h2>
+            <h2 className="bh-h2">Find out what only you can{NB}claim</h2>
             <p className="bh-lede">In private beta. Access is by invitation.</p>
             <div className="bh-row" style={{ marginTop: 32 }}>
               <a className="bh-btn cream" href={CONTACT}>Request access <Arrow /></a>

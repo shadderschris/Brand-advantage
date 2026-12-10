@@ -122,3 +122,5 @@
 .bh .bh-hero .bh-lede{max-width:34ch}
 .bh .bh-panel .in > .bh-small{margin-top:2px}
 @media (max-width:900px){.bh .bh-three{grid-template-columns:1fr}.bh .bh-three > li{padding-bottom:22px}}
+.bh .bh-three.up2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.bh .bh-three.up2{grid-template-columns:1fr}}

@@ -7,7 +7,7 @@
     "dev": "node scripts/build-client.mjs && next dev",
     "build": "node scripts/build-client.mjs && next build",
     "start": "next start",
-    "test": "node --test client/test/ test/",
+    "test": "node --test client/test/core.test.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

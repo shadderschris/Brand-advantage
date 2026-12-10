@@ -73,6 +73,13 @@ revoke all on function public.ensure_workspace() from public, anon;
 grant execute on function public.is_member(uuid) to authenticated;
 grant execute on function public.ensure_workspace() to authenticated;
 
+-- Table access for signed-in users. Row-level security below decides which rows they can see.
+-- Anonymous visitors get nothing. Workspaces and memberships are written only by ensure_workspace().
+grant select on public.workspaces, public.workspace_members to authenticated;
+grant select, insert, update, delete on public.cases, public.case_sources to authenticated;
+grant select, insert on public.ai_usage to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 alter table public.workspaces enable row level security;
 alter table public.workspace_members enable row level security;
 alter table public.cases enable row level security;

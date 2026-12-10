@@ -75,8 +75,8 @@ export default function Home() {
           <div className="bh-wrap">
             <div className="bh-two">
               <div>
-                <h2 className="bh-h2">One finding, start to{NB}finish</h2>
-                <p className="bh-lede">A claim, the evidence behind it, and what to do next.</p>
+                <h2 className="bh-h2">Every finding has the same{NB}parts</h2>
+                <p className="bh-lede">A claim, the evidence for it, the move, and what would prove it wrong. This one is for a fictional brand.</p>
               </div>
               <article className="bh-finding" aria-label="An example finding, using a fictional brand">
                 <h3 className="bh-h3">Customers renew for the accountant, and the advertising leaves her{NB}out</h3>

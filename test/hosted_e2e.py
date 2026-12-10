@@ -6,7 +6,7 @@ async def main():
         b = await p.chromium.launch(); errs = []
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)))
-        await pg.goto(BASE + '/'); await pg.wait_for_selector('#open-demo'); await pg.wait_for_timeout(500)
+        await pg.goto(BASE + '/app'); await pg.wait_for_selector('#open-demo'); await pg.wait_for_timeout(500)
         print('save line:', await pg.inner_text('#save'))
         await pg.click('#new-inv'); await pg.fill('#f-name-subject', 'Acme'); await pg.dispatch_event('#f-name-subject', 'change')
         await pg.click('#tab-evidence')
@@ -27,7 +27,7 @@ async def main():
         print('bad id:', r.status)
         r = await ctx.request.post(f'{BASE}/api/ai', data=json.dumps({'input': 'hi'}), headers={'content-type': 'application/json', 'x-ba-request': '1'})
         print('ai without key:', r.status, (await r.json()).get('code'))
-        h = (await ctx.request.get(BASE + '/')).headers
+        h = (await ctx.request.get(BASE + '/app')).headers
         print('csp set:', 'nonce-' in h.get('content-security-policy', ''), '| frame:', h.get('x-frame-options'))
         print('ERRORS', errs); await b.close()
 asyncio.run(main())

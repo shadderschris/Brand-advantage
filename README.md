@@ -9,7 +9,8 @@ This repository is the hosted version. It is a private beta build and has not ha
 | Part | Where | What it does |
 | --- | --- | --- |
 | Client | `client/src` | The engine (`core.js`), the demo case (`fixture.js`) and the screens. Plain JavaScript, assembled into one page by `scripts/build-client.mjs`. |
-| Server | `src/app` | Next.js. Sends the page only to signed-in users, and provides the storage, AI and sign-in routes. |
+| Homepage | `src/app/page.tsx` | The public front page at `/`. |
+| Server | `src/app` | Next.js. Sends the app (at `/app`) only to signed-in users, and provides the storage, AI and sign-in routes. |
 | Browser adapter | `src/lib/shim.ts` | Connects the client's storage, AI and download hooks to this server. |
 | Database | `supabase/migrations` | Workspaces, cases, evidence and AI usage, with row-level security. |
 

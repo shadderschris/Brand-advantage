@@ -15,5 +15,5 @@ export async function GET(req: Request) {
   if (!res || res.error) return back('link');
   const { data } = await db.auth.getUser();
   if (!emailAllowed(data.user?.email)) { await db.auth.signOut(); return back('access'); }
-  return NextResponse.redirect(new URL('/', req.url));
+  return NextResponse.redirect(new URL('/app', req.url));
 }

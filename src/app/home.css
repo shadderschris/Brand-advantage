@@ -1,0 +1,113 @@
+/* Brand Advantage homepage. More & Other design system: one typeface, flat vivid fields, square corners, no gradients or shadows. */
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+.bh{--cobalt:#3341FF;--pink:#FF9CC2;--yellow:#FFC94A;--orange:#FF7B38;--mint:#A2E3C9;--green:#2FA46E;--violet:#3416D0;--ink:#16133A;--sub:#4A4766;--line:#E6DCCD;--cream:#FFF6EC;--white:#FFFFFF;
+  --gut:clamp(20px,2.4vw,32px);--pad:clamp(24px,2.6vw,36px);
+  background:var(--cream);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.bh *{box-sizing:border-box}
+.bh h1,.bh h2,.bh h3{margin:0;font-weight:800;text-wrap:balance}
+.bh p{margin:0;text-wrap:pretty}
+.bh ul,.bh ol{margin:0;padding:0;list-style:none}
+.bh a{color:inherit}
+.bh :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.bh .on-dark :focus-visible{outline-color:var(--yellow)}
+.bh-wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.bh-band{padding:clamp(72px,8vw,128px) 0}
+.bh-cobalt{background:var(--cobalt);color:var(--cream)}
+.bh-ink{background:var(--ink);color:var(--cream)}
+.bh-white{background:var(--white)}
+.bh-pink{background:var(--pink)}
+.bh-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* type */
+.bh .bh-kick{font-size:15px;line-height:1.4;font-weight:600;opacity:.8;margin-bottom:16px}
+.bh .bh-h1{font-size:clamp(42px,5.4vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:13ch}
+.bh .bh-h2{font-size:clamp(32px,3.7vw,56px);line-height:1.08;letter-spacing:-.025em;max-width:24ch}
+.bh .bh-h3{font-size:clamp(22px,2.2vw,32px);line-height:1.12;letter-spacing:-.02em}
+.bh .bh-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:54ch;margin-top:24px}
+.bh .bh-small{font-size:14px;line-height:1.5}
+.bh .bh-label{font-size:13px;line-height:1.3;font-weight:700}
+.bh .bh-sub{color:var(--sub)}
+.bh .bh-head{margin-bottom:clamp(36px,5vw,64px)}
+
+/* buttons */
+.bh .bh-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;font-size:17px;line-height:1.2;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.bh .bh-btn .ar{transition:transform .3s}
+.bh .bh-btn:hover .ar{transform:translateX(4px)}
+.bh .bh-btn.cream{background:var(--cream);color:var(--ink)}
+.bh .bh-btn.inkb{background:var(--ink);color:var(--cream)}
+.bh .bh-btn.line{border-color:currentColor;background:none}
+.bh .bh-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+@media (prefers-reduced-motion:reduce){.bh .bh-btn .ar{transition:none}}
+
+/* nav */
+.bh .bh-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.bh .bh-nav .mark{display:flex;align-items:center;gap:16px;text-decoration:none;line-height:0}
+.bh .bh-nav .mark svg{height:clamp(26px,3vw,36px);width:auto;display:block}
+.bh .bh-nav .prod{font-size:15px;font-weight:600;line-height:1.3;padding-left:16px;border-left:1px solid currentColor}
+.bh .bh-nav .in{font-size:17px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid currentColor}
+@media (max-width:520px){.bh .bh-nav .prod{display:none}}
+
+/* hero */
+.bh .bh-hero{padding:clamp(40px,5vw,72px) 0 clamp(72px,8vw,128px)}
+.bh .bh-hero .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.bh .bh-hero .cta{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:1100px){.bh .bh-hero .cols{grid-template-columns:1fr}}
+
+/* product panel: the app's own surface, shown with demonstration data */
+.bh .bh-panel{background:var(--cream);color:var(--ink);border:1px solid var(--line)}
+.bh .bh-panel .stamp{background:var(--pink);font-size:13px;font-weight:700;line-height:1.3;padding:9px clamp(16px,2vw,24px)}
+.bh .bh-panel .in{padding:clamp(16px,2vw,24px);display:grid;gap:14px}
+.bh .bh-panel .ans{background:var(--ink);color:var(--white);padding:clamp(18px,2vw,26px)}
+.bh .bh-panel .ans .bh-label{color:var(--cream);margin-bottom:10px}
+.bh .bh-panel .ans p.t{font-size:clamp(16px,1.45vw,19px);line-height:1.4;font-weight:600}
+.bh .bh-panel .f{background:var(--white);border:1px solid var(--line);padding:clamp(14px,1.6vw,20px);display:grid;gap:6px}
+.bh .bh-panel .f .n{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;font-size:14px;color:var(--cobalt)}
+.bh .bh-panel .f .chip{background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:2px 8px}
+.bh .bh-panel .f strong{font-size:clamp(16px,1.4vw,19px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+
+/* ruled lists and grids */
+.bh .bh-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gut)}
+.bh .bh-rules{border-top:2px solid currentColor}
+.bh .bh-rules > li{padding:22px 0;border-bottom:1px solid var(--line)}
+.bh-ink .bh-rules > li,.bh-cobalt .bh-rules > li{border-bottom-color:rgba(255,246,236,.28)}
+.bh-pink .bh-rules > li{border-bottom-color:rgba(22,19,58,.25)}
+.bh .bh-rules h3{font-size:clamp(19px,1.7vw,22px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.bh .bh-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media (max-width:900px){.bh .bh-grid2,.bh .bh-two{grid-template-columns:1fr}.bh .bh-grid2 .bh-rules + .bh-rules{border-top:0}}
+
+/* steps */
+.bh .bh-steps > li{display:grid;grid-template-columns:clamp(48px,6vw,88px) minmax(0,1fr) minmax(0,2fr);gap:8px var(--gut);align-items:baseline}
+.bh .bh-steps .num{font-size:clamp(22px,2.2vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--yellow)}
+.bh .bh-steps h3{margin:0}
+@media (max-width:800px){.bh .bh-steps > li{grid-template-columns:48px minmax(0,1fr)}.bh .bh-steps > li p{grid-column:2}}
+
+/* cards */
+.bh .bh-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gut)}
+.bh .bh-card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.bh .bh-cream .bh-card,.bh .bh-card.on-cream{background:var(--white)}
+.bh-white .bh-card{background:var(--cream)}
+.bh .bh-card .top{padding:14px var(--pad);font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
+.bh .bh-card .body{padding:var(--pad);display:grid;gap:14px;align-content:start;flex:1}
+.bh .bh-card .link{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;min-height:44px;display:inline-flex;align-items:center;justify-self:start;margin-top:auto}
+@media (max-width:1100px){.bh .bh-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.bh .bh-cards{grid-template-columns:1fr}}
+
+/* the anatomy of a finding */
+.bh .bh-finding{background:var(--white);border:1px solid var(--line);padding:var(--pad);display:grid;gap:22px}
+.bh .bh-finding .part{border-left:4px solid var(--line);padding:2px 0 2px 16px}
+.bh .bh-finding .part .bh-label{margin-bottom:6px}
+.bh .bh-finding .fact{border-color:var(--pink)}.bh .bh-finding .interp{border-color:var(--yellow)}.bh .bh-finding .act{border-color:var(--cobalt)}.bh .bh-finding .hyp{border-color:var(--mint)}.bh .bh-finding .counter{border-color:var(--orange)}
+.bh .bh-finding blockquote{margin:0;border-left:4px solid var(--pink);padding:2px 0 2px 16px}
+.bh .bh-finding .src{font-size:14px;color:var(--sub);margin-top:4px}
+.bh .bh-key > li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:14px;align-items:start}
+.bh .bh-key .sw{width:16px;height:16px;margin-top:6px}
+
+/* footer */
+.bh .bh-foot{padding:clamp(40px,5vw,64px) 0}
+.bh .bh-foot .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:flex-start}
+.bh .bh-foot svg{height:28px;width:auto;display:block}
+.bh .bh-foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.bh .bh-foot nav a{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.bh .bh-foot .note{max-width:62ch;opacity:.8;margin-top:20px}
+
+.bh .bh-cards.four .bh-h3{font-size:clamp(20px,1.7vw,24px);line-height:1.2}

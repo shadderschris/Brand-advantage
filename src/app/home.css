@@ -111,3 +111,14 @@
 .bh .bh-foot .note{max-width:62ch;opacity:.8;margin-top:20px}
 
 .bh .bh-cards.four .bh-h3{font-size:clamp(20px,1.7vw,24px);line-height:1.2}
+
+/* lighter page: three-up ruled lists, evidence tags, framework questions */
+.bh .bh-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gut);border-top:0}
+.bh .bh-three > li{border-top:2px solid currentColor;border-bottom:0;padding:22px 0 0}
+.bh .bh-tags{display:flex;flex-wrap:wrap;gap:12px}
+.bh .bh-tags > li{background:var(--white);border:1px solid var(--line);padding:14px 20px;font-size:clamp(18px,1.7vw,22px);font-weight:700;letter-spacing:-.01em}
+.bh .bh-q{font-size:clamp(19px,1.7vw,22px);line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.bh .bh-card .top{font-size:15px}
+.bh .bh-hero .bh-lede{max-width:34ch}
+.bh .bh-panel .in > .bh-small{margin-top:2px}
+@media (max-width:900px){.bh .bh-three{grid-template-columns:1fr}.bh .bh-three > li{padding-bottom:22px}}

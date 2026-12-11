@@ -2,13 +2,13 @@
 function sv(tag, a, text) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; return e; }
 function gridSvg(points, xLabel, yLabel, quads, title) {
   var s = sv('svg', { viewBox: '0 0 340 330', role: 'img', 'aria-label': title, class: 'grid' }), x0 = 44, y0 = 14, W = 280, H = 270;
-  s.append(sv('rect', { x: x0, y: y0, width: W, height: H, fill: '#fff', stroke: '#16133A', 'stroke-width': 1.5 }));
-  s.append(sv('line', { x1: x0 + W / 2, y1: y0, x2: x0 + W / 2, y2: y0 + H, stroke: '#E6DCCD', 'stroke-width': 1.5 })); s.append(sv('line', { x1: x0, y1: y0 + H / 2, x2: x0 + W, y2: y0 + H / 2, stroke: '#E6DCCD', 'stroke-width': 1.5 }));
-  if (quads) [[quads[0], x0 + 8, y0 + 16], [quads[1], x0 + W / 2 + 8, y0 + 16], [quads[2], x0 + 8, y0 + H - 8], [quads[3], x0 + W / 2 + 8, y0 + H - 8]].forEach(function (q) { s.append(sv('text', { x: q[1], y: q[2], 'font-size': 10.5, 'font-weight': 700, fill: '#4A4766' }, q[0])); });
-  [0, 50, 100].forEach(function (v) { s.append(sv('text', { x: x0 + W * v / 100, y: y0 + H + 14, 'font-size': 10, 'text-anchor': 'middle', fill: '#4A4766' }, v + '%')); s.append(sv('text', { x: x0 - 6, y: y0 + H - H * v / 100 + 3, 'font-size': 10, 'text-anchor': 'end', fill: '#4A4766' }, v + '%')); });
-  s.append(sv('text', { x: x0 + W / 2, y: y0 + H + 30, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#16133A' }, xLabel));
-  s.append(sv('text', { x: 12, y: y0 + H / 2, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#16133A', transform: 'rotate(-90 12 ' + (y0 + H / 2) + ')' }, yLabel));
-  points.forEach(function (p, k) { var cx = x0 + W * p.x / 100, cy = y0 + H - H * p.y / 100; s.append(sv('rect', { x: cx - 10, y: cy - 10, width: 20, height: 20, fill: '#3341FF' })); s.append(sv('text', { x: cx, y: cy + 4, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: '#FFF6EC' }, k + 1)); });
+  s.append(sv('rect', { x: x0, y: y0, width: W, height: H, fill: '#fff', stroke: '#19172A', 'stroke-width': 1.5 }));
+  s.append(sv('line', { x1: x0 + W / 2, y1: y0, x2: x0 + W / 2, y2: y0 + H, stroke: '#DCCFB8', 'stroke-width': 1.5 })); s.append(sv('line', { x1: x0, y1: y0 + H / 2, x2: x0 + W, y2: y0 + H / 2, stroke: '#DCCFB8', 'stroke-width': 1.5 }));
+  if (quads) [[quads[0], x0 + 8, y0 + 16], [quads[1], x0 + W / 2 + 8, y0 + 16], [quads[2], x0 + 8, y0 + H - 8], [quads[3], x0 + W / 2 + 8, y0 + H - 8]].forEach(function (q) { s.append(sv('text', { x: q[1], y: q[2], 'font-size': 10.5, 'font-weight': 500, fill: '#4E4A5E' }, q[0])); });
+  [0, 50, 100].forEach(function (v) { s.append(sv('text', { x: x0 + W * v / 100, y: y0 + H + 14, 'font-size': 10, 'text-anchor': 'middle', fill: '#4E4A5E' }, v + '%')); s.append(sv('text', { x: x0 - 6, y: y0 + H - H * v / 100 + 3, 'font-size': 10, 'text-anchor': 'end', fill: '#4E4A5E' }, v + '%')); });
+  s.append(sv('text', { x: x0 + W / 2, y: y0 + H + 30, 'font-size': 11, 'font-weight': 500, 'text-anchor': 'middle', fill: '#19172A' }, xLabel));
+  s.append(sv('text', { x: 12, y: y0 + H / 2, 'font-size': 11, 'font-weight': 500, 'text-anchor': 'middle', fill: '#19172A', transform: 'rotate(-90 12 ' + (y0 + H / 2) + ')' }, yLabel));
+  points.forEach(function (p, k) { var cx = x0 + W * p.x / 100, cy = y0 + H - H * p.y / 100; s.append(sv('rect', { x: cx - 10, y: cy - 10, width: 20, height: 20, fill: '#1D2CC4' })); s.append(sv('text', { x: cx, y: cy + 4, 'font-size': 11, 'font-weight': 500, 'text-anchor': 'middle', fill: '#EFE6D6' }, k + 1)); });
   return s;
 }
 function nN(m) { return m.N ? m.n + '/' + m.N : 'n/a'; }

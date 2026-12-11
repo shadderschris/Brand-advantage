@@ -359,7 +359,7 @@ function blocksMd(B) {
   }).join('\n\n') + '\n';
 }
 function blocksHtml(B, title) {
-  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#16133A;max-width:820px;margin:40px auto;padding:0 24px}h1{font-size:34px;line-height:1.1}h2{font-size:23px;margin-top:40px;padding-top:12px;border-top:2px solid #16133A}h3{font-size:18px;margin-top:26px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 16px}th,td{text-align:left;padding:7px 9px;border-top:1px solid #E6DCCD;vertical-align:top}thead th{border-top:2px solid #16133A}.lab{font-weight:700;font-size:13px;margin:14px 0 2px}.stamp{display:inline-block;background:#FF9CC2;padding:4px 10px;font-weight:700;font-size:13px}</style></head><body>' +
+  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#19172A;max-width:820px;margin:40px auto;padding:0 24px}h1{font-size:34px;line-height:1.1}h2{font-size:23px;margin-top:40px;padding-top:12px;border-top:2px solid #19172A}h3{font-size:18px;margin-top:26px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 16px}th,td{text-align:left;padding:7px 9px;border-top:1px solid #DCCFB8;vertical-align:top}thead th{border-top:2px solid #19172A}.lab{font-weight:500;font-size:13px;margin:14px 0 2px}.stamp{display:inline-block;background:#F0A7A1;padding:4px 10px;font-weight:500;font-size:13px}</style></head><body>' +
     B.map(function (b) {
       if (b.k === 'table') return '<table><thead><tr>' + b.head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
       if (b.k === 'lab' || b.k === 'stamp') return '<p class="' + b.k + '">' + esc(b.t) + '</p>';
@@ -404,7 +404,7 @@ function viewPlan(i) {
         btn('Source register CSV', function () { var t = B.filter(function (b) { return b.k === 'table' && b.head[0] === 'ID'; })[0]; download(slug + '-source-register.csv', csv([t.head].concat(t.rows))); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-src' }),
         btn('Theme table CSV', function () { download(slug + '-themes.csv', csv(themeRows())); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-themes' })),
       h('p', { class: 'small sub' }, (S.dl ? '' : 'Saving files is not available in this view. ') + 'The HTML export opens in Word and prints to PDF. Native Word and PDF export are not built yet.' + (i.demo ? ' Demonstration exports carry the fictional-data label.' : ''))),
-    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile', style: 'display:inline-block;padding:0' }, M_SVG('#3341FF', '#FF9CC2', '#3416D0')), blocksDom(B))));
+    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile', style: 'display:inline-block;padding:0' }, M_SVG('#1D2CC4', '#F0A7A1', '#1D2CC4')), blocksDom(B))));
 }
 
 /* ---------- method ---------- */
@@ -445,7 +445,7 @@ function render() {
   document.getElementById('demo').hidden = !(i && i.demo && !home);
   if (home) add(root, [viewHome()]);
   else if (S.view === 'overview') {
-    add(root, [h('header', { class: 'case on-dark' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link small', id: 'back-all', style: 'margin-bottom:14px', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'tile' }, M_SVG('#3341FF', '#FF9CC2', '#3416D0')))),
+    add(root, [h('header', { class: 'case on-dark' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link small', id: 'back-all', style: 'margin-bottom:14px', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'tile' }, M_SVG('#1D2CC4', '#F0A7A1', '#1D2CC4')))),
       h('main', { class: 'band' }, h('div', { class: 'wrap' }, viewOverview(i)))]);
   } else {
     var J = journey(i);

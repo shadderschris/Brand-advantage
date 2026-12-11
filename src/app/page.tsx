@@ -119,7 +119,7 @@ export default function Home() {
           <a href="https://www.moreandother.com" aria-label="More & Other"><img src="/brand/wordmark-on-cobalt.svg" alt="More &amp; Other" /></a>
           <nav aria-label="Footer"><a href="/app">Sign in</a><a href={CONTACT}>Request access</a><a href="https://www.moreandother.com">moreandother.com</a></nav>
         </div>
-        <p className="note">Examples use a fictional brand. Brand Advantage reads public signals and does not measure what buyers think. © 2026 More &amp; Other Studio Ltd.</p>
+        <div className="legal"><p>Examples use a fictional brand. Brand Advantage reads public signals and does not measure what buyers think.</p><p className="copy">© 2026 More &amp; Other Studio Ltd</p></div>
       </footer>
     </div>
   );

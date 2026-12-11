@@ -75,11 +75,13 @@
 .bm .s-persimmon .lede{margin-top:18px}
 
 /* footer */
-.bm-foot{color:var(--mo-bone);max-width:calc(var(--mo-grid) + 2 * var(--mo-pad));margin:0 auto;padding:clamp(56px,6vw,88px) var(--mo-pad) 48px}
+.bm-foot{color:var(--mo-bone);max-width:calc(var(--mo-grid) + 2 * var(--mo-pad));margin:0 auto;padding:clamp(48px,5vw,72px) var(--mo-pad) 40px}
 .bm-foot .cols{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--mo-rule-on-cobalt)}
 .bm-foot img{height:30px;width:auto;display:block}
 .bm-foot nav{display:flex;gap:26px;flex-wrap:wrap;font-size:15.5px}
-.bm-foot .note{margin-top:20px;font-size:14px;opacity:.8;max-width:62ch}
+.bm-foot .legal{margin-top:24px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px;flex-wrap:wrap;font-size:14px;line-height:1.5}
+.bm-foot .legal p{margin:0;opacity:.8}
+.bm-foot .legal .copy{white-space:nowrap}
 
 @media (max-width:900px){
   .bm-hero{grid-template-columns:minmax(0,1fr)}
@@ -92,6 +94,7 @@
 }
 @media (max-width:600px){
   .bm-top .logo img,.bm-foot img{height:26px}
+  .bm-foot nav{gap:8px 20px;font-size:14.5px}
   .bm-top nav{gap:16px}
   .bm .cards{grid-template-columns:minmax(0,1fr)}
 }

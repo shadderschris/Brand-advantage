@@ -1,0 +1,107 @@
+/* More & Other: Card identity design tokens
+   Taken from the live site stylesheet (www.moreandother.com, site.css, build b1c27f9, 11 Dec 2026).
+   Fonts: Epilogue variable (SIL Open Font Licence), self-hosted. Put Epilogue.woff2 and Epilogue-Italic.woff2 in /fonts/
+   or change the two urls below. Weights used: 400 and 500 only. */
+
+@font-face{font-family:'Epilogue';src:url(/fonts/Epilogue.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  /* ---- colour: the table, the papers, the ink ---- */
+  --mo-cobalt:#1D2CC4;      /* the table: page grounds, headers, footer, nav once scrolled */
+  --mo-bone:#EFE6D6;        /* paper; type on cobalt */
+  --mo-paper:#F6F1E7;       /* paper white: the default sheet */
+  --mo-white:#FFFFFF;       /* inputs, key-figure cards, the plain fourth piece */
+  --mo-saffron:#F2B233;     /* paper; primary button on cobalt; innovation */
+  --mo-rose:#F0A7A1;        /* paper; behaviour */
+  --mo-persimmon:#E8613A;   /* the small triangle: what a combination makes possible. Never body text */
+  --mo-kraft:#CDB89A;       /* growth */
+  --mo-pine:#2F5D50;        /* intelligence */
+  --mo-ink:#19172A;         /* all type on papers */
+  --mo-sub:#4E4A5E;         /* secondary text on light papers */
+  --mo-line:#DCCFB8;        /* card frames on paper */
+  --mo-rule:rgba(22,19,58,.18);          /* 1px rules on papers */
+  --mo-rule-strong:var(--mo-ink);        /* 1.5 to 2px rules: disclosures, table heads */
+  --mo-rule-on-cobalt:rgba(239,230,214,.35);
+  --mo-rule-footer:#3A3570;
+
+  /* ---- discipline code ---- */
+  --mo-brand:var(--mo-cobalt);        /* shows as bone when it sits on the cobalt table */
+  --mo-behaviour:var(--mo-rose);
+  --mo-innovation:var(--mo-saffron);
+  --mo-growth:var(--mo-kraft);
+  --mo-intelligence:var(--mo-pine);
+  --mo-possible:var(--mo-persimmon);  /* piece 3, always */
+
+  /* ---- type ---- */
+  --mo-font:'Epilogue',system-ui,sans-serif;
+  --mo-w-regular:400;
+  --mo-w-medium:500;                  /* the heaviest weight in the system */
+  --mo-fs-hero:clamp(52px,8.4vw,150px);     /* home headline; lh .96, tracking -.04em */
+  --mo-fs-h1:clamp(36px,4.6vw,70px);        /* page headline; lh 1.05, tracking -.032em, max 3 lines */
+  --mo-fs-h1-article:clamp(36px,3.9vw,60px);
+  --mo-fs-h2:clamp(30px,3.2vw,48px);        /* section head; lh 1.1, tracking -.025em, max 22ch */
+  --mo-fs-h3l:clamp(22px,2.1vw,28px);       /* card and product titles; lh 1.08 */
+  --mo-fs-h3:clamp(20px,1.8vw,24px);        /* list and item titles; lh 1.15 */
+  --mo-fs-h3s:clamp(17px,1.4vw,19px);       /* questions, compact titles; lh 1.3 */
+  --mo-fs-lede:clamp(17px,1.35vw,20px);     /* standfirst; lh 1.5, 40em measure */
+  --mo-fs-body:17.5px;                       /* lh 1.6 */
+  --mo-fs-list:16px;                         /* body inside lists; lh 1.55 */
+  --mo-fs-small:15px;
+  --mo-fs-label:13px;                        /* small labels; 500, tracking .01em */
+  --mo-fs-kicker:12.5px;                     /* section label; 500, uppercase, tracking .1em, 75% opacity */
+  --mo-fs-num:clamp(22px,2vw,28px);          /* numbers; cobalt on light, tabular */
+  --mo-fs-button:17px;
+  --mo-lh-body:1.6;
+  --mo-lh-tight:1.15;
+
+  /* ---- space and grid ---- */
+  --mo-grid:1240px;                          /* content width */
+  --mo-pad:max(5vw,20px);                    /* page gutter */
+  --mo-section-y:clamp(84px,9vw,140px);      /* sheet padding, top and bottom */
+  --mo-sheet-inset:clamp(10px,2vw,28px);     /* gap between sheet and screen edge */
+  --mo-sheet-overlap:-30px;                  /* each sheet overlaps the one above (-16px under 600px) */
+  --mo-gap-s:16px;
+  --mo-gap-m:clamp(16px,2vw,28px);
+  --mo-gap-l:clamp(32px,4vw,56px);
+  --mo-gap-xl:clamp(48px,6vw,104px);
+
+  /* ---- the cut corner (never rounded) ---- */
+  --mo-cut:clamp(48px,6.4vw,96px);           /* sheets; 36px under 600px. The cut drops 0.875 x its width */
+  --mo-cut-panel:56px;                       /* chapter bands, form sheet */
+  --mo-cut-card:40px;                        /* key figures, call-outs */
+  --mo-cut-small:36px;                       /* question cards */
+  --mo-cut-thumb:16px;                       /* portraits and thumbnails */
+  --mo-radius:3px;                           /* buttons only */
+
+  /* ---- shadow: cobalt-tinted, cast down ---- */
+  --mo-shadow-sheet:drop-shadow(0 22px 34px rgba(4,8,70,.36));
+  --mo-shadow-piece:drop-shadow(0 16px 20px rgba(4,8,70,.34));
+  --mo-shadow-cover:drop-shadow(0 16px 24px rgba(4,8,70,.30));
+  --mo-shadow-form:drop-shadow(0 18px 30px rgba(4,8,70,.35));
+  --mo-shadow-small:drop-shadow(0 10px 14px rgba(4,8,70,.24));
+
+  /* ---- motion ---- */
+  --mo-dur:.7s;
+  --mo-dur-fast:.2s;
+  --mo-ease:cubic-bezier(.2,.7,.2,1);        /* general */
+  --mo-ease-settle:cubic-bezier(.16,1,.3,1); /* headlines and pieces settling */
+  --mo-ease-lift:cubic-bezier(.2,.9,.1,1);   /* cover lift on hover */
+  --mo-ease-hinge:cubic-bezier(.65,0,.35,1); /* the board turning on its hinges (ease in-out cubic) */
+}
+
+/* ---- helpers ---- */
+.mo-cut{clip-path:polygon(0 0,calc(100% - var(--c,var(--mo-cut))) 0,100% calc(var(--c,var(--mo-cut)) * .875),100% 100%,0 100%)}
+.mo-cut-left{clip-path:polygon(var(--c,var(--mo-cut)) 0,100% 0,100% 100%,0 100%,0 calc(var(--c,var(--mo-cut)) * .875))}
+.mo-sheet{position:relative;margin:0 var(--mo-sheet-inset);filter:var(--mo-shadow-sheet)}
+.mo-sheet+.mo-sheet{margin-top:var(--mo-sheet-overlap)}
+.mo-sheet>section{padding:var(--mo-section-y) var(--mo-pad);clip-path:polygon(0 0,calc(100% - var(--mo-cut)) 0,100% calc(var(--mo-cut) * .875),100% 100%,0 100%)}
+@media (max-width:600px){:root{--mo-cut:36px;--mo-sheet-inset:6px;--mo-sheet-overlap:-16px}}
+
+.mo-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:var(--mo-radius);font:500 var(--mo-fs-button)/1 var(--mo-font);text-decoration:none;cursor:pointer;background:var(--mo-ink);color:var(--mo-bone);transition:background-color var(--mo-dur-fast) var(--mo-ease),color var(--mo-dur-fast) var(--mo-ease)}
+.mo-btn:hover,.mo-btn:focus-visible{background:var(--mo-cobalt);color:#fff}
+.mo-on-cobalt .mo-btn{background:var(--mo-saffron);color:var(--mo-ink)}
+.mo-on-cobalt .mo-btn:hover,.mo-on-cobalt .mo-btn:focus-visible{background:var(--mo-bone);color:var(--mo-ink)}
+.mo-btn.mo-line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.mo-btn.mo-line:hover,.mo-btn.mo-line:focus-visible{background:var(--mo-bone);color:var(--mo-ink);box-shadow:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}

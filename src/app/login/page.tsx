@@ -2,7 +2,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 
 import './login.css';
-import { WORDMARK } from '@/generated/wordmark';
 
 const CONTACT = 'https://www.moreandother.com/contact/';
 const NOTES: Record<string, string> = {
@@ -24,31 +23,30 @@ export default function Login() {
     setState('idle');
   }
   return (
-    <div className="bl">
-      <aside className="side on-dark">
-        <a className="mark" href="/" aria-label="Brand Advantage by More & Other, home">
-          <span dangerouslySetInnerHTML={{ __html: WORDMARK }} /><span className="prod">Brand Advantage</span>
-        </a>
-        <h2>How much of an advantage is your brand?</h2>
+    <div className="bl mo-on-cobalt">
+      <header className="top">
+        <a href="/" aria-label="Brand Advantage by More & Other, home"><img src="/brand/wordmark-on-cobalt.svg" alt="More &amp; Other" /></a>
         <a className="back" href="/">Back to the homepage</a>
-      </aside>
-      <main className="main">
-        <div className="box">
-          <h1>Sign in to Brand Advantage</h1>
-          {state === 'sent' ? (
-            <p role="status" className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p>
-          ) : (
-            <>
-              <p className="lede">We will email you a link. There is no password.</p>
-              <form onSubmit={send}>
-                <label htmlFor="email">Work email</label>
-                <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <button type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
-              </form>
-            </>
-          )}
-          {note ? <p role="alert" className="note">{note}</p> : null}
-          <p className="small">Brand Advantage is in private beta. <a href={CONTACT}>Request access</a></p>
+      </header>
+      <main className="stage">
+        <div className="sheet">
+          <div className="form">
+            <h1>Sign in to Brand Advantage</h1>
+            {state === 'sent' ? (
+              <p role="status" className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p>
+            ) : (
+              <>
+                <p className="lede">We will email you a link. There is no password.</p>
+                <form onSubmit={send}>
+                  <label htmlFor="email">Work email</label>
+                  <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <button className="mo-btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
+                </form>
+              </>
+            )}
+            {note ? <p role="alert" className="note">{note}</p> : null}
+            <p className="small">Brand Advantage is in private beta. <a href={CONTACT}>Request access</a></p>
+          </div>
         </div>
       </main>
     </div>

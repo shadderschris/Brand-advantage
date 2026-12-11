@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import './tokens.css';
 
-export const metadata = { title: 'Brand Advantage', robots: { index: false, follow: false } };
+export const metadata = { title: 'Brand Advantage', robots: { index: false, follow: false }, icons: { icon: '/brand/favicon.svg' } };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

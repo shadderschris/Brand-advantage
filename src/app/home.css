@@ -95,6 +95,16 @@
 @media (max-width:600px){
   .bm-top .logo img,.bm-foot img{height:26px}
   .bm-foot nav{gap:8px 20px;font-size:14.5px}
+  .bm-top{padding:16px var(--mo-pad);gap:12px}
   .bm-top nav{gap:16px}
+  .bm-top .plain,.bm-top .mo-btn{white-space:nowrap}
+  .bm-top .mo-btn{min-height:40px;padding:0 14px;font-size:15px}
+  .bm-hero{padding:28px var(--mo-pad) 56px;gap:40px}
+  .bm-hero .lede{font-size:17px;margin-top:20px}
+  .bm .row{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .bm .row .mo-btn{width:100%;justify-content:center;text-align:center}
+  .bm-hero .board{max-width:260px;justify-self:center}
   .bm .cards{grid-template-columns:minmax(0,1fr)}
 }
+
+@media (max-width:400px){.bm-top .mo-btn{display:none}}

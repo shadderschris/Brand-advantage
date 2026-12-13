@@ -108,3 +108,14 @@
 }
 
 @media (max-width:400px){.bm-top .mo-btn{display:none}}
+
+/* motion: the board turns once; headline words rise 0.22em; sheets arrive 14px; cards lift on hover. Nothing loops. */
+.bm-hero h1 .w{display:inline-block;opacity:0;transform:translateY(.22em);animation:bm-rise 1.1s var(--mo-ease-settle) forwards}
+@keyframes bm-rise{to{opacity:1;transform:none}}
+.bm .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--mo-ease),transform .7s var(--mo-ease)}
+.bm .rv.rv-in{opacity:1;transform:none}
+.bm .cards>*{transition:transform .5s var(--mo-ease-lift),filter .5s var(--mo-ease-lift)}
+.bm .cards>*:hover{transform:translateY(-5px)}
+.bm .mo-btn{transition:background-color .2s var(--mo-ease),color .2s var(--mo-ease),transform .2s var(--mo-ease)}
+.bm .mo-btn:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){.bm-hero h1 .w{opacity:1;transform:none;animation:none}.bm .rv{opacity:1;transform:none}}

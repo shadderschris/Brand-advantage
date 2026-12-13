@@ -1,6 +1,11 @@
 /* ---------- journey: five stages, one next step ---------- */
 var STEPS = [['brief', 'Brief'], ['evidence', 'Evidence'], ['compare', 'Compare'], ['findings', 'Findings'], ['plan', 'Plan']];
 var STEP_HELP = { brief: 'The decision and who you are compared with', evidence: 'Collect it, code it, check what is missing', compare: 'See how the category looks and sounds', findings: 'Decide what the patterns mean', plan: 'Interventions, briefs and the plan to export' };
+function hingeBoard(i, J) {
+  var done = STEPS.filter(function (s) { return J[s[0]].s === 'done'; }).length, to = done / STEPS.length;
+  S.hinge = S.hinge || {}; var from = S.hinge[i.id] === undefined ? 0 : S.hinge[i.id]; S.hinge[i.id] = to;
+  return hingeSvg(from, to, plural(done, 'stage') + ' of ' + STEPS.length + ' complete');
+}
 function journey(i) {
   var all = S.src[i.id] || [], uniq = all.filter(C.unique), unc = uniq.filter(function (s) { return !C.coded(s); }).length;
   var comps = i.brands.filter(function (b) { return b.role === 'direct' && b.approved !== false && b.name; }).length, ok = i.manifest.approved;
@@ -445,7 +450,7 @@ function render() {
   document.getElementById('demo').hidden = !(i && i.demo && !home);
   if (home) add(root, [viewHome()]);
   else if (S.view === 'overview') {
-    add(root, [h('header', { class: 'case on-dark' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link small', id: 'back-all', style: 'margin-bottom:14px', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'tile' }, M_SVG('#1D2CC4', '#F0A7A1', '#1D2CC4')))),
+    add(root, [h('header', { class: 'case on-dark' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link small', id: 'back-all', style: 'margin-bottom:14px', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'hingebox' }, hingeBoard(i, journey(i))))),
       h('main', { class: 'band' }, h('div', { class: 'wrap' }, viewOverview(i)))]);
   } else {
     var J = journey(i);

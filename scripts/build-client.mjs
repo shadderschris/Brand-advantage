@@ -7,7 +7,7 @@ const r = (n) => readFileSync(join(root, 'client/src', n), 'utf8');
 const font = 'data:font/woff2;base64,' + readFileSync(join(root, 'client/fonts/Epilogue.woff2')).toString('base64');
 const css = r('style.css').replace('__FONT__', font);
 const wm = r('wordmark.svg').replace('height="44"', 'role="img"');
-const js = r('core.js') + '\n' + r('fixture.js') + '\n(function(){\n"use strict";\n' + ['app1.js', 'app2.js', 'app3.js', 'app4.js', 'app5.js'].map(r).join('\n') + '\n})();\n';
+const js = r('core.js') + '\n' + r('fixture.js') + '\n(function(){\n"use strict";\n' + ['hinge.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'app5.js'].map(r).join('\n') + '\n})();\n';
 if (/<\/script/i.test(js)) throw new Error('client script contains a closing script tag');
 // Function replacements so "$" sequences in the source are never treated as patterns.
 const html = r('shell.html').replace('__CSS__', () => css).replace('__WORDMARK__', () => wm).replace('__JS__', () => js);

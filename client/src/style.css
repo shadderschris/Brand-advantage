@@ -254,3 +254,17 @@ dialog{box-shadow:none;border-left:6px solid var(--cobalt)}
 .card{box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:600px){.answer{--c:36px}}
 .card.flat{background:var(--paper)}
+
+/* progress is the board closing; the view rises 8px as it arrives; everything else is a .2s colour change */
+.hingebox{width:clamp(88px,10vw,132px);flex:none;align-self:center;justify-self:end;filter:drop-shadow(0 10px 14px rgba(4,8,70,.4))}
+.hingebox svg{display:block;width:100%;height:auto}
+main.band{animation:view-in .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes view-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast{animation:view-in .25s cubic-bezier(.2,.7,.2,1) both}
+.grid2>.card,.stack>.card{animation:view-in .4s cubic-bezier(.2,.7,.2,1) both}
+.grid2>.card:nth-child(2){animation-delay:.06s}.grid2>.card:nth-child(3){animation-delay:.12s}.grid2>.card:nth-child(4){animation-delay:.18s}
+.steplist li{animation:view-in .4s cubic-bezier(.2,.7,.2,1) both}
+.steplist li:nth-child(2){animation-delay:.05s}.steplist li:nth-child(3){animation-delay:.1s}.steplist li:nth-child(4){animation-delay:.15s}.steplist li:nth-child(5){animation-delay:.2s}
+.b .arr,.b svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}.b:hover .arr,.b:hover svg{transform:translateX(3px)}
+.card.hov,button.readrow{transition:transform .3s cubic-bezier(.2,.9,.1,1)}button.readrow:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){main.band,.toast,.grid2>.card,.stack>.card,.steplist li{animation:none}}

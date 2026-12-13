@@ -1,4 +1,6 @@
 import './home.css';
+import Hinge from './Hinge';
+import Reveal from './Reveal';
 
 export const metadata = {
   title: 'Brand Advantage by More & Other',
@@ -43,7 +45,7 @@ export default function Home() {
 
       <div className="bm-hero mo-on-cobalt">
         <div>
-          <h1>How much of an advantage is your brand?</h1>
+          <h1 aria-label="How much of an advantage is your brand?">{'How much of an advantage is your brand?'.split(' ').map((w, i) => <span key={i} aria-hidden="true"><span className="w" style={{ animationDelay: (i * 70) + 'ms' }}>{w}</span>{' '}</span>)}</h1>
           <p className="lede">Brand Advantage is a competitive intelligence platform developed by More &amp; Other. Understand where your brand stands, what sets it apart and where there are opportunities to strengthen its position.</p>
           <p className="strap">Grounded in marketing science. Built for commercial decisions.</p>
           <div className="row">
@@ -51,11 +53,11 @@ export default function Home() {
             <a className="mo-btn mo-line" href="#how">Explore the platform</a>
           </div>
         </div>
-        <img className="board" src="/brand/board-open.svg" alt="" />
+        <Hinge className="board" />
       </div>
 
       <main id="main" className="bm-sheets">
-        <div className="mo-sheet"><section className="s-paper">
+        <div className="mo-sheet" data-rv><section className="s-paper">
           <div className="in two">
             <h2>Discover what you might be missing</h2>
             <div className="prose">
@@ -65,7 +67,7 @@ export default function Home() {
           </div>
         </section></div>
 
-        <div className="mo-sheet l"><section className="s-bone">
+        <div className="mo-sheet l" data-rv><section className="s-bone">
           <div className="in two">
             <div className="prose">
               <h2>From intelligence to opportunity</h2>
@@ -83,14 +85,14 @@ export default function Home() {
           </div>
         </section></div>
 
-        <div className="mo-sheet"><section className="s-saffron" id="how">
+        <div className="mo-sheet" data-rv><section className="s-saffron" id="how">
           <div className="in">
             <h2>How it works</h2>
             <ol className="steps">{STEPS.map(([t, d], k) => <li key={t}><span className="num">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
           </div>
         </section></div>
 
-        <div className="mo-sheet l"><section className="s-paper">
+        <div className="mo-sheet l" data-rv><section className="s-paper">
           <div className="in">
             <h2>Built on decades of marketing science</h2>
             <p className="lede wide">There are different schools of thought about what makes brands successful. Brand Advantage draws on four established strategic perspectives to develop a more complete picture of your competitive position.</p>
@@ -98,14 +100,14 @@ export default function Home() {
           </div>
         </section></div>
 
-        <div className="mo-sheet"><section className="s-rose">
+        <div className="mo-sheet" data-rv><section className="s-rose">
           <div className="in">
             <h2>Intelligence you can interrogate</h2>
             <ul className="checks">{CHECKS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
           </div>
         </section></div>
 
-        <div className="mo-sheet l"><section className="s-persimmon">
+        <div className="mo-sheet l" data-rv><section className="s-persimmon">
           <div className="in">
             <h2>Discover where your next advantage could come from</h2>
             <p className="lede">Brand Advantage is currently in private beta. Register your interest to explore the platform.</p>
@@ -114,6 +116,7 @@ export default function Home() {
         </section></div>
       </main>
 
+      <Reveal />
       <footer className="bm-foot">
         <div className="cols">
           <a href="https://www.moreandother.com" aria-label="More & Other"><img src="/brand/wordmark-on-cobalt.svg" alt="More &amp; Other" /></a>

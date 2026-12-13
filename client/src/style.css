@@ -230,3 +230,27 @@ input[type=text],input[type=date],input[type=url],input[type=number],select,text
 .toast{border-radius:3px}
 dialog{box-shadow:none;border-left:6px solid var(--cobalt)}
 @media (max-width:600px){.card,.doc,.answer,.readrow{--c:24px}}
+
+/* The Range (13 Dec 2026): product screens use the Seam family. Hairlines on white and paper, status as words with one marker, one persimmon state, one cobalt band. */
+.subtabs{border-bottom:1px solid var(--line)}
+.subtabs button{border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--sub);transition:color .2s}
+.subtabs button:hover{color:var(--ink)}
+.subtabs button[aria-pressed="true"]{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+.steps ol button{border-bottom-width:2px}
+.steps ol button[aria-current]{border-color:var(--ink)}
+.steps [aria-current] .no{background:var(--ink);color:var(--cream)}
+.chip.ok,.chip.warn,.chip.bad{background:none;box-shadow:none;padding-left:0;padding-right:0;color:var(--ink);gap:8px}
+.chip.ok::before,.chip.warn::before,.chip.bad::before{content:"";flex:none;width:10px;height:10px}
+.chip.ok::before{background:var(--mint)}
+.chip.warn::before,.chip.bad::before{background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%)}
+.chip.ok{color:var(--ink)}
+.answer{background:var(--cobalt);color:var(--cream);--c:56px}
+.answer p.big{color:var(--cream)}
+.answer .b{background:var(--yellow);color:var(--ink)}
+.answer .b:hover{background:var(--cream);color:var(--ink)}
+.answer .b.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--cream)}
+.answer .b.line:hover{background:var(--cream);color:var(--ink)}
+.answer a,.answer button.link{color:var(--cream)}
+.card{box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:600px){.answer{--c:36px}}
+.card.flat{background:var(--paper)}

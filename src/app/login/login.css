@@ -2,7 +2,7 @@
 .bl{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--mo-cobalt);color:var(--mo-bone);font:400 var(--mo-fs-body)/var(--mo-lh-body) var(--mo-font);-webkit-font-smoothing:antialiased}
 .bl *{box-sizing:border-box;min-width:0}
 .bl h1,.bl p{margin:0}
-.bl .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--mo-pad)}
+.bl .top{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;max-width:calc(var(--mo-grid) + 2 * var(--mo-pad));margin:0 auto;padding:22px var(--mo-pad)}
 .bl .top img{height:30px;width:auto;display:block}
 .bl .back{font-size:15.5px;color:var(--mo-bone);text-decoration:none}
 .bl .back:hover{text-decoration:underline;text-underline-offset:6px}
@@ -25,3 +25,10 @@
 .bl .small{margin-top:28px;font-size:var(--mo-fs-small);color:var(--mo-sub)}
 .bl .small a{color:var(--mo-ink);text-decoration:underline;text-underline-offset:.22em}
 @media (max-width:600px){.bl .top img{height:26px}.bl .form{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 32px,100% 100%,0 100%)}}
+
+/* same movement as the homepage: the sheet settles in once; buttons change colour in .2s */
+.bl .sheet{animation:bl-in .8s var(--mo-ease-settle) both}
+@keyframes bl-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bl .mo-btn{transition:background-color .2s var(--mo-ease),color .2s var(--mo-ease)}
+@media (prefers-reduced-motion:reduce){.bl .sheet{animation:none}}
+@media (max-width:600px){.bl .top{padding:16px var(--mo-pad)}}

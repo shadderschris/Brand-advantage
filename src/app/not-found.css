@@ -1,0 +1,17 @@
+/* Page not found: same header, hero and sheet as the home page, with the board missing one piece. */
+.nf-hero{align-items:end}
+.nf-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:18px!important}
+.nf-board{width:100%;max-width:380px;height:auto;justify-self:end;overflow:visible;filter:var(--mo-shadow-piece)}
+.nf-gap{fill:none;stroke:var(--mo-persimmon);stroke-width:1.6;stroke-dasharray:6 6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.nf-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin-top:clamp(28px,3vw,44px)!important}
+.nf-routes a{display:grid;gap:10px;padding:18px 0 22px;border-top:1.5px solid var(--mo-ink);text-decoration:none;height:100%;align-content:start}
+.nf-ty{font-size:14px}
+.nf-h{font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+.nf-more{font-size:15px;margin-top:6px}
+.nf-routes a:hover .nf-more{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:900px){
+  .nf-hero{grid-template-columns:1fr!important}
+  .nf-board{justify-self:start;max-width:220px;margin-bottom:-40px}
+  .nf-routes{grid-template-columns:1fr}
+  .bm-hero.nf-hero .row{flex-direction:column;align-items:flex-start}
+}

@@ -31,7 +31,7 @@ function viewOverview(i) {
       return h('li', { class: st.s + (next ? ' next' : '') }, h('button', { type: 'button', id: 'step-' + s[0], onclick: function () { go(s[0]); } },
         h('span', { class: 'no', 'aria-hidden': 'true' }, st.s === 'done' ? '✓' : k + 1),
         h('span', { class: 'what' }, h('strong', null, s[1]), h('span', { class: 'small sub' }, STEP_HELP[s[0]]), h('span', { class: 'small' }, st.t)),
-        next ? h('span', { class: 'b s', 'aria-hidden': 'true' }, 'Continue →') : chip(STATE_LABEL[st.s], st.s === 'done' ? 'ok' : '')));
+        next ? h('span', { class: 'b s', 'aria-hidden': 'true' }, 'Continue') : chip(STATE_LABEL[st.s], st.s === 'done' ? 'ok' : '')));
     }))),
     h('p', { class: 'small sub' }, h('button', { type: 'button', class: 'link', onclick: function () { go('method'); } }, 'How the numbers are made'), ' · codebook, thresholds, what is not built yet and the audit trail.'));
 }
@@ -189,7 +189,7 @@ function findingDetail(f, list) {
   return h('div', { class: 'stack' },
     h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { type: 'button', class: 'link', id: 'back-findings', onclick: function () { openFinding(null); } }, '← All findings'), h('span', { class: 'small sub' }, 'Finding ' + (k + 1) + ' of ' + list.length)),
     h('article', { class: 'card stack' },
-      h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(f.engine), fStatus(f), f.draftedBy === 'claude' && f.status === 'proposed' ? chip('Draft by Claude: edit it', 'warn') : null), h('h2', { class: 'h2' }, f.title)),
+      h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(f.engine), fStatus(f), f.draftedBy === 'claude' && f.status === 'proposed' ? chip('AI draft: edit it', 'warn') : null), h('h2', { class: 'h2' }, f.title)),
       f.stale ? h('p', { class: 'note warn small' }, 'The numbers behind this changed after you accepted it. Read it again, then re-accept or set it aside.') : null,
       f.gone ? h('p', { class: 'note warn small' }, 'On the current evidence this pattern no longer meets the thresholds. It is kept for the record and left out of the plan.') : null,
       h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '1. What the evidence shows'),
@@ -203,7 +203,7 @@ function findingDetail(f, list) {
         h('div', { class: 'claim adv' }, h('p', { class: 'label' }, 'Advantage: ' + C.ADVANTAGE[C.advantageOf(f)].label), h('p', { class: 'small' }, C.ADVANTAGE[C.advantageOf(f)].text)),
         readingsBlock(f),
         h('div', { class: 'claim interp' }, field('Your interpretation', f, 'interpretation', { id: f.id, area: true, rows: 4, ph: 'What might this mean for the business?' })),
-        S.ai && f.status !== 'rejected' ? h('div', null, btn('Ask Claude for a draft to edit', function () { draftFinding(f); }, { s: true, line: true, id: 'draft-' + f.id })) : null,
+        S.ai && f.status !== 'rejected' ? h('div', null, btn('Draft this with AI, then edit', function () { draftFinding(f); }, { s: true, line: true, id: 'draft-' + f.id })) : null,
         h('details', { open: !!f.hypothesis }, h('summary', null, 'Add a hypothesis, or edit the title and limits'), h('div', { class: 'stack tight', style: 'margin-top:8px' },
           h('div', { class: 'claim hyp' }, field('Hypothesis: untested until real buyers respond', f, 'hypothesis', { id: f.id, area: true, rows: 2 })),
           field('Limits and counterevidence', f, 'counter', { id: f.id, area: true, rows: 3 }), field('Title', f, 'title', { id: f.id, after: function () { f.titleEdited = true; save(); } })))),
@@ -266,11 +266,11 @@ function ivDetail(v) {
   return h('div', { class: 'stack' },
     h('div', null, h('button', { type: 'button', class: 'link', id: 'back-iv', onclick: function () { S.ui.iv = null; render.viewChanged = true; render(); } }, '← All interventions')),
     h('article', { class: 'card stack' },
-      h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(PRIORITY[v.priority]), v.signedOff ? chip('Signed off', 'ok') : chip('Not signed off', 'warn'), v.draftedBy === 'claude' && !v.signedOff ? chip('Draft by Claude: edit it', 'warn') : null),
+      h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(PRIORITY[v.priority]), v.signedOff ? chip('Signed off', 'ok') : chip('Not signed off', 'warn'), v.draftedBy === 'claude' && !v.signedOff ? chip('AI draft: edit it', 'warn') : null),
         field('What is the intervention, in a line?', v, 'title', { id: v.id, after: function () { save(); } }),
         h('p', { class: 'small sub' }, 'Rests on ' + fs.map(function (f) { return f.id + ' ' + f.title; }).join('; ') + '.'),
         broken ? h('p', { class: 'note warn small' }, 'A finding this rests on is no longer accepted, or its evidence changed. Review it before signing off.') : null,
-        S.ai ? h('div', null, btn('Draft every section with Claude', function () { draftIntervention(v); }, { s: true, line: true, id: 'draftiv-' + v.id })) : null),
+        S.ai ? h('div', null, btn('Draft every section with AI', function () { draftIntervention(v); }, { s: true, line: true, id: 'draftiv-' + v.id })) : null),
       h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '1. Why it matters'), h('div', { class: 'form' },
         F('The discovery', 'discovery'), F('Commercial significance: what it could affect, and why', 'significance'), F('The choice the brand would be making', 'opportunity'), F('How it is meant to work (a hypothesis until tested)', 'mechanism', { rows: 2 }))),
       h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '2. What to do'), h('div', { class: 'claim act' }, h('div', { class: 'form' }, F('What to protect, change, stop, develop or investigate, and where', 'intervention'))),
@@ -349,7 +349,7 @@ function reportBlocks(i) {
 var ROUTES = { reinforce: 'Reinforce: existing assets are underused', refine: 'Refine: the problem is execution', reposition: 'Reposition: associations or proposition need investigating', reinvent: 'Reinvent: a fundamental strategic change merits investigation', none: 'No change recommended on this evidence' };
 function blocksDom(B) {
   return B.map(function (b) {
-    if (b.k === 'table') return h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, b.head.map(function (x) { return h('th', { scope: 'col' }, x); }))), h('tbody', null, b.rows.map(function (r) { return h('tr', null, r.map(function (x) { return h('td', null, x); })); }))));
+    if (b.k === 'table') return h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, b.head.map(function (x) { return h('th', { scope: 'col' }, x); }))), h('tbody', null, b.rows.map(function (r) { return h('tr', null, r.map(function (x) { return h('td', /^[\w-]{1,12}$/.test(String(x)) ? { class: 'nw' } : null, x); })); }))));
     if (b.k === 'stamp') return h('p', { class: 'stamp' }, b.t);
     if (b.k === 'lab') return h('p', { class: 'lab' }, b.t);
     return h(b.k, null, b.t);
@@ -364,7 +364,7 @@ function blocksMd(B) {
   }).join('\n\n') + '\n';
 }
 function blocksHtml(B, title) {
-  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#19172A;max-width:820px;margin:40px auto;padding:0 24px}h1{font-size:34px;line-height:1.1}h2{font-size:23px;margin-top:40px;padding-top:12px;border-top:2px solid #19172A}h3{font-size:18px;margin-top:26px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 16px}th,td{text-align:left;padding:7px 9px;border-top:1px solid #DCCFB8;vertical-align:top}thead th{border-top:2px solid #19172A}.lab{font-weight:500;font-size:13px;margin:14px 0 2px}.stamp{display:inline-block;background:#F0A7A1;padding:4px 10px;font-weight:500;font-size:13px}</style></head><body>' +
+  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:16px/1.55 Epilogue,system-ui,sans-serif;color:#19172A;max-width:820px;margin:40px auto;padding:0 24px}h1{font-size:38px;line-height:1.05;font-weight:500;letter-spacing:-.035em}h2{font-weight:500;letter-spacing:-.025em;font-size:25px;margin-top:40px;padding-top:12px;border-top:2px solid #19172A}h3{font-size:18px;margin-top:26px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 16px}th,td{text-align:left;padding:7px 9px;border-top:1px solid #B9B8BF;vertical-align:top}thead th{border-top:2px solid #19172A}.lab{font-weight:600;font-size:14px;margin:14px 0 2px}.stamp{display:inline-block;background:#F0A7A1;padding:4px 10px;font-weight:500;font-size:13px}</style></head><body>' +
     B.map(function (b) {
       if (b.k === 'table') return '<table><thead><tr>' + b.head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
       if (b.k === 'lab' || b.k === 'stamp') return '<p class="' + b.k + '">' + esc(b.t) + '</p>';
@@ -390,11 +390,11 @@ function viewPlan(i) {
   var themeRows = function () { var all = sources(), cols = [subject()].concat(directs()); return [['Theme', 'Dimension'].concat(cols.map(function (b) { return b.name + ' n'; }), cols.map(function (b) { return b.name + ' N'; }))].concat(book().map(function (t) { var m = cols.map(function (b) { return C.prevalence(all, t, { brandId: b.id, types: C.EXPRESSED }); }); return [t.name, C.DIMS[t.dim]].concat(m.map(function (x) { return x.n; }), m.map(function (x) { return x.N; })); })); };
   if ((S.ui.planTab || 'iv') === 'plan') return h('div', { class: 'stack' },
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Executive diagnosis'),
-      i.plan.diagnosisBy === 'claude' ? h('p', null, chip('Drafted by Claude: edit before approving', 'warn')) : null,
+      i.plan.diagnosisBy === 'claude' ? h('p', null, chip('Drafted by AI: edit before approving', 'warn')) : null,
       field('The objective, the three or four findings that matter, the recommendation, the decisions requested', i.plan, 'diagnosis', { id: 'plan', area: true, rows: 7, after: function () { i.plan.diagnosisBy = ''; touch(); } }),
       i.decisionType === 'rebrand' ? field('Rebrand route', i.plan, 'route', { id: 'plan', options: Object.assign({ '': 'Not decided' }, ROUTES), after: touch, hint: 'recommend against unnecessary change where the evidence points that way' }) : null,
       field('Caveats and unresolved evidence gaps', i.plan, 'caveats', { id: 'plan', area: true, rows: 3, after: touch }),
-      S.ai ? h('div', null, btn('Draft the diagnosis with Claude', draftDiagnosis, { s: true, line: true, disabled: !acc.length, id: 'draft-diag' })) : null),
+      S.ai ? h('div', null, btn('Draft the diagnosis with AI', draftDiagnosis, { s: true, line: true, disabled: !acc.length, id: 'draft-diag' })) : null),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Investment roadmap'), i.plan.actions.length ? h('div', { class: 'rows' }, i.plan.actions.map(action)) : h('p', { class: 'small sub' }, 'No actions yet.'),
       h('div', null, btn('Add an action', function () { i.plan.actions.push({ id: uid('act'), horizon: '30', text: '', owner: '', budget: '' }); touch(); render(); }, { s: true, line: true, id: 'add-action' }))));
   return h('div', { class: 'stack' },
@@ -409,23 +409,23 @@ function viewPlan(i) {
         btn('Source register CSV', function () { var t = B.filter(function (b) { return b.k === 'table' && b.head[0] === 'ID'; })[0]; download(slug + '-source-register.csv', csv([t.head].concat(t.rows))); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-src' }),
         btn('Theme table CSV', function () { download(slug + '-themes.csv', csv(themeRows())); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-themes' })),
       h('p', { class: 'small sub' }, (S.dl ? '' : 'Saving files is not available in this view. ') + 'The HTML export opens in Word and prints to PDF. Native Word and PDF export are not built yet.' + (i.demo ? ' Demonstration exports carry the fictional-data label.' : ''))),
-    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile', style: 'display:inline-block;padding:0' }, M_SVG('#1D2CC4', '#F0A7A1', '#1D2CC4')), blocksDom(B))));
+    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile' }, hingeSvg(1, 1, 'More & Other')), blocksDom(B))));
 }
 
 /* ---------- method ---------- */
 function viewMethod(i) {
   var c = i.cfg || (i.cfg = {}), view = cfg(), N = { name: '', dim: 'functional', kind: 'objective', on: 'text', def: '', hints: '' };
   var num = function (label, key, hint) { var o = { v: view[key] }; return field(label, o, 'v', { id: key, type: 'number', step: key === 'minAssets' || key === 'minBrandAssets' || key === 'rareMinN' || key === 'reviewMinN' ? 1 : 0.05, min: 0, hint: hint, after: function () { if (isFinite(o.v) && o.v >= 0) { c[key] = o.v; log('Threshold changed', key + ' = ' + o.v); C.dedup(sources(), cfg()); save(); } } }); };
-  var connectors = [['Client uploads: text, PDF text layer, images', 'Working', ''], ['Pasted text and CSV import of manual captures', 'Working', ''], ['Websites', 'Not available', 'This page cannot reach other sites. Manual capture only.'], ['Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library', 'Manual only', 'Capture by hand and import. No API connection.'], ['Google Trends and Search Console exports', 'Not built', ''], ['PowerPoint, Word, video frames, audio, OCR', 'Not built', 'These files are recorded as not analysed.'], ['Image and text embeddings, visual similarity', 'Not built', 'Resemblance is lexical and verbal only.'], ['Teams, client reviewers, tenant isolation, billing', 'Not built', 'Cases are private to one Claude account.'], ['Monitoring and review of proposed work', 'Not built', 'Baselines and report versions are recorded ready for it.']];
+  var connectors = [['Client uploads: text, PDF text layer, images', 'Working', ''], ['Pasted text and CSV import of manual captures', 'Working', ''], ['Websites', 'Not available', 'This page cannot reach other sites. Manual capture only.'], ['Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library', 'Manual only', 'Capture by hand and import. No API connection.'], ['Google Trends and Search Console exports', 'Not built', ''], ['PowerPoint, Word, video frames, audio, OCR', 'Not built', 'These files are recorded as not analysed.'], ['Image and text embeddings, visual similarity', 'Not built', 'Resemblance is lexical and verbal only.'], ['Teams, client reviewers, tenant isolation, billing', 'Not built', 'Cases are private to one account.'], ['Monitoring and review of proposed work', 'Not built', 'Baselines and report versions are recorded ready for it.']];
   return h('div', { class: 'stack' },
-    head('Reference', 'How the numbers are made', 'Proposed methodology, not a validated product. Every threshold here is a pilot default to be tested against real cases.'),
+    head('Reference', 'How the numbers are made', 'Every threshold is a starting point. Change any of them to suit the category, and the change is recorded in the audit trail.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Working thresholds'),
       h('div', { class: 'form' }, num('Smallest denominator for a finding', 'minAssets', 'assets'), num('Assets a brand needs to be compared', 'minBrandAssets', 'assets'), num('Convention: subject share at least', 'sharedSubject', '0 to 1'), num('Convention: competitor presence at least', 'sharedPresence', '0 to 1'), num('Rare: competitor presence at most', 'rarePresenceMax', '0 to 1'), num('Review gap: share of reviews at least', 'reviewShare', '0 to 1'), num('Review gap and drift: own assets at most', 'expressedMax', '0 to 1'), num('Proof gap: unsupported share at least', 'proofGap', '0 to 1'), num('Close-pair lexical similarity', 'simThreshold', '0 to 1'), num('Variant: shared wording at least', 'nearDup', '0 to 1')),
       h('p', { class: 'small sub' }, 'Changing a threshold changes which patterns are proposed. Run the analysis again afterwards; accepted findings whose numbers move are flagged for a second look.')),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Codebook v' + C.CODEBOOK_VERSION + ((i.customTags || []).length ? ' plus ' + plural(i.customTags.length, 'custom code') : '')),
       h('p', { class: 'small sub' }, 'Objective codes record that something is present. Interpretive codes are a reading of tone or intent and deserve more scepticism. The keyword rules are shown so you can see exactly why a rule fired.'),
       h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, ['ID', 'Code', 'Dimension', 'Kind', 'Definition', 'Not', 'Keyword rules'].map(function (x) { return h('th', { scope: 'col' }, x); }))),
-        h('tbody', null, book().map(function (t) { return h('tr', null, h('td', null, t.id), h('th', { scope: 'row' }, t.name), h('td', null, C.DIMS[t.dim]), h('td', null, t.kind === 'interpretive' ? 'Interpretive' : 'Objective'), h('td', null, t.def), h('td', null, t.excl || ''), h('td', { class: 'small', style: 'max-width:260px;word-break:break-word' }, (t.hints || []).join('  ·  '))); })))),
+        h('tbody', null, book().map(function (t) { return h('tr', null, h('td', null, t.id), h('th', { scope: 'row' }, t.name), h('td', null, C.DIMS[t.dim]), h('td', null, t.kind === 'interpretive' ? 'Interpretive' : 'Objective'), h('td', null, t.def), h('td', null, t.excl || ''), h('td', { class: 'small', style: 'min-width:250px;word-break:break-word' }, (t.hints || []).join('  ·  '))); })))),
       h('details', null, h('summary', null, 'Add a custom code for this investigation'), h('div', { class: 'form', style: 'margin-top:8px' },
         field('Name', N, 'name', { id: 'newt', after: function () {} }), field('Dimension', N, 'dim', { id: 'newt', after: function () {}, options: C.DIMS }), field('Kind', N, 'kind', { id: 'newt', after: function () {}, options: { objective: 'Objective', interpretive: 'Interpretive' } }), field('Read from', N, 'on', { id: 'newt', after: function () {}, options: { text: 'Source text', visual: 'Visual note' } }),
         field('Definition', N, 'def', { id: 'newt', after: function () {}, wide: true }), field('Keywords, separated by commas', N, 'hints', { id: 'newt', after: function () {}, wide: true, hint: 'plain words or phrases; optional' }),
@@ -446,24 +446,33 @@ function render() {
   var root = document.getElementById('app'), i = inv(), y = window.scrollY, focus = document.activeElement && document.activeElement.id;
   root.textContent = ''; paintSave(); paintBusy();
   var home = !i || S.view === 'investigations';
-  document.body.className = home ? '' : 'in-case';
+  document.body.className = home ? 'on-cob' : S.view === 'overview' ? 'on-cob in-case' : 'in-case';
   document.getElementById('demo').hidden = !(i && i.demo && !home);
   if (home) add(root, [viewHome()]);
   else if (S.view === 'overview') {
-    add(root, [h('header', { class: 'case on-dark' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link small', id: 'back-all', style: 'margin-bottom:14px', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'hingebox' }, hingeBoard(i, journey(i))))),
+    add(root, [h('header', { class: 'case' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link', id: 'back-all', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'hingebox' }, hingeBoard(i, journey(i))))),
       h('main', { class: 'band' }, h('div', { class: 'wrap' }, viewOverview(i)))]);
   } else {
-    var J = journey(i);
+    /* Each stage opens on its own ground of colour; the working area below it stays white. */
+    var J = journey(i), view = (VIEW[S.view] || viewOverview)(i), top = view.firstElementChild;
+    if (top && top.classList.contains('head')) top.remove(); else top = null;
     add(root, [
       h('nav', { class: 'steps', 'aria-label': 'Stages of the investigation' }, h('div', { class: 'wrap' },
         h('button', { type: 'button', class: 'crumb', id: 'tab-overview', onclick: function () { go('overview'); } }, '← ' + (i.name || 'Untitled')),
         h('ol', null, STEPS.map(function (s, k) { var st = J[s[0]]; return h('li', null, h('button', { type: 'button', id: 'tab-' + s[0], class: st.s, 'aria-current': S.view === s[0] ? 'step' : null, onclick: function () { go(s[0]); } }, h('span', { class: 'no', 'aria-hidden': 'true' }, st.s === 'done' ? '✓' : k + 1), s[1], h('span', { class: 'vh' }, ', ' + STATE_LABEL[st.s]))); })))),
-      h('main', { class: 'band' }, h('div', { class: 'wrap narrow' }, (VIEW[S.view] || viewOverview)(i)))]);
+      top ? h('header', { class: 'stage st-' + S.view }, h('div', { class: 'wrap' }, top)) : null,
+      h('main', { class: 'band' }, h('div', { class: 'wrap' }, view))]);
     var cur = document.getElementById('tab-' + S.view); if (cur && cur.scrollIntoView && render.viewChanged) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
+  growAll(root);
   if (render.viewChanged) { window.scrollTo(0, 0); render.viewChanged = false; } else window.scrollTo(0, y);
   if (focus) { var el = document.getElementById(focus); if (el && el.focus) try { el.focus({ preventScroll: true }); } catch (e) {} }
 }
+/* Text areas grow to show everything in them. */
+function grow(t) { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = t.scrollHeight + 2 + 'px'; }
+function growAll(box) { Array.prototype.forEach.call(box.querySelectorAll('textarea'), grow); }
+document.addEventListener('input', function (e) { if (e.target.tagName === 'TEXTAREA') grow(e.target); });
+document.addEventListener('toggle', function (e) { if (e.target.open) growAll(e.target); }, true);
 function go(view) {
   view = OLD[view] || view;
   if (view === 'investigations') S.cur = null;

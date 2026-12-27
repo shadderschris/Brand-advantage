@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 
+import { boardAt } from '../../lib/hinge';
+import { CONTACT, Head } from '../Chrome';
 import './login.css';
 
-const CONTACT = 'https://www.moreandother.com/contact/';
+const TRI = boardAt(0), COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
+
 const NOTES: Record<string, string> = {
   link: 'That sign-in link has expired or was already used. Ask for a new one.',
   access: 'That address does not have access yet.',
@@ -23,30 +26,28 @@ export default function Login() {
     setState('idle');
   }
   return (
-    <div className="bl mo-on-cobalt">
-      <header className="top">
-        <a href="/" aria-label="Brand Advantage by More & Other, home"><img src="/brand/wordmark-on-cobalt.svg" alt="More &amp; Other" /></a>
-        <a className="back" href="/">Back to the homepage</a>
-      </header>
-      <main className="stage">
-        <div className="sheet">
-          <div className="form">
-            <h1>Sign in to Brand Advantage</h1>
+    <div className="bl g-cob">
+      <Head login />
+      <main className="wrap">
+        <div className="say">
+          <svg viewBox="-500 -578 1000 867" aria-hidden="true">{TRI.map((Q, i) => <polygon key={i} points={Q.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')} fill={COLOURS[i]} />)}</svg>
+          <h1>Sign in to Brand Advantage</h1>
+        </div>
+        <div className="form">
             {state === 'sent' ? (
               <p role="status" className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p>
             ) : (
               <>
-                <p className="lede">We will email you a link. There is no password.</p>
+                <p className="lede">We’ll email you a link to sign in, so there’s no password to remember.</p>
                 <form onSubmit={send}>
                   <label htmlFor="email">Work email</label>
                   <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  <button className="mo-btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
+                  <button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
                 </form>
               </>
             )}
             {note ? <p role="alert" className="note">{note}</p> : null}
             <p className="small">Brand Advantage is in private beta. <a href={CONTACT}>Request access</a></p>
-          </div>
         </div>
       </main>
     </div>

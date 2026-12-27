@@ -38,27 +38,27 @@ async function writeRead() {
     '\n\nPATTERNS COUNTED BY THE ENGINE (key | title, then the counts)\n' + (pats.length ? pats.map(findingText).join('\n\n') : 'None met the thresholds.') +
     '\n\nMARKET SIGNALS (sums and counts from the evidence)\n' + signalsText(i) + '\n\nFRAMEWORKS (id: school, what it holds)\n' + C.LENSES.map(function (l) { return l.id + ': ' + l.name + '. ' + l.holds; }).join('\n') +
     '\n\nEVIDENCE (id | brand | type | text | visual)\n' + all.map(function (s) { return s.id + ' | ' + bname(s.brandId) + ' | ' + s.type + (s.sentiment ? ' ' + s.sentiment : '') + (s.volume ? ' ' + s.volume + ' searches a month' : '') + ' | ' + (s.text || '').slice(0, 420) + (s.visual ? ' | VISUAL: ' + s.visual.slice(0, 160) : ''); }).join('\n');
-  S.busy = { text: 'Claude is writing the strategic read' }; render();
+  S.busy = { text: 'Writing the strategic read' }; render();
   try {
     var out = await S.ai.json(CSO + '\n\nWrite the strategic read: one short answer and up to six findings, strongest first. Use every layer of evidence that exists: what the brands say, what customers of every brand write in reviews, what the press covers and what buyers search for. A finding that joins two layers is worth more than one that stays inside a single layer. Fewer is better than padded. Each finding must quote at least two sources, and should say how one or two of the frameworks would read it, naming where schools would disagree if they do.\nReply with only JSON: {"answer":"under 60 words: where the advantage is and what to do about it","findings":[{"title":"a claim the client would repeat in the corridor, under 14 words, no full stop","argument":"the tension in the evidence in 3 to 4 sentences, with the counts","why":"what it costs or could earn, tied to the business objective, as your judgement, 2 to 3 sentences","move":"what to do, specific enough to brief an agency tomorrow","test":"the result that would prove you wrong, and how to get it","lenses":[{"id":"eb|md|bs|ls","text":"one sentence: how this school reads the finding"}],"quotes":[{"id":"SRC-0001","quote":"verbatim"}],"patterns":["keys from the patterns list"]}]}\n\n' + given, { cache: false });
     var had = i.findings.filter(function (f) { return isRead(f) && f.status === 'proposed'; }), res = addRead(i, sources(), out, 'claude', given);
-    if (!res.kept) { had.forEach(function (f) { i.findings.push(f); }); throw { code: 'refs', msg: res.dropped.length ? 'Nothing passed the checks: ' + res.dropped.join('; ') + '.' : 'Claude found no advantage it could argue from this evidence. That is a legitimate result.' }; }
-    i.report.approved = false; log('Strategic read drafted by Claude', plural(res.kept, 'finding') + (res.dropped.length ? '; dropped: ' + res.dropped.join('; ') : '')); save();
+    if (!res.kept) { had.forEach(function (f) { i.findings.push(f); }); throw { code: 'refs', msg: res.dropped.length ? 'Nothing passed the checks: ' + res.dropped.join('; ') + '.' : 'The AI found no advantage it could argue from this evidence. That is a legitimate result.' }; }
+    i.report.approved = false; log('Strategic read drafted by AI', plural(res.kept, 'finding') + (res.dropped.length ? '; dropped: ' + res.dropped.join('; ') : '')); save();
     toast(plural(res.kept, 'finding') + ' drafted for you to edit.' + (res.dropped.length ? ' Dropped: ' + res.dropped.join('; ') + '.' : ''));
   } catch (e) { toast(e.code === 'refs' ? e.msg : aiError(e)); log('Strategic read not added', e.msg || e.code || ''); }
   S.busy = null; render();
 }
-function byChip(f) { return f.draftedBy === 'demo' ? chip('Written for the demonstration') : f.draftedBy === 'claude' && f.status === 'proposed' ? chip('Draft by Claude: edit it', 'warn') : null; }
+function byChip(f) { return f.draftedBy === 'demo' ? chip('Written for the demonstration') : f.draftedBy === 'claude' && f.status === 'proposed' ? chip('AI draft: edit it', 'warn') : null; }
 function readPanel(i, list) {
   var reads = list.filter(isRead), live = reads.filter(function (f) { return f.status !== 'rejected'; });
   var write = S.ai ? btn(reads.length ? 'Rewrite the read' : 'Write the strategic read', function () { writeRead(); }, { id: 'write-read', s: !!reads.length, line: !!reads.length, arrow: !reads.length }) : null;
   if (!reads.length) return h('div', { class: 'card stack tight', id: 'read-empty' }, h('h3', { class: 'h3' }, 'No strategic read yet'),
-    h('p', null, S.ai ? 'Claude reads every source and the counted patterns, then drafts a short answer and up to six findings for you to edit. Each one has to quote the evidence or it is dropped.' : 'Claude is not available in this view. Read the patterns below and add findings of your own.'), write ? h('div', null, write) : null);
+    h('p', null, S.ai ? 'The AI reads every source and the counted patterns, then drafts a short answer and up to six findings for you to edit. Each one has to quote the evidence or it is dropped.' : 'AI drafting is switched off here. Read the patterns below and add findings of your own.'), write ? h('div', null, write) : null);
   return h('div', { class: 'stack', id: 'read' },
     i.read && (i.read.answer || i.read.by) ? h('div', { class: 'answer stack tight' }, h('p', { class: 'label' }, 'The short answer'),
       S.ui.editAnswer ? field('The short answer', i.read, 'answer', { id: 'read', area: true, rows: 5, after: function () { i.read.by = ''; i.report.approved = false; save(); } }) : h('p', { class: 'big', id: 'answer-text' }, i.read.answer || 'Not written yet.'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'link', style: 'color:inherit', id: 'edit-answer', onclick: function () { S.ui.editAnswer = !S.ui.editAnswer; render(); } }, S.ui.editAnswer ? 'Done' : 'Edit'),
-        i.read.by === 'demo' ? h('span', { class: 'small' }, 'Written by hand for the demonstration, with counts taken from the engine.') : i.read.by === 'claude' ? h('span', { class: 'small' }, 'Drafted by Claude. It is yours to change.') : null)) : null,
+        i.read.by === 'demo' ? h('span', { class: 'small' }, 'Written by hand for the demonstration, with counts taken from the engine.') : i.read.by === 'claude' ? h('span', { class: 'small' }, 'Drafted by AI. It is yours to change.') : null)) : null,
     h('div', { class: 'stack tight' }, live.map(function (f, k) {
       return h('button', { type: 'button', class: 'readrow', id: 'row-' + f.id, onclick: function () { openFinding(f.id); } },
         h('span', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'n' }, 'Finding ' + (k + 1)), fStatus(f)), h('strong', { class: 'big' }, f.title), h('span', { class: 'small' }, h('strong', null, 'The move: '), f.move));
@@ -137,5 +137,5 @@ function layersCard() {
   var all = sources().filter(C.unique), n = function (t) { return all.filter(function (s) { return s.type === t; }).length; };
   return h('details', { class: 'card', id: 'layers' }, h('summary', null, 'Evidence layers: ' + LAYERS.filter(function (l) { return n(l[0]); }).length + ' of ' + LAYERS.length + ' collected'),
     h('div', { class: 'stack tight', style: 'margin-top:12px' }, sigTable('Evidence layers', ['Layer', 'Sources'], LAYERS.map(function (l) { return [l[1] + ' · ' + l[2], n(l[0])]; })),
-      h('p', { class: 'small sub' }, 'Every layer comes in by paste, upload or CSV today. This build has no live connection to ad libraries, keyword tools, review sites or news. Those need an account with each provider, connected to Claude.')));
+      h('p', { class: 'small sub' }, 'Every layer comes in by paste, upload or CSV today. This build has no live connection to ad libraries, keyword tools, review sites or news. Those need an account with each provider.')));
 }

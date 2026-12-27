@@ -7,7 +7,7 @@ import { CLIENT_HTML } from '@/generated/clientHtml';
 export const dynamic = 'force-dynamic';
 
 const page = (title: string, body: string, status: number) => new NextResponse(
-  `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><body style="font-family:system-ui,sans-serif;background:#FFF6EC;color:#16133A;padding:32px;max-width:560px"><h1 style="font-size:24px">${title}</h1><p>${body}</p></body></html>`,
+  `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="icon" href="/brand/favicon.svg"><style>@font-face{font-family:Epilogue;src:url(/fonts/Epilogue.woff2) format("woff2");font-weight:100 900}body{margin:0;min-height:100vh;box-sizing:border-box;padding:clamp(28px,8vw,120px) clamp(20px,5vw,72px);background:#1D2CC4;color:#EFE6D6;font:400 1.3rem/1.4 Epilogue,system-ui,sans-serif}h1{margin:0 0 24px;font-size:clamp(2.6rem,1.1rem + 4.7vw,5.8rem);font-weight:500;line-height:.96;letter-spacing:-.045em;max-width:10em}p{margin:0;max-width:30em}</style><body><h1>${title}</h1><p>${body}</p></body></html>`,
   { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 
 /** The app itself. Only ever sent to someone who is signed in and on the access list. */

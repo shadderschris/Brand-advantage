@@ -126,9 +126,9 @@ export default function Home() {
           <div className="in two">
             <h2>Your Other puts this to work for one business</h2>
             <div className="prose">
-              <p className="lede">Your Other by More &amp; Other is a continuing relationship, dedicated to what your business could become. A senior strategist works with you throughout, using Brand Advantage and specialist AI to find new sources of demand.</p>
-              <p className="lede">The better we know your business, the more valuable our thinking can become, and we’ll bring you opportunities before you’ve written a brief.</p>
-              <div className="row"><a className="mo-btn" href={YOUR_OTHER}>Discuss Your Other</a></div>
+              <p className="lede">Your Other by More &amp; Other is an ongoing strategy and intelligence partnership. It combines senior strategists, Brand Advantage and specialist AI agents to develop commercial opportunities for your business.</p>
+              <p className="lede">The better we know your business, the more valuable our thinking can become, and you don’t always have to write the brief.</p>
+              <div className="row"><a className="mo-btn" href={YOUR_OTHER}>Build Your Other</a></div>
             </div>
           </div>
         </section></div>

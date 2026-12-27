@@ -34,6 +34,8 @@
 .bm .s-saffron{background:var(--mo-saffron)}
 .bm .s-rose{background:var(--mo-rose)}
 .bm .s-persimmon{background:var(--mo-persimmon)}
+.bm .mo-sheet>section.s-ink{background:var(--mo-ink);color:var(--mo-bone)}
+.bm .s-ink .row{margin-top:12px}
 .bm .in{max-width:var(--mo-grid);margin:0 auto}
 .bm .in.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--mo-gap-xl);align-items:start}
 .bm h2{font-size:var(--mo-fs-h2);line-height:1.1;letter-spacing:-.025em;max-width:22ch;text-wrap:balance}

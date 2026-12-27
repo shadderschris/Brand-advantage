@@ -4,17 +4,19 @@ import Reveal from './Reveal';
 
 export const metadata = {
   title: 'Brand Advantage by More & Other',
-  description: 'A competitive intelligence platform from More & Other. Understand where your brand stands, what sets it apart and where there are opportunities to strengthen its position.',
+  description: 'The framework More & Other uses to work out where a brand stands and what it could do next, and the private beta software being built around it.',
 };
 
 const CONTACT = 'https://www.moreandother.com/contact/';
 
+const PILOT = CONTACT + '?topic=your-other';
+
 const STEPS = [
   ['Define your market', 'Identify the brand, its competitors and the strategic questions you want to answer.'],
-  ['Build your evidence base', 'Bring together advertising, websites, customer reviews, search data and other market intelligence.'],
+  ['Build your evidence base', 'Add advertising, website copy, customer reviews, search data and anything else you hold, by pasting it in or uploading it.'],
   ['Examine the competition', 'Explore where brands converge, where they differ and what customers appear to value.'],
-  ['Identify opportunities', 'Uncover potential sources of competitive advantage, supported by evidence from your market.'],
-  ['Decide what to do next', 'Develop strategic briefs around the opportunities worth pursuing.'],
+  ['Identify opportunities', 'See where your brand could have an advantage, and which evidence from your market supports it.'],
+  ['Decide what to do next', 'Write a brief for each opportunity worth pursuing.'],
 ];
 const SCHOOLS = [
   ['Distinctiveness', 'How recognisable is your brand, and which assets could make it more memorable?'],
@@ -22,10 +24,15 @@ const SCHOOLS = [
   ['Behavioural science', 'What influences customer decisions, and where could you make choosing your brand easier?'],
   ['Long and short', 'How effectively are you balancing immediate commercial performance with future brand demand?'],
 ];
+const VALUES = [
+  ['Choice', 'Whether customers pick you when there are cheaper or better known alternatives.'],
+  ['Price', 'How much more they’ll pay for you, and what makes them feel it’s worth it.'],
+  ['Permission', 'What else they’d trust you to sell them, given what you’re already known for.'],
+];
 const CHECKS = [
   ['Traceable evidence', 'Every finding can be traced back to its original sources.'],
   ['Intellectual rigour', 'Recommendations are open to challenge, with consideration given to alternative explanations and contradictory evidence.'],
-  ['Strategic judgement', 'AI accelerates the investigation. Experienced strategists interrogate the findings and shape the recommendations.'],
+  ['Strategic judgement', 'AI speeds up the investigation. A strategist questions the findings and decides what to recommend.'],
 ];
 
 export default function Home() {
@@ -46,11 +53,11 @@ export default function Home() {
       <div className="bm-hero mo-on-cobalt">
         <div>
           <h1 aria-label="How much of an advantage is your brand?">{'How much of an advantage is your brand?'.split(' ').map((w, i) => <span key={i} aria-hidden="true"><span className="w" style={{ animationDelay: (i * 70) + 'ms' }}>{w}</span>{' '}</span>)}</h1>
-          <p className="lede">Brand Advantage is a competitive intelligence platform developed by More &amp; Other. Understand where your brand stands, what sets it apart and where there are opportunities to strengthen its position.</p>
-          <p className="strap">Grounded in marketing science. Built for commercial decisions.</p>
+          <p className="lede">Brand Advantage is the framework More &amp; Other uses to work out where your brand stands, what sets it apart and what it could do next. We’re building software around it, which is in private beta.</p>
+          <p className="strap">Grounded in marketing science and built for commercial decisions.</p>
           <div className="row">
             <a className="mo-btn" href={CONTACT}>Request access</a>
-            <a className="mo-btn mo-line" href="#how">Explore the platform</a>
+            <a className="mo-btn mo-line" href="#how">See how it works</a>
           </div>
         </div>
         <Hinge className="board" />
@@ -72,7 +79,7 @@ export default function Home() {
             <div className="prose">
               <h2>From intelligence to opportunity</h2>
               <p className="lede">Every finding is supported by evidence, with an explanation of its commercial significance and a recommendation for what to explore next.</p>
-              <p className="lede">Understand where the thinking comes from, challenge the conclusions and turn promising opportunities into actionable briefs.</p>
+              <p className="lede">Understand where the thinking comes from, challenge the conclusions and turn the promising opportunities into briefs.</p>
             </div>
             <article className="find" aria-label="An example finding, using a fictional brand">
               <h3>Customers renew for the accountant, and the advertising leaves her out</h3>
@@ -100,17 +107,36 @@ export default function Home() {
           </div>
         </section></div>
 
-        <div className="mo-sheet" data-rv><section className="s-rose">
+        <div className="mo-sheet" data-rv><section className="s-bone">
+          <div className="in">
+            <h2>What a stronger brand can change</h2>
+            <p className="lede wide">We use those four perspectives to answer three commercial questions, alongside what your business already knows and owns, and what new technology and new competitors make possible.</p>
+            <ul className="checks">{VALUES.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+          </div>
+        </section></div>
+
+        <div className="mo-sheet l" data-rv><section className="s-rose">
           <div className="in">
             <h2>Intelligence you can interrogate</h2>
             <ul className="checks">{CHECKS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
           </div>
         </section></div>
 
+        <div className="mo-sheet" data-rv><section className="s-ink mo-on-cobalt" id="your-other">
+          <div className="in two">
+            <h2>Your Other would put this to work on one business</h2>
+            <div className="prose">
+              <p className="lede">Your Other by More &amp; Other is a service we’re preparing to pilot. A strategist, the specialists you need and AI set up around your business would use Brand Advantage to bring you opportunities you haven’t asked for.</p>
+              <p className="lede">You’d work with people at More &amp; Other, so there’d be no new dashboard to learn. The software here stays in private beta, and signing in works as it does now.</p>
+              <div className="row"><a className="mo-btn" href={PILOT}>Register interest in a pilot</a></div>
+            </div>
+          </div>
+        </section></div>
+
         <div className="mo-sheet l" data-rv><section className="s-persimmon">
           <div className="in">
             <h2>Discover where your next advantage could come from</h2>
-            <p className="lede">Brand Advantage is currently in private beta. Register your interest to explore the platform.</p>
+            <p className="lede">Brand Advantage is currently in private beta. Tell us about your brand and we’ll let you know when we can give you access.</p>
             <div className="row"><a className="mo-btn" href={CONTACT}>Request access</a></div>
           </div>
         </section></div>

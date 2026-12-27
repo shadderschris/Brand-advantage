@@ -1,11 +1,10 @@
 /* Page not found: the square with one piece missing. */
 .nf>.wrap{display:grid;grid-template-columns:7fr 5fr;gap:40px var(--col-gap);align-items:end;padding-block:clamp(48px,8vw,120px)}
-.nf .kick{font-weight:600;font-size:1.12rem;margin-bottom:16px}
-.nf h1{font-size:var(--t-hero);line-height:.94;letter-spacing:-.045em;max-width:7em}
+.nf h1{font-size:var(--h1);line-height:.96;letter-spacing:-.047em;max-width:7em}
 .nf .lede{margin-top:28px;max-width:27em}
 .nf .acts{margin-top:32px}
 .nf-board{width:100%;max-width:440px;height:auto;justify-self:end;overflow:visible}
 .nf-gap{fill:none;stroke:var(--bone);stroke-width:1.6;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
 .rows h3 a{text-decoration-thickness:1.5px;text-underline-offset:.16em}
 .rows h3 a:hover{color:var(--cob)}
-@media (max-width:860px){.nf>.wrap{grid-template-columns:minmax(0,1fr)}.nf h1{font-size:min(12vw,5.4rem)}.nf-board{justify-self:start;max-width:220px}}
+@media (max-width:860px){.nf>.wrap{grid-template-columns:minmax(0,1fr)}.nf-board{justify-self:start;max-width:220px}}

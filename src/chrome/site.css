@@ -1,0 +1,71 @@
+/* Header, menu, footer, buttons and heading sizes, as on moreandother.com. Used by the public pages and the workspace. */
+:root{
+  --cob:#1D2CC4;--ink:#19172A;--paper:#FFFFFF;--bone:#EFE6D6;--saf:#F2B233;--ros:#F0A7A1;--per:#E8613A;
+  --q2:var(--cob);--rule:rgba(25,23,42,.16);
+  --h0:clamp(2.9rem,1rem + 7.1vw,8.2rem);--h1:clamp(2.7rem,1.1rem + 5vw,6.3rem);--h2:clamp(2.1rem,1.15rem + 3.3vw,4.5rem);
+  --lede:clamp(1.2rem,1rem + .75vw,1.7rem);--t-body:clamp(1.02rem,.98rem + .2vw,1.125rem);
+  --max:1320px;--gut:clamp(20px,5vw,72px);--col-gap:clamp(20px,3vw,48px);--hd:72px;
+}
+.hd,.mnav,.ft{line-height:1.55}
+.hd{position:sticky;top:0;z-index:50;background:var(--hdbg,var(--paper));color:var(--hdfg,var(--ink));font-size:var(--t-body);transition:background-color .25s,color .25s,box-shadow .25s}
+.hd--cob,.mnav,.ft{--q2:var(--bone)}
+.hd--cob{--hdbg:var(--cob);--hdfg:var(--bone)}
+.hd--over{--hdbg:transparent}
+.hd.stuck{--hdbg:var(--paper);--hdfg:var(--ink);--q2:var(--cob);box-shadow:0 1px 0 var(--rule)}
+.hd .wrap{display:flex;align-items:center;gap:24px;height:var(--hd)}
+.wm{display:inline-flex;align-items:center;gap:11px;color:inherit;text-decoration:none;font-weight:600;font-size:1.14rem;letter-spacing:-.015em;white-space:nowrap;margin-right:auto}
+.wm .mk{width:26px;height:26px;display:block;flex:none}
+.glyph{display:block;width:100%;height:auto;overflow:visible}
+.hd .btn,.mnav .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--ink);color:var(--bone);text-decoration:none;font-weight:600;font-size:1.02rem;border:0;transition:background-color .2s,color .2s,transform .2s}
+.hd .btn:hover{background:var(--cob);color:#fff}
+.hd--cob:not(.stuck) .btn,.mnav .btn{background:var(--saf);color:var(--ink)}
+.hd--cob:not(.stuck) .btn:hover,.mnav .btn:hover{background:var(--bone);color:var(--ink)}
+.hd--cob :focus-visible,.mnav :focus-visible,.ft :focus-visible{outline-color:var(--saf)}
+.hd.stuck :focus-visible{outline-color:var(--cob)}
+.nav{display:flex;align-items:center;gap:clamp(12px,1.55vw,26px)}
+.nav a{color:inherit;text-decoration:none;font-size:clamp(.88rem,.62rem + .37vw,.98rem);font-weight:500;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:currentColor}
+.nav .btn{min-height:44px;padding:0 clamp(12px,1.2vw,18px);border:0;font-size:clamp(.88rem,.62rem + .37vw,.95rem);font-weight:600}
+.nav .ba{display:inline-flex;align-items:center;gap:8px;margin-left:4px;padding-left:clamp(10px,1.4vw,26px);border-left:1px solid;border-bottom:0;border-image:linear-gradient(transparent 22%,currentColor 22%,currentColor 78%,transparent 78%) 1;opacity:.92}
+.nav .ba::before{content:"";width:9px;height:9px;background:var(--saf);flex:none}
+.nav .ba:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+.mbtn{display:none;align-items:center;background:none;color:inherit;border:1.5px solid;border-radius:0;min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--cob);color:var(--bone);display:flex;flex-direction:column;overflow:auto;font-size:var(--t-body)}
+.mnav[hidden]{display:none}
+.mnav .top{display:flex;align-items:center;height:var(--hd)}
+.mnav .top .mbtn{display:inline-flex}
+.mnav ul{list-style:none;margin:0;padding:24px 0 40px}
+.mnav a{color:inherit}
+.mnav li a{display:block;text-decoration:none;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:500;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid rgba(239,230,214,.25)}
+.mba{margin-top:16px}
+.mba a{display:inline-block;text-decoration:none;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;padding:6px 0}
+.mba a::before{content:"";display:inline-block;width:12px;height:12px;background:var(--saf);margin-right:10px;vertical-align:.08em}
+.mnav .btn{margin-top:24px;color:var(--ink)}
+.mpf{display:flex;flex-wrap:wrap;gap:8px 28px;margin:40px 0 0;padding:24px 0 40px;border-top:1px solid rgba(239,230,214,.25);font-size:.95rem}
+.mpf a{text-decoration:none;opacity:.85}
+.mpf a+a{font-weight:600;opacity:1}
+.mpf a:hover{text-decoration:underline;opacity:1}
+.ft{background:var(--ink);color:var(--bone);padding-block:64px 40px;font-size:.9375rem}
+.ft a{color:inherit;text-decoration:none}
+.ft .w-sign{margin:0 0 clamp(48px,7vw,110px);padding-top:clamp(20px,3vw,50px);font-size:clamp(2.7rem,1rem + 7.2vw,8.6rem);line-height:.92;letter-spacing:-.052em;font-weight:500;max-width:9em;text-wrap:balance}
+.ft .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col-gap);padding-bottom:40px;border-bottom:1px solid rgba(239,230,214,.22)}
+.ft .wm{font-size:1.25rem}
+.ft .line{margin:14px 0 1em;color:rgba(239,230,214,.8)}
+.ft nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px var(--col-gap)}
+.ft nav a{padding:4px 0;font-weight:500}
+.ft nav a:hover,.ft-ba a:hover,.ft .leg a:hover{text-decoration:underline}
+.ft-ba{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;padding-block:24px;border-bottom:1px solid rgba(239,230,214,.22)}
+.ft-ba a{padding:4px 0;font-weight:500}
+.ft-ba .h{font-weight:600;margin-right:12px}
+.ft-ba .pf{margin-left:auto;font-weight:400;opacity:.75;font-size:.92rem}
+.ft-ba .pf:hover{opacity:1}
+.ft-n{margin:24px 0 0;max-width:52em;color:rgba(239,230,214,.8);font-size:.92rem}
+.ft .leg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;align-items:center}
+.ft .leg a{padding:4px 0;color:rgba(239,230,214,.85);font-size:.88rem}
+.ft .co{margin-left:auto;color:rgba(239,230,214,.7);font-size:.88rem}
+@media (max-width:1040px){.nav{display:none}.hd .mbtn{display:inline-flex}}
+@media (max-width:860px){:root{--h0:min(11.3vw,5.4rem);--h1:min(11.4vw,5rem);--h2:min(9vw,4rem)}.ft .w-sign{font-size:min(11.6vw,5.6rem)}}
+@media (max-width:760px){.ft .top{grid-template-columns:minmax(0,1fr)}.ft .co{margin-left:0;width:100%}}
+@media (max-width:700px){.ft-ba{flex-direction:column;align-items:flex-start;gap:4px}.ft-ba .pf{margin-left:0;margin-top:6px}}
+@media (pointer:coarse){.ft a,.wm{position:relative}.ft a::after,.wm::after{content:"";position:absolute;inset:-9px -4px}}
+@media print{.hd,.ft,.mnav{display:none!important}}

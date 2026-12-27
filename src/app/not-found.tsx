@@ -1,6 +1,7 @@
 import './home.css';
 import './not-found.css';
-import { CONTACT, Foot, Head } from './Chrome';
+import { Foot, Head } from './Chrome';
+import { CONTACT } from './links';
 import { boardAt } from '../lib/hinge';
 
 export const metadata = { title: 'Page not found | Brand Advantage', robots: { index: false, follow: false } };
@@ -21,7 +22,7 @@ function MissingPiece() {
 }
 
 const ROUTES = [
-  ['/#how', 'Brand Advantage', 'Five steps, from defining your market to deciding what to do next'],
+  ['/#how', 'Brand Advantage', 'What a brand is worth, and how to grow it'],
   ['/app', 'Sign in', 'For teams already using the private beta'],
   ['https://www.moreandother.com', 'More & Other', 'The independent hybrid strategy studio behind Brand Advantage'],
 ];
@@ -30,15 +31,15 @@ export default function NotFound() {
   return (
     <div className="bm">
       <a className="skip" href="#main">Skip to content</a>
+      <Head />
       <main id="main">
         <section className="nf g-cob">
-          <Head />
           <div className="wrap">
             <div>
               <p className="kick">Page not found</p>
               <h1>We can&rsquo;t find that page</h1>
               <p className="lede">It may have moved, or there&rsquo;s a typo in the address. Try one of these instead.</p>
-              <p className="acts"><a className="btn" href="/">Back to Brand Advantage</a><a className="go" href={CONTACT}>Request access <span aria-hidden="true">↗︎</span></a></p>
+              <p className="acts"><a className="btn" href="/">Back to Brand Advantage</a><a className="go" href={CONTACT}>Request access</a></p>
             </div>
             <MissingPiece />
           </div>

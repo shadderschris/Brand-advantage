@@ -1,9 +1,9 @@
 /* Sign-in: the same shape as the Get in Touch page. Values come from tokens.css. */
-.bl{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.bl{min-height:calc(100vh - var(--hd));min-height:calc(100dvh - var(--hd));display:flex;flex-direction:column}
 .bl main{flex:1;display:grid;grid-template-columns:5fr 6fr;gap:40px clamp(32px,7vw,110px);align-content:center;align-items:end;padding-block:clamp(32px,6vw,90px) clamp(56px,9vw,140px)}
 .bl .say svg{width:min(100%,330px);height:auto;margin-bottom:32px}
-.bl h1{font-size:var(--t-h2);letter-spacing:-.044em;line-height:1;max-width:7.4em}
-.bl .lede{font-size:var(--t-lede);line-height:1.4;max-width:24em}
+.bl h1{font-size:var(--h2);letter-spacing:-.044em;line-height:1;max-width:7.4em}
+.bl .lede{font-size:var(--lede);line-height:1.4;max-width:24em}
 .bl form{margin-top:36px}
 .bl label{display:block;font-weight:600;color:var(--saf);margin-bottom:4px}
 .bl input{display:block;width:100%;min-height:54px;padding:8px 0;font-size:1.2rem;color:var(--bone);background:none;border:0;border-bottom:1px solid rgba(239,230,214,.7);border-radius:0;-webkit-appearance:none;appearance:none}
@@ -12,7 +12,7 @@
 .bl .btn{margin-top:32px}
 .bl .btn[disabled]{opacity:.5;cursor:default}
 .bl .note{margin-top:22px;padding:14px 18px;background:var(--ros);color:var(--ink);font-weight:500}
-.bl .sent{font-size:var(--t-lede);line-height:1.4}
+.bl .sent{font-size:var(--lede);line-height:1.4}
 .bl .small{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule-on);font-size:1rem}
 .bl .small a{font-weight:600;text-underline-offset:.22em}
 @media (max-width:860px){.bl main{grid-template-columns:minmax(0,1fr);align-content:start}.bl .say svg{width:150px;margin-bottom:24px}}

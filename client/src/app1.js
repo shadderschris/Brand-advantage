@@ -27,8 +27,8 @@ function day(iso) { return iso ? String(iso).slice(0, 10) : ''; }
 function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function plural(n, w, ws) { return n + ' ' + (n === 1 ? w : (ws || w + 's')); }
 var ROLES = { subject: 'Subject', direct: 'Direct competitor', substitute: 'Substitute', aspirational: 'Aspirational comparator' };
-var DECISIONS = { rebrand: 'Rebrand or refresh', erosion: 'Competitive erosion', campaign: 'New campaign or agency brief', growth: 'Growth or new audience', budget: 'Budget allocation' };
-var RIGHTS = { 'public-link': 'Public, link and excerpt only', 'client-upload': 'Client upload, confidential', licensed: 'Licensed or permitted', unknown: 'Rights not recorded', fixture: 'Fictional fixture' };
+var DECISIONS = { rebrand: 'Rebrand or refresh', erosion: 'Competitive erosion', campaign: 'New campaign or agency brief', growth: 'Growth or new audience', gtm: 'Going to market', offer: 'New product, service or market', budget: 'Budget allocation' };
+var RIGHTS = { 'public-link': 'Public, link and excerpt only', 'client-upload': 'Client upload, confidential', licensed: 'Licensed or permitted', unknown: 'Rights not recorded', fixture: 'Fictional example' };
 var PRIORITY = { now: 'Act now', test: 'Test first', investigate: 'Investigate further', defer: 'Defer' };
 var ACTIONS = { protect: 'Protect', amplify: 'Amplify', evolve: 'Evolve', investigate: 'Investigate', retire: 'Retire' };
 var VIEWS = [['setup', 'Setup'], ['evidence', 'Evidence'], ['coverage', 'Coverage'], ['category', 'Category'], ['assets', 'Assets'], ['findings', 'Findings'], ['interventions', 'Interventions'], ['plan', 'Plan'], ['method', 'Method']];
@@ -131,7 +131,7 @@ async function loadDemo() {
   d.sources.forEach(function (s) { if (C.unique(s)) { s.obs = C.ruleCode(s, C.CODEBOOK.concat(d.inv.customTags)); s.coded = { version: C.CODEBOOK_VERSION, method: 'rule', at: now() }; } });
   d.inv.manifest = { approved: true, at: now(), note: 'Approved automatically so the demonstration opens ready to explore. Withdraw approval on the Coverage screen to see the gate.', unavailable: { 'sheets|ad': true, 'sheets|web': true } };
   d.inv.seq = d.sources.length;
-  d.inv.audit.push({ t: now(), action: 'Demonstration loaded', detail: 'Fictional fixture coded with keyword rules, codebook ' + C.CODEBOOK_VERSION });
+  d.inv.audit.push({ t: now(), action: 'Demonstration loaded', detail: 'Fictional example coded with keyword rules, codebook ' + C.CODEBOOK_VERSION });
   S.src.demo = d.sources;
   var cur = S.cur; S.cur = 'demo'; S.invs = S.invs.filter(function (i) { return !i.demo; }); S.invs.unshift(d.inv); runAnalysis(true); addRead(d.inv, d.sources, FX.read(C, d.inv, d.sources, d.inv.findings), 'demo'); S.cur = cur;
 }
@@ -144,7 +144,7 @@ async function openInv(id, view) {
 }
 function statusOf(i) {
   if (i.report && i.report.approved) return 'Report approved';
-  if (i.interventions.length) return 'Interventions in progress';
+  if (i.interventions.length) return 'Opportunities in progress';
   if (i.findings.some(function (f) { return f.status === 'accepted'; })) return 'Findings reviewed';
   if (i.manifest && i.manifest.approved) return 'Analysis open';
   if ((S.src[i.id] || []).length) return 'Evidence collected';
@@ -199,10 +199,10 @@ async function ingestFile(file, f) {
     }
     if (ext === 'pdf') {
       var r = await pdfText(await readAs(file, 'readAsArrayBuffer'));
-      if (r.text.replace(/\[Page \d+\]/g, '').trim().length < 20) return addSource(Object.assign(base, { parse: 'failed', parseNote: 'No text layer found in this PDF. It may be scanned; OCR is not built yet.' }));
+      if (r.text.replace(/\[Page \d+\]/g, '').trim().length < 20) return addSource(Object.assign(base, { parse: 'failed', parseNote: 'No text was found in this PDF. It may be a scan, so paste the words in by hand.' }));
       return addSource(Object.assign(base, { text: r.text, parseNote: r.read < r.pages ? 'Only the first ' + r.read + ' of ' + r.pages + ' pages were read.' : plural(r.pages, 'page') + ' read, with page markers.' }));
     }
-    return addSource(Object.assign(base, { parse: 'unsupported', parseNote: '.' + ext + ' files are not parsed in this build. Nothing in this file was analysed.' }));
+    return addSource(Object.assign(base, { parse: 'unsupported', parseNote: '.' + ext + ' files are recorded but not read. Paste the text in to include it.' }));
   } catch (e) {
     return addSource(Object.assign(base, { parse: 'failed', parseNote: ext === 'pdf' ? 'The PDF could not be read here. Paste its text instead.' : 'The file could not be read.' }));
   }
@@ -348,7 +348,7 @@ function accepted() { return inv().findings.filter(function (f) { return f.statu
 async function draftIntervention(iv) {
   var i = inv(), fs = i.findings.filter(function (f) { return iv.findingIds.indexOf(f.id) >= 0; });
   var given = 'BUSINESS OBJECTIVE: ' + i.objective + '\nDECISION: ' + DECISIONS[i.decisionType] + '\nCATEGORY: ' + i.category + '\nSUBJECT BRAND: ' + i.name + '\nWHAT SUCCESS LOOKS LIKE: ' + i.success + '\nOUT OF SCOPE: ' + i.outOfScope + '\n\nACCEPTED FINDINGS\n' + fs.map(findingText).join('\n\n');
-  S.busy = { text: 'Drafting an intervention' }; render();
+  S.busy = { text: 'Drafting an opportunity' }; render();
   try {
     var out = await S.ai.json(HOUSE + '\n\nDraft one strategic intervention that follows from the accepted findings, for a strategist to edit. Be specific to this business; "strengthen the positioning" is not an answer. Prefer protecting what works over change for its own sake.\nReply with only JSON: {"title":"","significance":"why it could affect recognition, preference, trust, price or conversion","mechanism":"the proposed behavioural or commercial mechanism, as a hypothesis","opportunity":"the choice the brand would be making","intervention":"what to protect, change, stop, develop or investigate, and which touchpoints","brief_for":"who would be briefed","brief":{"objective":"","audience":"","territory":"","deliverables":"","constraints":""},"evaluation":"what would support or disprove this: baseline, test, measures, time horizon, decision rule","priority":"now|test|investigate|defer"}\n\n' + given, { cache: false });
     var flat = JSON.stringify(out), nums = foreignNumbers(flat, given);
@@ -356,7 +356,7 @@ async function draftIntervention(iv) {
     ['title', 'significance', 'mechanism', 'opportunity', 'intervention', 'evaluation'].forEach(function (k) { if (out[k]) iv[k] = String(out[k]); });
     iv.briefFor = String(out.brief_for || ''); var b = out.brief || {}; ['objective', 'audience', 'territory', 'deliverables', 'constraints'].forEach(function (k) { if (b[k]) iv.brief[k] = String(b[k]); });
     if (PRIORITY[out.priority]) iv.priority = out.priority;
-    iv.draftedBy = 'claude'; iv.signedOff = false; log('Intervention drafted by AI', iv.id); save();
+    iv.draftedBy = 'claude'; iv.signedOff = false; log('Opportunity drafted by AI', iv.id); save();
   } catch (e) { toast(e.code === 'refs' ? e.msg : aiError(e)); log('AI draft rejected', iv.id + ': ' + (e.msg || e.code)); }
   S.busy = null; render();
 }

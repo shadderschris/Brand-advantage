@@ -1,6 +1,6 @@
 /* ---------- journey: five stages, one next step ---------- */
 var STEPS = [['brief', 'Brief'], ['evidence', 'Evidence'], ['compare', 'Compare'], ['findings', 'Findings'], ['plan', 'Plan']];
-var STEP_HELP = { brief: 'The decision and who you are compared with', evidence: 'Collect it, code it, check what is missing', compare: 'See how the category looks and sounds', findings: 'Decide what the patterns mean', plan: 'Interventions, briefs and the plan to export' };
+var STEP_HELP = { brief: 'The decision and who you are compared with', evidence: 'What every brand puts into the market', compare: 'Where you stand out, and where you don’t', findings: 'What it means, and what to do about it', plan: 'Develop the opportunities, then write the briefs' };
 function hingeBoard(i, J) {
   var done = STEPS.filter(function (s) { return J[s[0]].s === 'done'; }).length, to = done / STEPS.length;
   S.hinge = S.hinge || {}; var from = S.hinge[i.id] === undefined ? 0 : S.hinge[i.id]; S.hinge[i.id] = to;
@@ -15,7 +15,7 @@ function journey(i) {
   J.evidence = ok ? { s: 'done', t: plural(uniq.length, 'unique asset') + ', coverage approved' } : !all.length ? { s: J.brief.s === 'done' ? 'now' : 'later', t: 'Nothing collected yet' } : { s: 'now', t: plural(uniq.length, 'unique asset') + (unc ? ', ' + unc + ' not coded' : '') + ', coverage not approved yet' };
   J.compare = ok ? { s: 'open', t: 'Ready to explore' } : { s: 'locked', t: 'Opens when coverage is approved' };
   J.findings = !ok ? { s: 'locked', t: 'Opens when coverage is approved' } : toRev ? { s: 'now', t: toRev + ' to review' + (acc ? ', ' + acc + ' accepted' : '') } : acc ? { s: 'done', t: plural(acc, 'finding') + ' accepted' } : { s: 'now', t: 'Nothing accepted yet' };
-  J.plan = !acc ? { s: 'locked', t: 'Opens when a finding is accepted' } : i.report.approved ? { s: 'done', t: 'Version ' + i.report.version + ' approved' } : { s: 'now', t: i.interventions.length ? so + ' of ' + plural(i.interventions.length, 'intervention') + ' signed off' : 'No interventions yet' };
+  J.plan = !acc ? { s: 'locked', t: 'Opens when a finding is accepted' } : i.report.approved ? { s: 'done', t: 'Version ' + i.report.version + ' approved' } : { s: 'now', t: i.interventions.length ? so + ' of ' + plural(i.interventions.length, 'opportunity', 'opportunities') + ' signed off' : 'No opportunities yet' };
   J.next = ['brief', 'evidence', 'findings', 'plan'].filter(function (k) { return J[k].s === 'now'; })[0] || null;
   return J;
 }
@@ -33,11 +33,11 @@ function viewOverview(i) {
         h('span', { class: 'what' }, h('strong', null, s[1]), h('span', { class: 'small sub' }, STEP_HELP[s[0]]), h('span', { class: 'small' }, st.t)),
         next ? h('span', { class: 'b s', 'aria-hidden': 'true' }, 'Continue') : chip(STATE_LABEL[st.s], st.s === 'done' ? 'ok' : '')));
     }))),
-    h('p', { class: 'small sub' }, h('button', { type: 'button', class: 'link', onclick: function () { go('method'); } }, 'How the numbers are made'), ' · codebook, thresholds, what is not built yet and the audit trail.'));
+    h('p', { class: 'small sub' }, h('button', { type: 'button', class: 'link', onclick: function () { go('method'); } }, 'How the numbers are made'), ' · the codebook, thresholds and audit trail.'));
 }
 function viewEvidencePage(i) {
   var U = S.ui, tab = U.evTab || 'sources', J = journey(i);
-  return h('div', { class: 'stack' }, head('Stage 2 of 5', 'Evidence', 'Add what each brand has put into the market, code it, then check what is missing before any analysis.'),
+  return h('div', { class: 'stack' }, head('Stage 2 of 5', 'Evidence', 'Add what each brand puts into the market, then check what’s missing.'),
     subtabs({ sources: 'Sources', coverage: i.manifest.approved ? 'Coverage: approved' : 'Check coverage' }, tab, function (k) { U.evTab = k; render(); }, 'Evidence views'),
     tab === 'sources' && sources().length ? layersCard() : null,
     bodyOf(tab === 'coverage' ? viewCoverage : viewEvidence, i),
@@ -47,7 +47,7 @@ function viewEvidencePage(i) {
 function viewComparePage(i) {
   var U = S.ui, tab = U.cmpTab || 'side';
   var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Stage 3 of 5', 'Compare'), g);
-  return h('div', { class: 'stack' }, head('Stage 3 of 5', 'Compare', 'Shared codes are not weaknesses in themselves. The question is which overlaps get in the way of being recognised or preferred.'),
+  return h('div', { class: 'stack' }, head('Stage 3 of 5', 'Compare', 'See where you sound like everyone else, and whether it stops people choosing you.'),
     subtabs({ side: 'Side by side', themes: 'Themes', language: 'Language', assets: 'Assets', signals: 'Signals', lenses: 'Frameworks' }, tab, function (k) { U.cmpTab = k; render(); }, 'Comparison views'),
     bodyOf(tab === 'assets' ? viewAssets : tab === 'lenses' ? viewFrameworks : tab === 'signals' ? viewSignals : viewCategory, i),
     nextBar('findings', 'review the findings'));
@@ -140,7 +140,7 @@ function viewCategory(i) {
   return h('div', { class: 'stack' }, scope,
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Phrases several brands use'),
       rec.length ? h('div', { class: 'rows small' }, rec.map(function (e) { return h('div', { class: 'stack tight', style: 'gap:6px' }, h('p', null, h('strong', null, '\u201c' + e.phrase + '\u201d'), ' \u00b7 ' + e.n + ' brands: ' + Object.keys(e.brands).map(bname).join(', ')), h('div', { class: 'row' }, e.ids.slice(0, 8).map(srcChip))); })) : h('p', { class: 'small sub' }, 'No three-word phrase is used by three or more brands in this scope.')),
-    collage.length ? h('details', null, h('summary', null, 'What each brand shows: visual records'), h('div', { class: 'card stack tight', style: 'margin-top:8px' }, h('p', { class: 'small sub' }, 'Up to five visual records per brand. Visual comparison in this build is by eye and by coded visual notes; automated visual similarity is not built.'), h('div', { class: 'grid2' }, collage))) : null);
+    collage.length ? h('details', null, h('summary', null, 'What each brand shows: visual records'), h('div', { class: 'card stack tight', style: 'margin-top:8px' }, h('p', { class: 'small sub' }, 'Up to five visual records per brand. Compare them by eye.'), h('div', { class: 'grid2' }, collage))) : null);
 }
 
 /* ---------- assets ---------- */
@@ -213,7 +213,7 @@ function findingDetail(f, list) {
           f.status !== 'accepted' || f.stale ? btn(f.stale ? 'Re-accept' : 'Accept finding', function () { if (!(f.interpretation || '').trim()) return toast('Write the interpretation first. Accepting a finding is a judgement, not a tick.'); f.status = 'accepted'; f.stale = false; f.draftedBy = f.draftedBy === 'claude' ? 'claude-reviewed' : f.draftedBy; f.reviewedAt = now(); i.report.approved = false; log('Finding accepted', f.id + ' ' + f.title); save(); toast(f.id + ' accepted.'); after(); }, { id: 'acc-' + f.id }) : null,
           f.status !== 'rejected' && U.rejecting !== f.id ? btn('Set aside', function () { U.rejecting = f.id; render(); }, { line: true, id: 'rej-' + f.id }) : null,
           f.status !== 'proposed' ? btn('Reopen', function () { f.status = 'proposed'; i.report.approved = false; log('Finding reopened', f.id); save(); render(); }, { line: true, s: true }) : null,
-          f.status === 'accepted' && !f.stale ? btn('Build an intervention on this', function () { var v = newIntervention([f]); S.ui.planTab = 'iv'; S.ui.iv = v.id; go('plan'); }, { line: true, id: 'build-' + f.id, arrow: true }) : null),
+          f.status === 'accepted' && !f.stale ? btn('Develop this opportunity', function () { var v = newIntervention([f]); S.ui.planTab = 'iv'; S.ui.iv = v.id; go('plan'); }, { line: true, id: 'build-' + f.id, arrow: true }) : null),
         U.rejecting === f.id ? h('div', { class: 'row' }, h('div', { style: 'flex:1;min-width:200px' }, reason), btn('Confirm', function () { if (!reason.value.trim()) return toast('Give a reason, so the record shows why it was set aside.'); f.status = 'rejected'; f.reason = reason.value.trim(); i.report.approved = false; U.rejecting = null; log('Finding rejected', f.id + ': ' + f.reason); save(); after(); }, { s: true, id: 'rejc-' + f.id })) : null)),
     h('div', { class: 'row', style: 'justify-content:space-between' }, k > 0 ? btn('Previous', function () { openFinding(list[k - 1].id); }, { line: true, s: true }) : h('span'), k < list.length - 1 ? btn('Next finding', function () { openFinding(list[k + 1].id); }, { line: true, s: true, arrow: true }) : h('span')));
 }
@@ -223,7 +223,7 @@ function advantageMap(list) {
   var keys = ['own', 'protect', 'fix', 'watch', 'other'].filter(function (k) { return groups[k]; });
   if (!keys.length) return null;
   return h('div', { class: 'card stack tight', id: 'adv-map' }, h('h3', { class: 'h3' }, 'Where the advantage might sit'),
-    h('p', { class: 'small sub' }, 'The engine groups findings by what they could mean for the brand. This is a starting point for your judgement, not a verdict.'),
+    h('p', { class: 'small sub' }, 'Findings are grouped by what they could mean for the brand, for you to judge.'),
     keys.map(function (k) { return h('div', { class: 'stack tight', id: 'adv-' + k }, h('p', { class: 'step-h' }, C.ADVANTAGE[k].label + ' · ' + groups[k].length), h('p', { class: 'small sub' }, C.ADVANTAGE[k].text), h('div', { class: 'row' }, groups[k].map(function (f) { return btn(f.title, function () { openFinding(f.id); }, { line: true, s: true }); }))); }));
 }
 function viewFindings(i) {
@@ -233,7 +233,7 @@ function viewFindings(i) {
   var known = sources().map(function (s) { return s.id; }), N = { title: '', observation: '', ids: '' };
   var toRev = list.filter(function (f) { return !f.gone && (f.status === 'proposed' || f.stale) && (isRead(f) || !list.some(isRead)); }), acc = accepted(), reads = list.filter(isRead), pats = list.filter(function (f) { return !isRead(f); });
   return h('div', { class: 'stack' },
-    head('Stage 4 of 5', 'Findings', 'The strategic read comes first: a short answer and the few findings that carry it. The counted patterns sit underneath as its evidence. Nothing reaches the plan until you accept it.'),
+    head('Stage 4 of 5', 'Findings', 'Read the short answer first, then challenge the findings behind it. Only the ones you accept reach the plan.'),
     readPanel(i, list),
     list.length ? h('div', { class: 'row' }, toRev.length ? btn('Review ' + plural(toRev.length, 'finding'), function () { openFinding(toRev[0].id); }, { arrow: true, id: 'review-next' }) : null, h('span', { class: 'small sub' }, acc.length + ' accepted · ' + toRev.length + ' to review · ' + i.findings.filter(function (f) { return f.status === 'rejected'; }).length + ' set aside')) : null,
     pats.length ? h('details', { id: 'patterns', open: U.patOpen != null ? U.patOpen : !reads.length, ontoggle: function (e) { U.patOpen = e.target.open; } }, h('summary', null, 'Patterns behind the read (' + pats.length + ')'), h('div', { class: 'stack', style: 'margin-top:12px' }, advantageMap(pats), h('div', { class: 'card flat' }, h('div', { class: 'frows' }, pats.map(function (f) {
@@ -255,7 +255,7 @@ function viewFindings(i) {
 /* ---------- interventions: a list, then one at a time ---------- */
 function newIntervention(fs) {
   var i = inv(), v = { id: 'I' + (i.interventions.length + 1), findingIds: fs.map(function (f) { return f.id; }), title: '', discovery: fs.map(function (f) { return f.observation; }).join(' '), significance: '', mechanism: '', opportunity: '', intervention: fs.map(function (f) { return f.move || ''; }).filter(Boolean).join(' '), briefFor: '', brief: { objective: '', audience: '', territory: '', deliverables: '', constraints: '' }, evaluation: '', priority: 'test', relevance: '', strength: '', effort: '', risk: '', reversibility: '', signedOff: false };
-  i.interventions.push(v); i.report.approved = false; log('Intervention created', v.id + ' from ' + v.findingIds.join(', ')); save(); return v;
+  i.interventions.push(v); i.report.approved = false; log('Opportunity created', v.id + ' from ' + v.findingIds.join(', ')); save(); return v;
 }
 function ivDetail(v) {
   var i = inv(), lmh = { '': 'Not set', low: 'Low', medium: 'Medium', high: 'High' };
@@ -264,44 +264,44 @@ function ivDetail(v) {
   var F = function (label, key, o) { return field(label, v, key, Object.assign({ id: v.id, area: true, rows: 3, wide: true, after: touch }, o || {})); };
   var B = function (label, key) { return field(label, v.brief, key, { id: v.id, area: true, rows: 2, wide: true, after: touch }); };
   return h('div', { class: 'stack' },
-    h('div', null, h('button', { type: 'button', class: 'link', id: 'back-iv', onclick: function () { S.ui.iv = null; render.viewChanged = true; render(); } }, '← All interventions')),
+    h('div', null, h('button', { type: 'button', class: 'link', id: 'back-iv', onclick: function () { S.ui.iv = null; render.viewChanged = true; render(); } }, '← All opportunities')),
     h('article', { class: 'card stack' },
       h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(PRIORITY[v.priority]), v.signedOff ? chip('Signed off', 'ok') : chip('Not signed off', 'warn'), v.draftedBy === 'claude' && !v.signedOff ? chip('AI draft: edit it', 'warn') : null),
-        field('What is the intervention, in a line?', v, 'title', { id: v.id, after: function () { save(); } }),
+        field('What is the opportunity, in a line?', v, 'title', { id: v.id, after: function () { save(); } }),
         h('p', { class: 'small sub' }, 'Rests on ' + fs.map(function (f) { return f.id + ' ' + f.title; }).join('; ') + '.'),
         broken ? h('p', { class: 'note warn small' }, 'A finding this rests on is no longer accepted, or its evidence changed. Review it before signing off.') : null,
         S.ai ? h('div', null, btn('Draft every section with AI', function () { draftIntervention(v); }, { s: true, line: true, id: 'draftiv-' + v.id })) : null),
       h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '1. Why it matters'), h('div', { class: 'form' },
-        F('The discovery', 'discovery'), F('Commercial significance: what it could affect, and why', 'significance'), F('The choice the brand would be making', 'opportunity'), F('How it is meant to work (a hypothesis until tested)', 'mechanism', { rows: 2 }))),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '2. What to do'), h('div', { class: 'claim act' }, h('div', { class: 'form' }, F('What to protect, change, stop, develop or investigate, and where', 'intervention'))),
+        F('The discovery', 'discovery'), F('What it could be worth: more customers, a higher price or something new to sell', 'significance'), F('The choice the brand would be making', 'opportunity'), F('Why customers would respond, until it’s tested', 'mechanism', { rows: 2 }))),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '2. What to do'), h('div', { class: 'claim act' }, h('div', { class: 'form' }, F('What to protect, change, stop or develop', 'intervention'))),
         h('details', { open: !!(v.briefFor || v.brief.objective) }, h('summary', null, 'Commissioning brief'), h('div', { class: 'form', style: 'margin-top:8px' }, field('Who is being briefed', v, 'briefFor', { id: v.id, wide: true, ph: 'Creative agency, research partner, marketing team…', after: touch }), B('Objective', 'objective'), B('Audience', 'audience'), B('Proposition or territory', 'territory'), B('Deliverables', 'deliverables'), B('Constraints', 'constraints')))),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '3. How you will know'), h('div', { class: 'form' }, F('What would support or disprove this: baseline, test, measures, time horizon, decision rule', 'evaluation'), field('Portfolio decision', v, 'priority', { id: v.id, options: PRIORITY, rerender: true })),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '3. How you will know'), h('div', { class: 'form' }, F('How you’d test it, and what result would change your mind', 'evaluation'), field('Portfolio decision', v, 'priority', { id: v.id, options: PRIORITY, rerender: true })),
         h('details', null, h('summary', null, 'Record your judgements'), h('div', { class: 'stack tight', style: 'margin-top:8px' }, h('div', { class: 'form' }, field('Strategic relevance', v, 'relevance', { id: v.id, options: lmh }), field('Evidence strength', v, 'strength', { id: v.id, options: lmh }), field('Effort', v, 'effort', { id: v.id, options: lmh }), field('Risk', v, 'risk', { id: v.id, options: lmh }), field('Reversibility', v, 'reversibility', { id: v.id, options: lmh })),
           h('p', { class: 'small sub' }, 'Shown as recorded. They are not combined into a score, and no revenue forecast is attached.')))),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'so-' + v.id, checked: v.signedOff, onchange: function (e) {
         if (e.target.checked && (!v.title || !v.intervention || !v.evaluation || broken)) { e.target.checked = false; return toast(broken ? 'Review the findings this rests on first.' : 'It needs a title, what to do and how you will know before sign-off.'); }
-        v.signedOff = e.target.checked; v.signedAt = now(); i.report.approved = false; log(v.signedOff ? 'Intervention signed off' : 'Sign-off removed', v.id + ' ' + v.title); save(); render();
+        v.signedOff = e.target.checked; v.signedAt = now(); i.report.approved = false; log(v.signedOff ? 'Opportunity signed off' : 'Sign-off removed', v.id + ' ' + v.title); save(); render();
       } }), 'I have reviewed this and it can go to the client'),
-      h('div', null, twoStep('Delete this intervention', 'Confirm delete', function () { i.interventions = i.interventions.filter(function (x) { return x !== v; }); i.report.approved = false; S.ui.iv = null; log('Intervention deleted', v.id); save(); render(); }))));
+      h('div', null, twoStep('Delete this opportunity', 'Confirm delete', function () { i.interventions = i.interventions.filter(function (x) { return x !== v; }); i.report.approved = false; S.ui.iv = null; log('Opportunity deleted', v.id); save(); render(); }))));
 }
 function viewInterventions(i) {
   var acc = accepted(), pick = {}, cur = i.interventions.filter(function (v) { return v.id === S.ui.iv; })[0];
   if (cur) return ivDetail(cur);
   return h('div', { class: 'stack' },
     i.interventions.length ? h('div', { class: 'card flat' }, h('div', { class: 'frows' }, i.interventions.map(function (v) {
-      return h('button', { type: 'button', class: 'frow', id: 'row-' + v.id, onclick: function () { S.ui.iv = v.id; render.viewChanged = true; render(); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, PRIORITY[v.priority] + ' · rests on ' + v.findingIds.join(', ')), h('strong', null, v.title || 'Untitled intervention'), v.intervention ? h('span', { class: 'small' }, v.intervention.slice(0, 150)) : null), v.signedOff ? chip('Signed off', 'ok') : chip('Draft', 'warn'));
-    }))) : h('p', { class: 'note info' }, 'No interventions yet. Each one starts from findings you have accepted.'),
-    h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Start an intervention'), h('p', { class: 'small sub' }, 'Choose the accepted findings it rests on.'),
+      return h('button', { type: 'button', class: 'frow', id: 'row-' + v.id, onclick: function () { S.ui.iv = v.id; render.viewChanged = true; render(); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, PRIORITY[v.priority] + ' · rests on ' + v.findingIds.join(', ')), h('strong', null, v.title || 'Untitled opportunity'), v.intervention ? h('span', { class: 'small' }, v.intervention.slice(0, 150)) : null), v.signedOff ? chip('Signed off', 'ok') : chip('Draft', 'warn'));
+    }))) : h('p', { class: 'note info' }, 'Choose a finding you’ve accepted and develop it into an opportunity.'),
+    h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Develop an opportunity'), h('p', { class: 'small sub' }, 'Choose the accepted findings it rests on.'),
       h('div', { class: 'stack tight', style: 'gap:8px' }, acc.map(function (f) { return h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'pk-' + f.id, onchange: function (e) { pick[f.id] = e.target.checked; } }), f.id + ' · ' + f.title); })),
       h('div', null, btn('Start', function () { var fs = acc.filter(function (f) { return pick[f.id]; }); if (!fs.length) return toast('Choose at least one accepted finding.'); S.ui.iv = newIntervention(fs).id; render.viewChanged = true; render(); }, { s: true, id: 'new-iv', arrow: true }))));
 }
 function viewPlanPage(i) {
   var U = S.ui, tab = U.planTab || 'iv';
-  if (!accepted().length) return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan'), h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Accept a finding first'), h('p', null, 'The plan is built from findings you have accepted, and there are none yet.'), h('div', null, btn('Review the findings', function () { go('findings'); }, { arrow: true }))));
+  if (!accepted().length) return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan'), h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Accept a finding first'), h('p', null, 'The plan is built from the findings you accept.'), h('div', null, btn('Review the findings', function () { go('findings'); }, { arrow: true }))));
   if (tab === 'iv' && U.iv && i.interventions.some(function (v) { return v.id === U.iv; })) return viewInterventions(i);
   var n = i.interventions.length, so = i.interventions.filter(function (v) { return v.signedOff; }).length;
-  return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan', 'Turn accepted findings into decisions the business can make, then approve the plan before it leaves the studio.'),
-    subtabs({ iv: 'Interventions' + (n ? ' ' + so + '/' + n : ''), plan: 'Diagnosis and roadmap', out: i.report.approved ? 'Approved: export' : 'Approve and export' }, tab, function (k) { U.planTab = k; render(); }, 'Plan views'),
+  return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan', 'Turn what you’ve found into opportunities worth backing, and brief them.'),
+    subtabs({ iv: 'Opportunities' + (n ? ' ' + so + '/' + n : ''), plan: 'Diagnosis and roadmap', out: i.report.approved ? 'Approved: export' : 'Approve and export' }, tab, function (k) { U.planTab = k; render(); }, 'Plan views'),
     tab === 'iv' ? viewInterventions(i) : bodyOf(viewPlan, i),
     tab === 'iv' && n ? h('div', { class: 'nextbar' }, btn('Next: diagnosis and roadmap', function () { U.planTab = 'plan'; render.viewChanged = true; render(); }, { arrow: true })) : null,
     tab === 'plan' ? h('div', { class: 'nextbar' }, btn('Next: approve and export', function () { U.planTab = 'out'; render.viewChanged = true; render(); }, { arrow: true, id: 'to-out' })) : null);
@@ -323,11 +323,11 @@ function reportBlocks(i) {
   acc.forEach(function (f) { B.push({ k: 'h3', t: f.id + '. ' + f.title }); if (isRead(f)) { lab('The argument', f.observation); (f.quotes || []).forEach(function (q) { p('“' + q.quote + '” (' + q.id + ', ' + bname((sources().filter(function (s) { return s.id === q.id; })[0] || {}).brandId) + ')'); }); lab('Why it matters (judgement)', f.interpretation); (f.lenses || []).forEach(function (l) { p(lensName(l.id) + ': ' + l.text); }); lab('The move', f.move); lab('What would change this', f.hypothesis); lab('Limits', f.counter); return; } lab('Observed (fact)', f.observation); if (f.metrics.length) B.push({ k: 'table', head: ['Measure', 'Count', 'What was counted'], rows: f.metrics.map(function (m) { return [m.label, measure(m), m.scope]; }) }); lab('Interpretation', f.interpretation); lab('Hypothesis (untested)', f.hypothesis); lab('Limits and counterevidence', f.counter); lab('Evidence', f.evidence.join(', ')); });
   B.push({ k: 'h2', t: 'Asset development plan' });
   if (i.assets.length) { B.push({ k: 'table', head: ['Asset', 'Adoption', 'Category presence', 'Buyer research', 'Decision', 'Owner', 'Rationale and dependency'], rows: C.lensEB(i, all, book(), c).assets.map(function (x) { var a = x.asset; return [a.name, x.use.N ? x.use.n + '/' + x.use.N : 'n/a', x.pres.N ? x.pres.n + '/' + x.pres.N + ' brands' : 'n/a', x.quadrant ? 'Fame ' + x.fame + '%, uniqueness ' + x.uniq + '%: ' + x.quadrant + (a.surveySource ? ' (' + a.surveySource + ')' : '') : 'Not tested', ACTIONS[a.action] || 'Not decided', a.owner || '', a.rationale || '']; }) }); p('Adoption and category presence describe communications in the sample. Only the buyer research column, where filled, reflects what buyers recognise; its grid positions follow the Ehrenberg-Bass distinctive asset grid with a 50% midpoint.'); } else p('No assets recorded.');
-  B.push({ k: 'h2', t: 'Strategic interventions' });
+  B.push({ k: 'h2', t: 'Opportunities' });
   if (!i.interventions.length) p('None recorded.');
   i.interventions.forEach(function (v) {
     B.push({ k: 'h3', t: v.id + '. ' + (v.title || 'Untitled') + ' (' + PRIORITY[v.priority] + ')' });
-    lab('Discovery', v.discovery); lab('Rests on findings', v.findingIds.join(', ')); lab('Commercial significance', v.significance); lab('Proposed mechanism (hypothesis)', v.mechanism); lab('Strategic opportunity', v.opportunity); lab('Intervention (proposed action)', v.intervention);
+    lab('Discovery', v.discovery); lab('Rests on findings', v.findingIds.join(', ')); lab('What it could be worth', v.significance); lab('Proposed mechanism (hypothesis)', v.mechanism); lab('The choice', v.opportunity); lab('What to do', v.intervention);
     var j = [['Relevance', v.relevance], ['Evidence strength', v.strength], ['Effort', v.effort], ['Risk', v.risk], ['Reversibility', v.reversibility]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ': ' + x[1]; }).join('; '); lab('Recorded judgements', j);
     if (v.briefFor || v.brief.objective) { B.push({ k: 'lab', t: 'Commissioning brief' + (v.briefFor ? ' for ' + v.briefFor : '') }); B.push({ k: 'table', head: ['Part', 'Brief'], rows: [['Objective', v.brief.objective], ['Audience', v.brief.audience], ['Proposition or territory', v.brief.territory], ['Deliverables', v.brief.deliverables], ['Constraints', v.brief.constraints]].filter(function (r) { return r[1]; }) }); }
     lab('Evaluation', v.evaluation); p(v.signedOff ? 'Signed off by the strategist ' + day(v.signedAt) + '.' : 'Not signed off.');
@@ -336,7 +336,7 @@ function reportBlocks(i) {
   var acts = i.plan.actions.filter(function (a) { return a.text; });
   if (acts.length) B.push({ k: 'table', head: ['Horizon', 'Action', 'Owner', 'Budget'], rows: ['30', '90', '365'].reduce(function (r, hz) { return r.concat(acts.filter(function (a) { return a.horizon === hz; }).map(function (a) { return [hz + ' days', a.text, a.owner || '', a.budget || 'To be supplied by the client']; })); }, []) }); else p('No actions recorded.');
   B.push({ k: 'h2', t: 'Evidence appendix' });
-  p('Method: codebook v' + C.CODEBOOK_VERSION + ((i.customTags || []).length ? ' with ' + plural(i.customTags.length, 'custom code') : '') + '. Counts are unique creatives; exact duplicates and close variants within a brand count once. Assets that failed to parse, were excluded or are not coded are left out of every denominator. A brand needs at least ' + c.minBrandAssets + ' comparable assets to count in category presence. Verbal resemblance is lexical (TF-IDF cosine over words and word pairs), working threshold ' + c.simThreshold + '. Thresholds are pilot defaults and have not been validated. Nothing is weighted by media exposure. No measure here is a measure of buyer memory, liking, trust or preference.');
+  p('Method: codebook v' + C.CODEBOOK_VERSION + ((i.customTags || []).length ? ' with ' + plural(i.customTags.length, 'custom code') : '') + '. Counts are unique creatives; exact duplicates and close variants within a brand count once. Assets that failed to parse, were excluded or are not coded are left out of every denominator. A brand needs at least ' + c.minBrandAssets + ' comparable assets to count in category presence. Verbal resemblance is lexical (TF-IDF cosine over words and word pairs), working threshold ' + c.simThreshold + '. Thresholds are working defaults and have not been validated. Nothing is weighted by media exposure. No measure here is a measure of buyer memory, liking, trust or preference.');
   p('Frameworks: the evidence was also read through four schools of thought, named for attribution only: distinctiveness (Sharp; Romaniuk, Ehrenberg-Bass Institute), meaningful difference (Porter; Ries and Trout; Kantar), behavioural science (Kahneman; Thaler and Sunstein; Cialdini) and long and short (Binet and Field). They disagree with one another and none is treated as settled. No proprietary measure of theirs is reproduced here.');
   p('Window: ' + (i.periodFrom || 'not set') + ' to ' + (i.periodTo || 'not set') + '. Geography: ' + (i.geography || 'not set') + '. Language: ' + (i.language || 'not set') + '. Coverage manifest ' + (i.manifest.approved ? 'approved ' + day(i.manifest.at) : 'not approved') + (i.manifest.note ? '. Note: ' + i.manifest.note : '') + '.');
   var obs = 0, rev = 0; uniq.forEach(function (s) { (s.obs || []).forEach(function (o) { if (o.status !== 'rejected') { obs++; if (o.status !== 'auto') rev++; } }); });
@@ -379,8 +379,8 @@ async function download(name, data) {
 }
 function viewPlan(i) {
   var acc = accepted(), checks = [
-    ['Coverage manifest approved', i.manifest.approved], ['At least one finding accepted, and none waiting for a second look', acc.length > 0 && !acc.some(function (f) { return f.stale; })],
-    ['Every intervention signed off', i.interventions.length > 0 && i.interventions.every(function (v) { return v.signedOff; })], ['Executive diagnosis written', !!(i.plan.diagnosis || '').trim()]];
+    ['Evidence approved', i.manifest.approved], ['At least one finding accepted, and none waiting for a second look', acc.length > 0 && !acc.some(function (f) { return f.stale; })],
+    ['Every opportunity signed off', i.interventions.length > 0 && i.interventions.every(function (v) { return v.signedOff; })], ['Executive diagnosis written', !!(i.plan.diagnosis || '').trim()]];
   var ready = checks.every(function (c) { return c[1]; }), slug = (i.name || 'investigation').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'investigation', B = reportBlocks(i);
   var touch = function () { i.report.approved = false; save(); };
   var action = function (a) {
@@ -408,7 +408,7 @@ function viewPlan(i) {
         btn('Export as Markdown', function () { download(slug + '-brand-development-plan-v' + i.report.version + '.md', blocksMd(B)); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-md' }),
         btn('Source register CSV', function () { var t = B.filter(function (b) { return b.k === 'table' && b.head[0] === 'ID'; })[0]; download(slug + '-source-register.csv', csv([t.head].concat(t.rows))); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-src' }),
         btn('Theme table CSV', function () { download(slug + '-themes.csv', csv(themeRows())); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-themes' })),
-      h('p', { class: 'small sub' }, (S.dl ? '' : 'Saving files is not available in this view. ') + 'The HTML export opens in Word and prints to PDF. Native Word and PDF export are not built yet.' + (i.demo ? ' Demonstration exports carry the fictional-data label.' : ''))),
+      h('p', { class: 'small sub' }, (S.dl ? '' : 'Saving files is not available in this view. ') + 'The HTML export opens in Word and prints to PDF.' + (i.demo ? ' Demonstration exports carry the fictional-data label.' : ''))),
     h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile' }, hingeSvg(1, 1, 'More & Other')), blocksDom(B))));
 }
 
@@ -416,9 +416,9 @@ function viewPlan(i) {
 function viewMethod(i) {
   var c = i.cfg || (i.cfg = {}), view = cfg(), N = { name: '', dim: 'functional', kind: 'objective', on: 'text', def: '', hints: '' };
   var num = function (label, key, hint) { var o = { v: view[key] }; return field(label, o, 'v', { id: key, type: 'number', step: key === 'minAssets' || key === 'minBrandAssets' || key === 'rareMinN' || key === 'reviewMinN' ? 1 : 0.05, min: 0, hint: hint, after: function () { if (isFinite(o.v) && o.v >= 0) { c[key] = o.v; log('Threshold changed', key + ' = ' + o.v); C.dedup(sources(), cfg()); save(); } } }); };
-  var connectors = [['Client uploads: text, PDF text layer, images', 'Working', ''], ['Pasted text and CSV import of manual captures', 'Working', ''], ['Websites', 'Not available', 'This page cannot reach other sites. Manual capture only.'], ['Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library', 'Manual only', 'Capture by hand and import. No API connection.'], ['Google Trends and Search Console exports', 'Not built', ''], ['PowerPoint, Word, video frames, audio, OCR', 'Not built', 'These files are recorded as not analysed.'], ['Image and text embeddings, visual similarity', 'Not built', 'Resemblance is lexical and verbal only.'], ['Teams, client reviewers, tenant isolation, billing', 'Not built', 'Cases are private to one account.'], ['Monitoring and review of proposed work', 'Not built', 'Baselines and report versions are recorded ready for it.']];
+  var connectors = [['Client uploads: text, PDF text layer, images', 'Working', ''], ['Pasted text and CSV import of manual captures', 'Working', ''], ['Websites', 'Not available', 'Paste the text or import a CSV.'], ['Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library', 'Manual only', 'Capture by hand and import. No API connection.'], ['Google Trends and Search Console exports', 'Not built', ''], ['PowerPoint, Word, video frames, audio, OCR', 'Not built', 'These files are recorded as not analysed.'], ['Image and text embeddings, visual similarity', 'Not built', 'Resemblance is lexical and verbal only.'], ['Teams, client reviewers, tenant isolation, billing', 'Not built', 'Cases are private to one account.'], ['Monitoring and review of proposed work', 'Not built', 'Baselines and report versions are recorded ready for it.']];
   return h('div', { class: 'stack' },
-    head('Reference', 'How the numbers are made', 'Every threshold is a starting point. Change any of them to suit the category, and the change is recorded in the audit trail.'),
+    head('Reference', 'How the numbers are made', 'Change any threshold to suit your category. Every change is recorded.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Working thresholds'),
       h('div', { class: 'form' }, num('Smallest denominator for a finding', 'minAssets', 'assets'), num('Assets a brand needs to be compared', 'minBrandAssets', 'assets'), num('Convention: subject share at least', 'sharedSubject', '0 to 1'), num('Convention: competitor presence at least', 'sharedPresence', '0 to 1'), num('Rare: competitor presence at most', 'rarePresenceMax', '0 to 1'), num('Review gap: share of reviews at least', 'reviewShare', '0 to 1'), num('Review gap and drift: own assets at most', 'expressedMax', '0 to 1'), num('Proof gap: unsupported share at least', 'proofGap', '0 to 1'), num('Close-pair lexical similarity', 'simThreshold', '0 to 1'), num('Variant: shared wording at least', 'nearDup', '0 to 1')),
       h('p', { class: 'small sub' }, 'Changing a threshold changes which patterns are proposed. Run the analysis again afterwards; accepted findings whose numbers move are flagged for a second look.')),
@@ -447,6 +447,7 @@ function render() {
   root.textContent = ''; paintSave(); paintBusy();
   var home = !i || S.view === 'investigations';
   document.body.className = home ? 'on-cob' : S.view === 'overview' ? 'on-cob in-case' : 'in-case';
+  document.getElementById('hd').className = 'hd' + (home || S.view === 'overview' ? ' hd--cob' : '') + (window.scrollY > 24 ? ' stuck' : '');
   document.getElementById('demo').hidden = !(i && i.demo && !home);
   if (home) add(root, [viewHome()]);
   else if (S.view === 'overview') {
@@ -486,6 +487,7 @@ window.addEventListener('hashchange', function () { var v = location.hash.slice(
 window.addEventListener('pagehide', function () { Store.flush(); });
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') Store.flush(); });
 document.getElementById('home').addEventListener('click', function (e) { e.preventDefault(); go('investigations'); });
+wireChrome();
 (async function boot() {
   render();
   await loadDemo(); render();

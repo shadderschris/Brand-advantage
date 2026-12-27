@@ -2,7 +2,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 
 import { boardAt } from '../../lib/hinge';
-import { CONTACT, Head } from '../Chrome';
+import { Foot, Head } from '../Chrome';
+import { CONTACT } from '../links';
 import './login.css';
 
 const TRI = boardAt(0), COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
@@ -26,8 +27,9 @@ export default function Login() {
     setState('idle');
   }
   return (
+    <>
+    <Head />
     <div className="bl g-cob">
-      <Head login />
       <main className="wrap">
         <div className="say">
           <svg viewBox="-500 -578 1000 867" aria-hidden="true">{TRI.map((Q, i) => <polygon key={i} points={Q.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')} fill={COLOURS[i]} />)}</svg>
@@ -51,5 +53,7 @@ export default function Login() {
         </div>
       </main>
     </div>
+    <Foot />
+    </>
   );
 }

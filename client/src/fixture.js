@@ -137,7 +137,7 @@ function build(core) {
   });
   sources.push({ id: 'SRC-' + String(S.length + 1).padStart(4, '0'), inv: 'demo', brandId: 'northfold', type: 'other', channel: 'Client upload', title: 'Sales deck', text: '', visual: '',
     sentiment: '', url: '', image: '', fileName: 'Northfold sales deck.pptx', capturedAt: '2026-12-01', publishedAt: '', geography: 'United Kingdom', rights: 'fixture', origin: 'fixture',
-    parse: 'unsupported', parseNote: 'PowerPoint parsing is not built yet. Nothing in this file was analysed.', excluded: false, obs: [], coded: null });
+    parse: 'unsupported', parseNote: 'PowerPoint files can’t be read. Nothing in this file was analysed; add it as a PDF or paste the text.', excluded: false, obs: [], coded: null });
   return { inv: inv, sources: sources };
 }
 /* The strategic read for the demonstration, written by hand to show the standard.

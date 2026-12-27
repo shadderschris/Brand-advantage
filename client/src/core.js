@@ -409,7 +409,7 @@ function candidates(inv, sources, book, cfg) {
       title: row[best].median >= cfg.simThreshold ? name(best) + ' reads close to ' + S + ' in this sample' : name(best) + ' is the nearest verbal neighbour, though not a close one',
       observation: 'Across ' + row[best].n + ' ' + S + ' assets, the median similarity to the nearest ' + name(best) + ' asset is ' + row[best].median.toFixed(2) + ' on a 0 to 1 lexical scale. ' + above.length + ' matched pairs sit at or above the working threshold of ' + cfg.simThreshold.toFixed(2) + '.',
       question: 'Read the matched pairs side by side. Could either line belong to the other brand?',
-      caveats: ['Lexical similarity (shared words and word pairs, TF-IDF cosine). It is not a probability that buyers confuse the brands.', 'The threshold is a pilot default and has not been calibrated against strategist-labelled pairs.'],
+      caveats: ['Lexical similarity (shared words and word pairs, TF-IDF cosine). It is not a probability that buyers confuse the brands.', 'The threshold is a working default and has not been calibrated against strategist-labelled pairs.'],
       metrics: [{ label: 'Median nearest-neighbour similarity', value: row[best].median.toFixed(2), n: row[best].n, N: row[best].n, scope: S + ' assets compared with ' + row[best].m + ' ' + name(best) + ' assets, advertising, website and social text' }],
       evidence: close.slice(0, 3).reduce(function (a, p) { return a.concat([p.a, p.b]); }, []) });
   }
@@ -422,11 +422,11 @@ var LENSES = [
   { id: 'eb', name: 'Distinctiveness', after: 'After Byron Sharp, How Brands Grow (2010), and Jenni Romaniuk, Building Distinctive Brand Assets (2018), Ehrenberg-Bass Institute.',
     holds: 'Brands grow mainly by reaching more buyers and by being easy to notice and recall in buying situations. Build a few assets that are famous and unique to the brand, use them consistently, and link the brand to many category entry points. Perceived differentiation matters much less than marketers assume.',
     contested: 'Critics, including Kantar’s brand equity researchers, argue that perceived meaningful difference still supports preference and pricing power, and that much of the evidence comes from frequently bought consumer categories.',
-    needs: 'Fame and uniqueness come from unprompted research with category buyers, and so does mental availability. From communications alone this tool can only show what brands put into the market.' },
+    needs: 'Fame and uniqueness come from unprompted research with category buyers, and so does mental availability. From communications alone Brand Advantage can only show what brands put into the market.' },
   { id: 'md', name: 'Meaningful difference', after: 'After Michael Porter, Competitive Advantage (1985), Al Ries and Jack Trout, Positioning (1981), and Kantar’s work on meaningful difference.',
     holds: 'Brands are chosen, and can charge more, when they offer something relevant that competitors do not, and buyers believe it.',
     contested: 'Ehrenberg-Bass research reports that buyers rarely see competing brands as different, and that users of rival brands describe them in similar terms. On that view difference is weak and hard to sustain.',
-    needs: 'Whether a difference is meaningful is a question for buyers. This tool shows only what is claimed and whether proof sits beside it.' },
+    needs: 'Whether a difference is meaningful is a question for buyers. Brand Advantage shows only what is claimed and whether proof sits beside it.' },
   { id: 'bs', name: 'Behavioural science', after: 'After Daniel Kahneman, Thinking, Fast and Slow (2011), Richard Thaler and Cass Sunstein, Nudge (2008), and Robert Cialdini, Influence (1984).',
     holds: 'Choices are shaped by context and mental shortcuts as much as by deliberate comparison: what others do, who vouches for it, how risky it feels and how easy it is.',
     contested: 'Many effects depend heavily on context, some well-known findings have not replicated, and an effect in an experiment is no guarantee of an effect in a market.',
@@ -434,7 +434,7 @@ var LENSES = [
   { id: 'ls', name: 'Long and short', after: 'After Les Binet and Peter Field, The Long and the Short of It (IPA, 2013) and The 5 Principles of Growth in B2B Marketing (LinkedIn B2B Institute, 2019).',
     holds: 'Growth needs both long-term brand building, which is broad and emotional, and short-term activation, which is targeted and rational. Their analysis put the most effective budget balance at about 60% brand to 40% activation on average, and about 46% to 54% in B2B.',
     contested: 'The evidence comes from campaigns entered for effectiveness awards, which are not a random sample, and the right balance varies by category, brand size and price.',
-    needs: 'Their finding is about budgets. This tool counts messages and has no spend data, so the mix below describes the work and cannot be read against those ratios.' }
+    needs: 'Their finding is about budgets. Brand Advantage counts messages and has no spend data, so the mix below describes the work and cannot be read against those ratios.' }
 ];
 var PRINCIPLES = [
   { id: 'social', name: 'Social proof', after: 'Cialdini', tags: ['B.SOCIALPROOF', 'R.TESTIMONIAL', 'R.NAMED_CLIENT'] },

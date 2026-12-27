@@ -43,12 +43,11 @@ export const SHIM = String.raw`
   window.BA_HOSTED = true;
   window.claude = { use: function (n) { return Promise.resolve(caps[n] || null); } };
   document.addEventListener('DOMContentLoaded', function () {
-    var foot = document.querySelector('.foot .wrap'); if (!foot || !B.email || B.dev) return;
-    var p = document.createElement('p'), b = document.createElement('button');
-    p.className = 'small'; p.textContent = 'Signed in as ' + B.email + '. ';
-    b.type = 'button'; b.className = 'link'; b.id = 'sign-out'; b.textContent = 'Sign out';
+    var foot = document.getElementById('acct'); if (!foot || !B.email || B.dev) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'link'; b.id = 'sign-out'; b.textContent = 'Sign out'; b.title = 'Signed in as ' + B.email;
     b.addEventListener('click', function () { api('POST', '/api/auth/logout').then(function () { location.href = '/login'; }, function () { location.href = '/login'; }); });
-    p.appendChild(b); foot.appendChild(p);
+    foot.appendChild(b);
   });
 })();
 `;

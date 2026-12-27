@@ -94,7 +94,7 @@ function readDetail(f, list) {
           btn(E ? 'Done editing' : 'Edit', function () { U.editRead = E ? null : f.id; render(); }, { line: true, id: 'edit-' + f.id }),
           f.status !== 'rejected' && U.rejecting !== f.id ? btn('Set aside', function () { U.rejecting = f.id; render(); }, { line: true, id: 'rej-' + f.id }) : null,
           f.status !== 'proposed' ? btn('Reopen', function () { f.status = 'proposed'; i.report.approved = false; log('Finding reopened', f.id); save(); render(); }, { line: true, s: true }) : null,
-          f.status === 'accepted' ? btn('Build an intervention on this', function () { var v = newIntervention([f]); S.ui.planTab = 'iv'; S.ui.iv = v.id; go('plan'); }, { line: true, id: 'build-' + f.id, arrow: true }) : null),
+          f.status === 'accepted' ? btn('Develop this opportunity', function () { var v = newIntervention([f]); S.ui.planTab = 'iv'; S.ui.iv = v.id; go('plan'); }, { line: true, id: 'build-' + f.id, arrow: true }) : null),
         U.rejecting === f.id ? h('div', { class: 'row' }, h('div', { style: 'flex:1;min-width:200px' }, reason), btn('Confirm', function () { if (!reason.value.trim()) return toast('Give a reason, so the record shows why it was set aside.'); f.status = 'rejected'; f.reason = reason.value.trim(); i.report.approved = false; U.rejecting = null; log('Finding rejected', f.id + ': ' + f.reason); save(); after(); }, { s: true, id: 'rejc-' + f.id })) : null)),
     h('div', { class: 'row', style: 'justify-content:space-between' }, k > 0 ? btn('Previous', function () { openFinding(reads[k - 1].id); }, { line: true, s: true }) : h('span'), k < reads.length - 1 ? btn('Next finding', function () { openFinding(reads[k + 1].id); }, { line: true, s: true, arrow: true }) : h('span')));
 }
@@ -117,7 +117,7 @@ function viewSignals(i) {
   var top = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k ? tagName(k) + ' (' + o[k] + ')' : 'None'; };
   var none = function (what, how) { return h('p', { class: 'note info small' }, 'No ' + what + ' in the evidence yet. ' + how); };
   return h('div', { class: 'stack', id: 'signals' },
-    h('p', { class: 'lede' }, 'What the market says back: what buyers search for, what customers of every brand write, and what the press covers. These sit beside what the brands say about themselves, and the strategic read draws on all of them.'),
+    h('p', { class: 'lede' }, 'What buyers search for, what customers write and what the press covers.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Share of branded search'),
       G.has.search && G.search.total ? [sigTable('Branded search by brand', ['Brand', 'Monthly searches', 'Share'], G.search.brands.map(function (x) { return [x.brand.name, fmt(x.vol), C.pct(x.vol / G.search.total)]; })),
         h('p', { class: 'small sub' }, 'Monthly estimates as entered from a keyword tool. Share is each brand’s part of the branded searches in this evidence, and is not market share.')] : none('search demand', 'Import keyword volumes by CSV on the Evidence step, with type “search”.')),
@@ -137,5 +137,5 @@ function layersCard() {
   var all = sources().filter(C.unique), n = function (t) { return all.filter(function (s) { return s.type === t; }).length; };
   return h('details', { class: 'card', id: 'layers' }, h('summary', null, 'Evidence layers: ' + LAYERS.filter(function (l) { return n(l[0]); }).length + ' of ' + LAYERS.length + ' collected'),
     h('div', { class: 'stack tight', style: 'margin-top:12px' }, sigTable('Evidence layers', ['Layer', 'Sources'], LAYERS.map(function (l) { return [l[1] + ' · ' + l[2], n(l[0])]; })),
-      h('p', { class: 'small sub' }, 'Every layer comes in by paste, upload or CSV today. This build has no live connection to ad libraries, keyword tools, review sites or news. Those need an account with each provider.')));
+      h('p', { class: 'small sub' }, 'Paste, upload or import each layer as a CSV.')));
 }

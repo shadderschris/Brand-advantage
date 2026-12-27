@@ -44,8 +44,8 @@ function showSource(id) {
 }
 function gate(i) {
   if (i.manifest.approved) return null;
-  return h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Approve the coverage manifest first'),
-    h('p', null, i.manifest.stale ? 'The evidence changed after the manifest was approved, so approval was withdrawn.' : 'Analysis stays closed until someone has looked at what was collected, what is missing and what was left out.', ' A sparse, honest investigation is better than a complete-looking one.'),
+  return h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Check the evidence first'),
+    h('p', null, i.manifest.stale ? 'The evidence has changed since it was approved, so it needs another look.' : 'Look at what was collected and what’s missing, then approve it to open the analysis.'),
     h('div', null, btn('Check coverage', function () { S.ui.evTab = 'coverage'; go('evidence'); }, { arrow: true })));
 }
 
@@ -64,20 +64,19 @@ function viewHome() {
       h('div', { class: 'row inv-a' }, btn('Open', function () { openInv(i.id, 'overview'); }, { id: 'open-' + i.id }),
         i.demo ? null : twoStep('Delete', 'Confirm delete', function () { Store.delInv(i, S.src[i.id] || []); S.invs = S.invs.filter(function (x) { return x !== i; }); delete S.src[i.id]; render(); })));
   };
-  var storeLine = Store.mode === 'account' ? (window.BA_HOSTED ? 'Your investigations are saved to your workspace and follow you across devices.' : 'Your investigations are saved privately to your account and follow you across devices.') : Store.mode === 'browser' ? 'Account storage was not available in this view, so investigations are saved in this browser only.' : Store.mode === 'starting' ? 'Connecting to storage.' : 'Storage is unavailable in this view. Anything you create will be lost when you close the page.';
+  var storeLine = Store.mode === 'account' ? (window.BA_HOSTED ? 'Saved to your workspace, on every device you use.' : 'Your investigations are saved privately to your account and follow you across devices.') : Store.mode === 'browser' ? 'Account storage was not available in this view, so investigations are saved in this browser only.' : Store.mode === 'starting' ? 'Connecting to storage.' : 'Storage is unavailable in this view. Anything you create will be lost when you close the page.';
   return h('main', null,
     h('section', { class: 'hero' }, h('div', { class: 'wrap' }, h('h1', null, 'Investigations'),
-      h('p', { class: 'lede' }, 'If competitors can offer much the same thing as you, what makes people want to choose you?'),
+      h('p', { class: 'lede' }, 'When everyone can do more, what makes you worth choosing?'),
       h('div', { class: 'row' }, btn('New investigation', function () { var i = blankInv(); S.invs.push(i); S.src[i.id] = []; S.cur = i.id; resetUi(); log('Investigation created', ''); save(); go('brief'); }, { id: 'new-inv', disabled: Store.mode === 'starting' }), h('span', { class: 'small' }, storeLine)))),
     h('div', { class: 'wrap band stack' },
     S.loadError ? h('p', { class: 'note warn' }, 'Your saved investigations could not be loaded this time. They have not been deleted. Check your connection and reload.') : null,
     h('ul', { class: 'invs' }, S.invs.map(card)),
-    !own.length && Store.mode !== 'starting' ? h('p', { class: 'note info' }, 'Your own investigations will appear here. Open the demonstration to follow the whole path from source to brief, then start one with real material.') : null,
-    h('div', { class: 'card' }, h('details', null, h('summary', null, 'What Brand Advantage does today, and what comes later'),
-      h('div', { class: 'grid2', style: 'margin-top:12px' },
-        h('div', null, h('p', { class: 'label' }, 'Working now'), h('ul', { class: 'small' }, ['Create an investigation with an approved comparison set', 'Paste, upload (text, PDF text, images) or CSV-import evidence, each with a stable source ID, rights flag and content hash', 'Exact-duplicate and variant detection, so repeats do not inflate counts', 'A coverage manifest that must be approved before analysis opens', 'A versioned codebook; keyword-rule coding, and AI coding where every excerpt is checked against its source', 'Metrics with numerator, denominator and scope; thin evidence is left out, never shown as zero', 'Verbal resemblance, matched pairs side by side, recurring language', 'Asset inventory, findings review, interventions with commissioning briefs', 'A Brand Development Plan that needs approval before export'].map(function (x) { return h('li', null, x); }))),
-        h('div', null, h('p', { class: 'label' }, 'Not available yet'), h('ul', { class: 'small' }, ['Website and ad-library collection: a page like this cannot reach other sites, so capture is manual', 'Visual similarity and embeddings: resemblance here is verbal and lexical only', 'PowerPoint, Word, video and OCR parsing', 'Teams, client reviewer access and tenant isolation: each person’s cases are private to their own account', 'Word and PDF export: this build exports HTML, Markdown and CSV', 'Monitoring, creative review, billing', 'A reviewed golden set to measure how reliable the automated coding is'].map(function (x) { return h('li', null, x); })),
-          h('p', { class: 'small sub' }, 'Brand Advantage is in private beta.')))))));
+    !own.length && Store.mode !== 'starting' ? h('p', { class: 'note info' }, 'Your own investigations will appear here. Open Northfold to see a finished one first.') : null,
+    h('div', { class: 'card' }, h('details', null, h('summary', null, 'What to bring, and what you’ll get'),
+      h('div', { class: 'grid2' },
+        h('div', null, h('p', { class: 'label' }, 'Bring what you have'), h('ul', null, ['Advertising, website copy and social posts', 'Customer reviews and press coverage', 'Search data from a keyword tool', 'Brand guidelines and strategy documents'].map(function (x) { return h('li', null, x); }))),
+        h('div', null, h('p', { class: 'label' }, 'Finish with'), h('ul', null, ['The places you sound like your competitors', 'What customers value that your advertising leaves out', 'The opportunities worth pursuing, with a brief for each', 'A plan that opens in Word and prints to PDF'].map(function (x) { return h('li', null, x); }))))))));
 }
 
 /* ---------- setup ---------- */
@@ -95,7 +94,7 @@ function viewSetup(i) {
         twoStep('Remove', n ? 'It has ' + plural(n, 'source') + ': remove those first' : 'Confirm remove', function () { if (n) return; i.brands = i.brands.filter(function (x) { return x !== b; }); log('Comparator removed', b.name); save(); render(); })));
   };
   return h('div', { class: 'stack' },
-    head('Stage 1 of 5', 'Brief', 'Everything that follows is judged against the decision the business has to make, so begin with that.'),
+    head('Stage 1 of 5', 'Brief', 'Start with the decision your business has to make, and who you’re up against.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'The decision'),
       h('div', { class: 'form' },
         field('Brand under investigation', sub, 'name', { id: 'subject', after: function () { i.name = sub.name; save(); }, rerender: true }), field('Category', i, 'category', { rerender: true }),
@@ -161,7 +160,7 @@ function viewEvidence(i) {
       var r = await importCsv(text, base()); evidenceChanged('CSV imported'); U.csvRejected = r.rejected; render(); toast(plural(r.added, 'row') + ' imported' + (r.rejected.length ? ', ' + r.rejected.length + ' rejected.' : '.'));
     }, { id: 'add-csv' })),
     U.csvRejected && U.csvRejected.length ? h('div', { class: 'note warn small' }, h('p', { class: 'label' }, 'Rows left out'), U.csvRejected.slice(0, 12).map(function (x) { return h('p', null, x); })) : null);
-  else panel = h('div', { class: 'note warn' }, h('p', { class: 'label' }, 'Not available in this build'), h('p', { class: 'small' }, 'A page like this cannot reach other websites, so there is no automatic collection from sites, the Meta Ad Library, Google Ads Transparency Center or the LinkedIn Ad Library. Capture by hand: paste the text, upload a screenshot, and keep the link as the reference. Nothing is collected behind a login or paywall.'));
+  else panel = h('div', { class: 'note warn' }, h('p', { class: 'label' }, 'Add website and advertising copy by hand'), h('p', { class: 'small' }, 'Paste the text or upload a screenshot, and keep the link as your reference. The Meta Ad Library, the Google Ads Transparency Center and the LinkedIn Ad Library are all good places to look.'));
 
   var list = all.filter(function (s) {
     if (U.evBrand && s.brandId !== U.evBrand) return false; if (U.evType && s.type !== U.evType) return false;
@@ -243,14 +242,14 @@ function viewCoverage(i) {
   };
   var needNote = gaps.length || uncoded || thin.length;
   return h('div', { class: 'stack' },
-    head('Coverage manifest', 'What was collected, what is missing and what was left out', 'Missing evidence is shown as missing. It is never counted as zero activity.'),
+    head('Coverage', 'What was collected, what is missing and what was left out', 'Missing evidence is shown as missing. It is never counted as zero activity.'),
     h('div', { class: 'card stack tight' },
       h('div', { class: 'scroll' }, h('table', null, h('caption', { class: 'vh' }, 'Unique usable assets by brand and source type'),
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Brand'), types.map(function (t) { return h('th', { scope: 'col' }, C.TYPES[t]); }), h('th', { scope: 'col', class: 'num' }, 'Unique'), h('th', { scope: 'col', class: 'num' }, 'Duplicates'), h('th', { scope: 'col', class: 'num' }, 'Not analysed'), h('th', { scope: 'col', class: 'num' }, 'Not coded'))),
         h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', { scope: 'row' }, r.brand.name, h('br'), h('span', { class: 'small sub', style: 'font-weight:400' }, ROLES[r.brand.role] + (r.brand.approved === false ? ', not approved' : ''))), types.map(function (t) { return cell(r, t); }), h('td', { class: 'num' }, r.unique), h('td', { class: 'num' }, r.dup), h('td', { class: 'num' }, r.failed), h('td', { class: 'num' }, r.uncoded)); })))),
-      h('p', { class: 'small sub' }, 'Counts are unique creatives: exact duplicates and close variants of the same execution within a brand count once. Nothing here is weighted by media spend or exposure, because no source in this build provides it. Advertising and website evidence is expected for the subject and each approved direct competitor.')),
+      h('p', { class: 'small sub' }, 'Duplicates and close variants count once, and nothing is weighted by media spend.')),
     problems.length ? h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Failures and exclusions'), h('div', { class: 'rows small' }, problems.map(function (s) { return h('div', { class: 'row' }, srcChip(s.id), h('span', null, bname(s.brandId) + ' · ' + (s.fileName || s.title || C.TYPES[s.type]) + ' · ' + (s.excluded ? 'Excluded by a strategist' : s.parseNote || 'Not analysed'))); }))) : null,
-    h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, i.manifest.approved ? 'Manifest approved' : 'Approve the manifest'),
+    h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, i.manifest.approved ? 'Manifest approved' : 'Approve the evidence'),
       gaps.length ? h('div', { class: 'note warn' }, h('p', { class: 'label' }, plural(gaps.length, 'gap') + ' against what was expected'), h('p', { class: 'small' }, gaps.join('; ') + '. Collect it, or mark it unavailable if it does not exist or cannot be accessed.')) : h('p', { class: 'note' }, 'No gaps against expected advertising and website evidence.'),
       thin.length ? h('p', { class: 'note warn small' }, thin.join(', ') + (thin.length === 1 ? ' has' : ' have') + ' fewer than ' + cfg().minBrandAssets + ' unique assets and will be left out of category presence rather than counted as not using a theme.') : null,
       uncoded ? h('p', { class: 'note warn small' }, plural(uncoded, 'unique asset') + ' not coded yet. Uncoded assets stay out of every denominator.') : null,

@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { boardAt, easeInOut } from '../lib/hinge';
 
-/* On the rose field the fourth piece is cobalt, so all four stay visible. */
-const COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#1D2CC4'];
+/* On the orange field the third piece is cobalt, as in the studio's own hero. */
+const COLOURS = ['#F2B233', '#EFE6D6', '#1D2CC4', '#F0A7A1'];
 
 const pts = (Q: number[][]) => Q.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
 

@@ -52,7 +52,7 @@ function viewFrameworks(i) {
       h('p', { class: 'small sub' }, '"Neither" is mostly rational product description with no call to action: it is neither building feeling nor asking for a response.')));
   }
   return h('div', { class: 'stack' },
-    h('p', null, 'Four schools of thought, each read against the same evidence. They disagree with one another, and none is the house view.'),
+    h('p', null, 'Four schools of thought read the same evidence, and they don’t always agree.'),
     seg(names, id, function (k) { U.lens = k; render(); }, 'Framework'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, L.name), h('p', { class: 'small sub' }, L.after), h('div', { class: 'claim interp' }, h('p', { class: 'label' }, 'What it holds'), h('p', null, L.holds)), h('div', { class: 'claim counter' }, h('p', { class: 'label' }, 'Where it is contested'), h('p', null, L.contested))),
     body,

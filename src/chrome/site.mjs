@@ -18,11 +18,12 @@ const LEGAL = [['/privacy/', 'Privacy policy'], ['/cookies/', 'Cookie policy'], 
 /** In the workspace, links open in a new tab so nobody loses their place in an investigation. */
 const maker = (tab) => (path, label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${S}${path}"${tab ? ' target="_blank" rel="noopener"' : ''}>${nb(label)}</a>`;
 
+/** The main button asks for access to the platform. People in the workspace already have it, so they don't see one. */
 export function headerHTML(ground = '', tab = false) {
-  const a = maker(tab);
+  const a = maker(tab), access = tab ? '' : '<a class="btn" href="/request-access">Request&nbsp;access</a>';
   const wm = `<a class="wm" href="${S}/"${tab ? ' target="_blank" rel="noopener"' : ''} aria-label="More &amp; Other, home">${mark}More &amp;&nbsp;Other</a>`;
-  return `<header class="hd ${ground}" id="hd"><div class="wrap">${wm}<nav class="nav" aria-label="Main">${NAV.map(([p, l]) => a(p, l)).join('')}${a('/find-your-advantage/', 'Find Your Advantage', 'ba')}${a('/contact/', 'Get in Touch', 'btn')}</nav><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>`
-    + `<div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="top">${wm}<button class="mbtn" id="mclose" type="button">Close</button></div><ul>${MENU.map(([p, l]) => `<li>${a(p, l)}</li>`).join('')}</ul><div class="mba">${a('/find-your-advantage/', 'Find Your Advantage', 'mba-h')}</div>${a('/contact/', 'Get in Touch', 'btn')}<p class="mpf"><a href="/">Brand Advantage platform, in beta</a><a href="/app">Sign in</a></p></div></div>`;
+  return `<header class="hd ${ground}" id="hd"><div class="wrap">${wm}<nav class="nav" aria-label="Main">${NAV.map(([p, l]) => a(p, l)).join('')}${a('/find-your-advantage/', 'Find Your Advantage', 'ba')}${access}</nav><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>`
+    + `<div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="top">${wm}<button class="mbtn" id="mclose" type="button">Close</button></div><ul>${MENU.map(([p, l]) => `<li>${a(p, l)}</li>`).join('')}</ul><div class="mba">${a('/find-your-advantage/', 'Find Your Advantage', 'mba-h')}</div>${access}<p class="mpf"><a href="/">Brand Advantage platform, in beta</a><a href="/app">Sign in</a></p></div></div>`;
 }
 
 export function footerHTML(note = '', tab = false) {

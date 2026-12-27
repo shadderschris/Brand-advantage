@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 
 import { boardAt } from '../../lib/hinge';
 import { Foot, Head } from '../Chrome';
-import { CONTACT } from '../links';
+import { ACCESS } from '../links';
 import './login.css';
 
 const TRI = boardAt(0), COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
@@ -49,7 +49,7 @@ export default function Login() {
               </>
             )}
             {note ? <p role="alert" className="note">{note}</p> : null}
-            <p className="small">Brand Advantage is in private beta. <a href={CONTACT}>Request access</a></p>
+            <p className="small">Brand Advantage is in private beta. <a href={ACCESS}>Request access</a></p>
         </div>
       </main>
     </div>

@@ -2,7 +2,7 @@ import './home.css';
 import Hinge from './Hinge';
 import Reveal from './Reveal';
 import { Foot, Head } from './Chrome';
-import { ASSESSMENT, CONTACT } from './links';
+import { ACCESS, ASSESSMENT, CONTACT } from './links';
 
 export const metadata = {
   title: 'Brand Advantage | More & Other',
@@ -48,7 +48,7 @@ export default function Home() {
             <div className="hero-b">
               <p className="lede">Our proprietary framework and technology for understanding what a brand is worth and how to grow it.</p>
               <p className="l2">It shows where your brand stands, what sets it apart and what it could do next.</p>
-              <p className="acts"><a className="btn" href={CONTACT}>Request access</a><a className="go in" href="/app">Sign in</a></p>
+              <p className="acts"><a className="btn" href={ACCESS}>Request access</a><a className="go in" href="/app">Sign in</a></p>
             </div>
           </div>
           <Hinge className="board" />
@@ -112,8 +112,8 @@ export default function Home() {
 
         <section className="next g-cob"><div className="wrap sec">
           <h2>Discover where your next advantage could come from</h2>
-          <p className="lede">Brand Advantage is in private beta. Tell us about your brand and we’ll be in touch about access.</p>
-          <p className="acts"><a className="btn" href={CONTACT}>Request access</a></p>
+          <p className="lede">Brand Advantage is in private beta. Tell us which brand you’d like to look at and we’ll be in touch about access.</p>
+          <p className="acts"><a className="btn" href={ACCESS}>Request access</a></p>
         </div></section>
       </main>
 

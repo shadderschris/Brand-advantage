@@ -1,7 +1,7 @@
 import './home.css';
 import './not-found.css';
 import { Foot, Head } from './Chrome';
-import { CONTACT } from './links';
+import { ACCESS } from './links';
 import { boardAt } from '../lib/hinge';
 
 export const metadata = { title: 'Page not found | Brand Advantage', robots: { index: false, follow: false } };
@@ -39,7 +39,7 @@ export default function NotFound() {
               <p className="kick">Page not found</p>
               <h1>We can&rsquo;t find that page</h1>
               <p className="lede">It may have moved, or there&rsquo;s a typo in the address. Try one of these instead.</p>
-              <p className="acts"><a className="btn" href="/">Back to Brand Advantage</a><a className="go" href={CONTACT}>Request access</a></p>
+              <p className="acts"><a className="btn" href="/">Back to Brand Advantage</a><a className="go" href={ACCESS}>Request access</a></p>
             </div>
             <MissingPiece />
           </div>

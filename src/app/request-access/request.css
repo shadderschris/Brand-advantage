@@ -1,0 +1,14 @@
+/* Request access: the sign-in page's shape with more fields. */
+.ra main{align-items:start;align-content:start}
+.ra h1:focus{outline:0}
+.ra .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(20px,2.6vw,40px)}
+.ra .full{grid-column:1/-1}
+.ra label i{font-style:normal;font-weight:400;color:var(--bone);opacity:.8}
+.ra ::placeholder{color:var(--bone);opacity:.6}
+.bl select{display:block;width:100%;min-height:54px;padding:8px 32px 8px 0;font:inherit;font-size:1.2rem;color:var(--bone);border:0;border-bottom:1px solid rgba(239,230,214,.7);border-radius:0;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M0 0h14L7 9z' fill='%23F2B233'/%3E%3C/svg%3E") no-repeat right 4px center/14px}
+.bl select:focus{outline:0;border-bottom-color:var(--saf);box-shadow:0 2px 0 var(--saf)}
+.bl select option{color:var(--ink)}
+.ra [aria-invalid]{border-bottom-color:var(--ros)}
+.ra .er{margin-top:8px;color:var(--ros);font-weight:500;font-size:1rem}
+.ra .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}
+@media (max-width:560px){.ra .fg{grid-template-columns:minmax(0,1fr);gap:24px}}

@@ -9,7 +9,7 @@ export const metadata = {
 
 const CONTACT = 'https://www.moreandother.com/contact/';
 
-const PILOT = CONTACT + '?topic=your-other';
+const YOUR_OTHER = CONTACT + '?topic=your-other';
 
 const STEPS = [
   ['Define your market', 'Identify the brand, its competitors and the strategic questions you want to answer.'],
@@ -124,11 +124,11 @@ export default function Home() {
 
         <div className="mo-sheet" data-rv><section className="s-ink mo-on-cobalt" id="your-other">
           <div className="in two">
-            <h2>Your Other would put this to work on one business</h2>
+            <h2>Your Other puts this to work for one business</h2>
             <div className="prose">
-              <p className="lede">Your Other by More &amp; Other is a service we’re preparing to pilot. A strategist, the specialists you need and AI set up around your business would use Brand Advantage to bring you opportunities you haven’t asked for.</p>
-              <p className="lede">You’d work with people at More &amp; Other, so there’d be no new dashboard to learn. The software here stays in private beta, and signing in works as it does now.</p>
-              <div className="row"><a className="mo-btn" href={PILOT}>Register interest in a pilot</a></div>
+              <p className="lede">Your Other by More &amp; Other is a continuing relationship, dedicated to what your business could become. A senior strategist works with you throughout, using Brand Advantage and specialist AI to find new sources of demand.</p>
+              <p className="lede">The better we know your business, the more valuable our thinking can become, and we’ll bring you opportunities before you’ve written a brief.</p>
+              <div className="row"><a className="mo-btn" href={YOUR_OTHER}>Discuss Your Other</a></div>
             </div>
           </div>
         </section></div>

@@ -47,14 +47,11 @@ html:has(.s){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-
 .level{grid-template-rows:repeat(var(--r,4),auto)}
 .level>*{display:grid;grid-template-rows:subgrid;grid-row:span var(--r,4);align-content:start;justify-items:start;row-gap:0}
 .level>*>*{margin-top:0}
-.photo{height:clamp(260px,38vw,860px);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
 @media(max-width:860px){
   .split>.wrap,.split-g{grid-template-columns:minmax(0,1fr);row-gap:22px}
   .split .t{padding-top:0}
   .level{grid-template-rows:none}
   .level>*{grid-row:auto;grid-template-rows:none}
-  .photo{height:62vw}
   .sm .btn{min-height:56px}
 }
 .hero{position:relative;overflow:hidden}

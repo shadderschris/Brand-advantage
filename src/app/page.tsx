@@ -26,8 +26,8 @@ const STEPS = [
 const SCHOOLS: [string, string, string, number, string][] = [
   ['Distinctiveness', 'How easily do people recognise you?', 'g-cob', 0, 'var(--saf)'],
   ['Meaningful difference', 'What makes you worth choosing over the alternatives?', 'g-saf', 3, 'var(--cob)'],
-  ['Behavioural science', 'Where could choosing you be easier?', 'g-per', 2, 'var(--bone)'],
-  ['Long and short', 'Are you building future demand as well as today’s sales?', 'g-ros', 1, 'var(--per)'],
+  ['Behavioural science', 'Where could choosing you be easier?', 'g-ink', 2, 'var(--saf)'],
+  ['Long and short', 'Are you building future demand as well as today’s sales?', 'g-ros', 1, 'var(--cob)'],
 ];
 
 const DIM = ['#34314F', '#2B2842', '#3C3959', '#312E4A'], LIT = ['var(--saf)', 'var(--bone)', 'var(--per)', 'var(--ros)'];
@@ -125,7 +125,6 @@ export default function Home() {
         </div></section>
         <ul className="briefs schools">{SCHOOLS.map(([n, q, g, i, fill]) => <li key={n} className={g}><h3>{n}</h3><p>{q}</p><Piece n={i} fill={fill} /></li>)}</ul>
 
-        <div className="photo"><img src="/brand/other-side.jpg" width={2000} height={1100} loading="lazy" alt="A pink and blue building with a person waving from a high window, and the same building seen in reverse in cobalt and orange" /></div>
         <section className="sec split g-per" id="your-other"><div className="wrap">
           <div><h2><Lines of={['Meet the other side', 'of your business']} /></h2><p className="sub">Your Other by More&nbsp;&amp;&nbsp;Other</p></div>
           <div className="t">

@@ -125,6 +125,11 @@ export default function Home() {
         </div></section>
         <ul className="briefs schools">{SCHOOLS.map(([n, q, g, i, fill]) => <li key={n} className={g}><h3>{n}</h3><p>{q}</p><Piece n={i} fill={fill} /></li>)}</ul>
 
+        <picture className="photo">
+          <source media="(max-width:860px)" srcSet="/brand/eclipse-phone.jpg" width={1440} height={960} />
+          <img src="/brand/eclipse.jpg" width={2880} height={1382} alt="Seven views of one moon during a lunar eclipse, turning from white to deep orange." loading="lazy" />
+        </picture>
+
         <section className="sec split g-per" id="your-other"><div className="wrap">
           <div><h2><Lines of={['Meet the other side', 'of your business']} /></h2><p className="sub">Your Other by More&nbsp;&amp;&nbsp;Other</p></div>
           <div className="t">

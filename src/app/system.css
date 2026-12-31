@@ -335,6 +335,8 @@ body main .sec.end .acts{margin-top:0}
 .schools h3+p{margin-top:14px;font-size:var(--s-body);font-weight:400;letter-spacing:0;line-height:1.45}
 @media(max-width:1000px){.schools{grid-template-columns:1fr 1fr}.schools li:nth-child(n){padding-inline:var(--edge)}}
 @media(max-width:620px){.schools{grid-template-columns:minmax(0,1fr)}}
+/* photo band: the whole picture, edge to edge. Lunar eclipse by Jake Hills, Unsplash licence */
+.photo{display:block;background:#030202}.photo img{display:block;width:100%;height:auto}
 /* sign-in and access request */
 .talk{min-height:min(calc(100svh - var(--bar)),660px)}
 .talk h1:focus{outline:0}

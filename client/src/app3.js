@@ -1,10 +1,11 @@
 /* ---------- journey: five stages, one next step ---------- */
 var STEPS = [['brief', 'Brief'], ['evidence', 'Evidence'], ['compare', 'Compare'], ['findings', 'Findings'], ['plan', 'Plan']];
 var STEP_HELP = { brief: 'The decision and who you are compared with', evidence: 'What every brand puts into the market', compare: 'Where you stand out, and where you don’t', findings: 'What it means, and what to do about it', plan: 'Develop the opportunities, then write the briefs' };
+function pieces(t) { var v = hingeSvg(t, t, ['#F2B233', '#EFE6D6', '#19172A', '#F0A7A1']); v.setAttribute('class', 'pcs'); return v; }
 function hingeBoard(i, J) {
   var done = STEPS.filter(function (s) { return J[s[0]].s === 'done'; }).length, to = done / STEPS.length;
   S.hinge = S.hinge || {}; var from = S.hinge[i.id] === undefined ? 0 : S.hinge[i.id]; S.hinge[i.id] = to;
-  return hingeSvg(from, to, plural(done, 'stage') + ' of ' + STEPS.length + ' complete');
+  return hingeSvg(from, to, ['#F2B233', '#EFE6D6', '#E8613A', '#19172A'], plural(done, 'stage') + ' of ' + STEPS.length + ' complete');
 }
 function journey(i) {
   var all = S.src[i.id] || [], uniq = all.filter(C.unique), unc = uniq.filter(function (s) { return !C.coded(s); }).length;
@@ -33,11 +34,11 @@ function viewOverview(i) {
         h('span', { class: 'what' }, h('strong', null, s[1]), h('span', { class: 'small sub' }, STEP_HELP[s[0]]), h('span', { class: 'small' }, st.t)),
         next ? h('span', { class: 'b s', 'aria-hidden': 'true' }, 'Continue') : chip(STATE_LABEL[st.s], st.s === 'done' ? 'ok' : '')));
     }))),
-    h('p', { class: 'small sub' }, h('button', { type: 'button', class: 'link', onclick: function () { go('method'); } }, 'How the numbers are made'), ' · the codebook, thresholds and audit trail.'));
+    h('p', { class: 'small sub' }, h('button', { type: 'button', class: 'link', onclick: function () { go('method'); } }, 'How the numbers are made'), ': the codebook, thresholds and audit trail.'));
 }
 function viewEvidencePage(i) {
   var U = S.ui, tab = U.evTab || 'sources', J = journey(i);
-  return h('div', { class: 'stack' }, head('Stage 2 of 5', 'Evidence', 'Add what each brand puts into the market, then check what’s missing.'),
+  return h('div', { class: 'stack' }, head('Evidence', 'Add what each brand puts into the market, then check what’s missing.'),
     subtabs({ sources: 'Sources', coverage: i.manifest.approved ? 'Coverage: approved' : 'Check coverage' }, tab, function (k) { U.evTab = k; render(); }, 'Evidence views'),
     tab === 'sources' && sources().length ? layersCard() : null,
     bodyOf(tab === 'coverage' ? viewCoverage : viewEvidence, i),
@@ -46,8 +47,8 @@ function viewEvidencePage(i) {
 }
 function viewComparePage(i) {
   var U = S.ui, tab = U.cmpTab || 'side';
-  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Stage 3 of 5', 'Compare'), g);
-  return h('div', { class: 'stack' }, head('Stage 3 of 5', 'Compare', 'See where you sound like everyone else, and whether it stops people choosing you.'),
+  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Compare'), g);
+  return h('div', { class: 'stack' }, head('Compare', 'See where you sound like everyone else, and whether it stops people choosing you.'),
     subtabs({ side: 'Side by side', themes: 'Themes', language: 'Language', assets: 'Assets', signals: 'Signals', lenses: 'Frameworks' }, tab, function (k) { U.cmpTab = k; render(); }, 'Comparison views'),
     bodyOf(tab === 'assets' ? viewAssets : tab === 'lenses' ? viewFrameworks : tab === 'signals' ? viewSignals : viewCategory, i),
     nextBar('findings', 'review the findings'));
@@ -78,7 +79,7 @@ function recurring(types) {
   return out;
 }
 function viewCategory(i) {
-  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Category intelligence', 'How the category looks and sounds'), g);
+  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('How the category looks and sounds'), g);
   var U = S.ui, types = SCOPES[U.scope][1], sub = subject(), comp = directs(), compIds = comp.map(function (b) { return b.id; }), c = cfg(), all = sources();
   var cols = [sub].concat(comp), dims = {}, any = false;
   book().forEach(function (t) {
@@ -111,12 +112,12 @@ function viewCategory(i) {
     pairCard = h('div', { class: 'stack tight' },
       h('div', { class: 'card flat' }, h('div', { class: 'pair' }, side(a), side(b))),
       h('div', { class: 'row', style: 'justify-content:space-between' },
-        h('p', { class: 'small' }, h('strong', null, 'Pair ' + (U.pair + 1) + ' of ' + pairs.length), ' · lexical similarity ' + p.sim.toFixed(2) + (p.sim >= c.simThreshold ? ', above' : ', below') + ' the working threshold of ' + c.simThreshold.toFixed(2) + (p.terms.length ? ' · shared: ' + p.terms.join(', ') : '')),
+        h('p', { class: 'small' }, h('strong', null, 'Pair ' + (U.pair + 1) + ' of ' + pairs.length), ', lexical similarity ' + p.sim.toFixed(2) + (p.sim >= c.simThreshold ? ', above' : ', below') + ' the working threshold of ' + c.simThreshold.toFixed(2) + (p.terms.length ? '. Shared: ' + p.terms.join(', ') : '')),
         h('div', { class: 'row' }, btn('Previous', function () { U.pair = (U.pair - 1 + pairs.length) % pairs.length; render(); }, { line: true, s: true, id: 'pair-prev' }), btn('Next', function () { U.pair = (U.pair + 1) % pairs.length; render(); }, { s: true, id: 'pair-next', arrow: true }))));
   }
   var order = [sub.id].concat(compIds).filter(function (id) { return res.counts[id]; });
   var matrix = order.length > 1 ? h('div', { class: 'scroll' }, h('table', null, h('caption', { class: 'vh' }, 'Median nearest-neighbour lexical similarity between brands'),
-    h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'From ↓ to →'), order.map(function (id) { return h('th', { scope: 'col', class: 'num' }, bname(id)); }), h('th', { scope: 'col', class: 'num' }, 'Assets'))),
+    h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'From (row) to (column)'), order.map(function (id) { return h('th', { scope: 'col', class: 'num' }, bname(id)); }), h('th', { scope: 'col', class: 'num' }, 'Assets'))),
     h('tbody', null, order.map(function (ra) { return h('tr', null, h('th', { scope: 'row' }, bname(ra)), order.map(function (rb) { var m = (res.matrix[ra] || {})[rb]; return h('td', { class: 'num' + (m ? '' : ' na') }, m ? m.median.toFixed(2) : '–'); }), h('td', { class: 'num' }, res.counts[ra])); })))) : null;
   var rec = recurring(types);
   var collage = [sub].concat(comp).map(function (b) {
@@ -125,7 +126,7 @@ function viewCategory(i) {
   }).filter(Boolean);
 
   var tab = U.cmpTab || 'side', scopeSel = h('select', { id: 'scope', onchange: function () { U.scope = scopeSel.value; U.pair = 0; render(); } }, Object.keys(SCOPES).map(function (k) { return h('option', { value: k }, SCOPES[k][0]); })); scopeSel.value = U.scope;
-  var scope = h('label', { class: 'f', for: 'scope', style: 'max-width:340px' }, 'Evidence compared', scopeSel);
+  var scope = h('label', { class: 'f', for: 'scope', style: 'max-width:27em' }, 'Evidence compared', scopeSel);
   if (tab === 'side') return h('div', { class: 'stack' }, scope,
     h('div', { class: 'stack tight' }, h('p', null, 'The closest-sounding lines from different brands. Could either one belong to the other brand?'),
       h('div', { class: 'row' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'subj-only', checked: U.subjOnly, onchange: function (e) { U.subjOnly = e.target.checked; U.pair = 0; render(); } }), 'Only pairs involving ' + sub.name), h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'mask', checked: U.mask, onchange: function (e) { U.mask = e.target.checked; render(); } }), 'Hide brand names')),
@@ -139,13 +140,13 @@ function viewCategory(i) {
       adj.length ? h('p', { class: 'small sub' }, 'Adjacent comparators (' + adj.map(function (b) { return b.name + ', ' + ROLES[b.role].toLowerCase(); }).join('; ') + ') are kept out of this benchmark.') : null));
   return h('div', { class: 'stack' }, scope,
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Phrases several brands use'),
-      rec.length ? h('div', { class: 'rows small' }, rec.map(function (e) { return h('div', { class: 'stack tight', style: 'gap:6px' }, h('p', null, h('strong', null, '\u201c' + e.phrase + '\u201d'), ' \u00b7 ' + e.n + ' brands: ' + Object.keys(e.brands).map(bname).join(', ')), h('div', { class: 'row' }, e.ids.slice(0, 8).map(srcChip))); })) : h('p', { class: 'small sub' }, 'No three-word phrase is used by three or more brands in this scope.')),
+      rec.length ? h('div', { class: 'rows small' }, rec.map(function (e) { return h('div', { class: 'stack tight', style: 'gap:6px' }, h('p', null, h('strong', null, '\u201c' + e.phrase + '\u201d'), ', ' + e.n + ' brands: ' + Object.keys(e.brands).map(bname).join(', ')), h('div', { class: 'row' }, e.ids.slice(0, 8).map(srcChip))); })) : h('p', { class: 'small sub' }, 'No three-word phrase is used by three or more brands in this scope.')),
     collage.length ? h('details', null, h('summary', null, 'What each brand shows: visual records'), h('div', { class: 'card stack tight', style: 'margin-top:8px' }, h('p', { class: 'small sub' }, 'Up to five visual records per brand. Compare them by eye.'), h('div', { class: 'grid2' }, collage))) : null);
 }
 
 /* ---------- assets ---------- */
 function viewAssets(i) {
-  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Assets', 'What to protect, amplify, evolve, investigate or retire'), g);
+  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('What to protect, amplify, evolve, investigate or retire'), g);
   var sub = subject(), compIds = directs().map(function (b) { return b.id; }), all = sources(), c = cfg();
   var tagOpts = book().reduce(function (o, t) { o[t.id] = C.DIMS[t.dim] + ': ' + t.name; return o; }, { '': 'Choose the code that detects it' });
   var linked = {}; i.assets.forEach(function (a) { linked[a.tagId] = 1; });
@@ -171,7 +172,7 @@ function viewAssets(i) {
   };
   var N = { name: '', kind: '', tagId: '' };
   return h('div', { class: 'stack' },
-    head('Asset investment', 'What to protect, amplify, evolve, investigate or retire', 'An asset can be rare in a sampled category without being recognised by buyers. Guidelines are not evidence that an asset lives in memory.'),
+    head('What to protect, amplify, evolve, investigate or retire', 'An asset can be rare in a sampled category without being recognised by buyers. Guidelines are not evidence that an asset lives in memory.'),
     i.assets.length ? h('div', { class: 'grid2' }, i.assets.map(card)) : h('p', { class: 'note info' }, 'No assets in the inventory yet. Add the ones named in the brand guidelines, and any the analysis finds in the work itself.'),
     found.length ? h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Found in the work, not yet in the inventory'), h('div', { class: 'rows small' }, found.map(function (f) { var t = tagById(f.tag); return h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', null, f.observation), btn('Add to inventory', function () { i.assets.push({ id: uid('a'), name: t.name, kind: C.DIMS[t.dim], tagId: t.id, action: '', rationale: '' }); save(); render(); }, { s: true, line: true })); }))) : null,
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Add an asset'),
@@ -187,18 +188,18 @@ function findingDetail(f, list) {
   var i = inv(), U = S.ui, k = list.indexOf(f), reason = h('input', { type: 'text', id: 'rj-' + f.id, 'aria-label': 'Reason for setting this aside', placeholder: 'Why are you setting this aside?' });
   var after = function () { var nx = list.filter(function (x) { return x !== f && !x.gone && (x.status === 'proposed' || x.stale); })[0]; openFinding(nx ? nx.id : null); };
   return h('div', { class: 'stack' },
-    h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { type: 'button', class: 'link', id: 'back-findings', onclick: function () { openFinding(null); } }, '← All findings'), h('span', { class: 'small sub' }, 'Finding ' + (k + 1) + ' of ' + list.length)),
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { type: 'button', class: 'link', id: 'back-findings', onclick: function () { openFinding(null); } }, 'All findings'), h('span', { class: 'small sub' }, 'Finding ' + (k + 1) + ' of ' + list.length)),
     h('article', { class: 'card stack' },
       h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(f.engine), fStatus(f), f.draftedBy === 'claude' && f.status === 'proposed' ? chip('AI draft: edit it', 'warn') : null), h('h2', { class: 'h2' }, f.title)),
       f.stale ? h('p', { class: 'note warn small' }, 'The numbers behind this changed after you accepted it. Read it again, then re-accept or set it aside.') : null,
       f.gone ? h('p', { class: 'note warn small' }, 'On the current evidence this pattern no longer meets the thresholds. It is kept for the record and left out of the plan.') : null,
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '1. What the evidence shows'),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'What the evidence shows'),
         h('div', { class: 'claim fact' }, f.origin === 'strategist' ? field('Observation', f, 'observation', { id: f.id, area: true }) : h('p', { class: 'big' }, f.observation)),
         h('div', { class: 'row' }, h('span', { class: 'label' }, 'Sources'), f.evidence.length ? f.evidence.map(srcChip) : h('span', { class: 'small sub' }, 'None linked')),
         f.metrics && f.metrics.length ? h('details', null, h('summary', null, 'Show the arithmetic'), h('div', { class: 'scroll' }, h('table', null, h('caption', { class: 'vh' }, 'Measures behind ' + f.id), h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Measure'), h('th', { scope: 'col', class: 'num' }, 'Count'), h('th', { scope: 'col', class: 'num' }, 'Share'), h('th', { scope: 'col' }, 'What was counted'))),
           h('tbody', null, f.metrics.map(function (m) { return h('tr', null, h('th', { scope: 'row' }, m.label), h('td', { class: 'num' }, m.value != null ? m.value : m.n + '/' + m.N), h('td', { class: 'num' }, m.value != null ? 'n=' + m.n : C.pct(C.share(m))), h('td', null, m.scope)); }))))) : null,
         f.counter ? h('div', { class: 'claim counter small' }, h('p', { class: 'label' }, 'Limits'), h('p', null, f.counter)) : null),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '2. What it means'),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'What it means'),
         f.question ? h('p', { class: 'sub' }, f.question) : null,
         h('div', { class: 'claim adv' }, h('p', { class: 'label' }, 'Advantage: ' + C.ADVANTAGE[C.advantageOf(f)].label), h('p', { class: 'small' }, C.ADVANTAGE[C.advantageOf(f)].text)),
         readingsBlock(f),
@@ -207,7 +208,7 @@ function findingDetail(f, list) {
         h('details', { open: !!f.hypothesis }, h('summary', null, 'Add a hypothesis, or edit the title and limits'), h('div', { class: 'stack tight', style: 'margin-top:8px' },
           h('div', { class: 'claim hyp' }, field('Hypothesis: untested until real buyers respond', f, 'hypothesis', { id: f.id, area: true, rows: 2 })),
           field('Limits and counterevidence', f, 'counter', { id: f.id, area: true, rows: 3 }), field('Title', f, 'title', { id: f.id, after: function () { f.titleEdited = true; save(); } })))),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '3. Your decision'),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'Your decision'),
         f.status === 'rejected' ? h('p', { class: 'small' }, h('strong', null, 'Set aside: '), f.reason) : null,
         h('div', { class: 'row' },
           f.status !== 'accepted' || f.stale ? btn(f.stale ? 'Re-accept' : 'Accept finding', function () { if (!(f.interpretation || '').trim()) return toast('Write the interpretation first. Accepting a finding is a judgement, not a tick.'); f.status = 'accepted'; f.stale = false; f.draftedBy = f.draftedBy === 'claude' ? 'claude-reviewed' : f.draftedBy; f.reviewedAt = now(); i.report.approved = false; log('Finding accepted', f.id + ' ' + f.title); save(); toast(f.id + ' accepted.'); after(); }, { id: 'acc-' + f.id }) : null,
@@ -224,20 +225,20 @@ function advantageMap(list) {
   if (!keys.length) return null;
   return h('div', { class: 'card stack tight', id: 'adv-map' }, h('h3', { class: 'h3' }, 'Where the advantage might sit'),
     h('p', { class: 'small sub' }, 'Findings are grouped by what they could mean for the brand, for you to judge.'),
-    keys.map(function (k) { return h('div', { class: 'stack tight', id: 'adv-' + k }, h('p', { class: 'step-h' }, C.ADVANTAGE[k].label + ' · ' + groups[k].length), h('p', { class: 'small sub' }, C.ADVANTAGE[k].text), h('div', { class: 'row' }, groups[k].map(function (f) { return btn(f.title, function () { openFinding(f.id); }, { line: true, s: true }); }))); }));
+    keys.map(function (k) { return h('div', { class: 'stack tight', id: 'adv-' + k }, h('p', { class: 'step-h' }, C.ADVANTAGE[k].label + ' (' + groups[k].length + ')'), h('p', { class: 'small sub' }, C.ADVANTAGE[k].text), h('div', { class: 'row' }, groups[k].map(function (f) { return btn(f.title, function () { openFinding(f.id); }, { line: true, s: true }); }))); }));
 }
 function viewFindings(i) {
-  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Stage 4 of 5', 'Findings'), g);
+  var g = gate(i); if (g) return h('div', { class: 'stack' }, head('Findings'), g);
   var U = S.ui, list = liveFindings(i), cur = list.filter(function (f) { return f.id === U.finding; })[0];
   if (cur) return isRead(cur) ? readDetail(cur, list) : findingDetail(cur, list);
   var known = sources().map(function (s) { return s.id; }), N = { title: '', observation: '', ids: '' };
   var toRev = list.filter(function (f) { return !f.gone && (f.status === 'proposed' || f.stale) && (isRead(f) || !list.some(isRead)); }), acc = accepted(), reads = list.filter(isRead), pats = list.filter(function (f) { return !isRead(f); });
   return h('div', { class: 'stack' },
-    head('Stage 4 of 5', 'Findings', 'Read the short answer first, then challenge the findings behind it. Only the ones you accept reach the plan.'),
+    head('Findings', 'Read the short answer first, then challenge the findings behind it. Only the ones you accept reach the plan.'),
     readPanel(i, list),
-    list.length ? h('div', { class: 'row' }, toRev.length ? btn('Review ' + plural(toRev.length, 'finding'), function () { openFinding(toRev[0].id); }, { arrow: true, id: 'review-next' }) : null, h('span', { class: 'small sub' }, acc.length + ' accepted · ' + toRev.length + ' to review · ' + i.findings.filter(function (f) { return f.status === 'rejected'; }).length + ' set aside')) : null,
+    list.length ? h('div', { class: 'row' }, toRev.length ? btn('Review ' + plural(toRev.length, 'finding'), function () { openFinding(toRev[0].id); }, { arrow: true, id: 'review-next' }) : null, h('span', { class: 'small sub' }, acc.length + ' accepted, ' + toRev.length + ' to review, ' + i.findings.filter(function (f) { return f.status === 'rejected'; }).length + ' set aside')) : null,
     pats.length ? h('details', { id: 'patterns', open: U.patOpen != null ? U.patOpen : !reads.length, ontoggle: function (e) { U.patOpen = e.target.open; } }, h('summary', null, 'Patterns behind the read (' + pats.length + ')'), h('div', { class: 'stack', style: 'margin-top:12px' }, advantageMap(pats), h('div', { class: 'card flat' }, h('div', { class: 'frows' }, pats.map(function (f) {
-      return h('button', { type: 'button', class: 'frow', id: 'row-' + f.id, onclick: function () { openFinding(f.id); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, f.engine + ' · ' + C.ADVANTAGE[C.advantageOf(f)].label), h('strong', null, f.title), h('span', { class: 'small' }, f.observation.slice(0, 150) + (f.observation.length > 150 ? '…' : ''))), fStatus(f));
+      return h('button', { type: 'button', class: 'frow', id: 'row-' + f.id, onclick: function () { openFinding(f.id); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, f.engine + ', ' + C.ADVANTAGE[C.advantageOf(f)].label), h('strong', null, f.title), h('span', { class: 'small' }, f.observation.slice(0, 150) + (f.observation.length > 150 ? '…' : ''))), fStatus(f));
     }))))) : h('p', { class: 'note info' }, 'No patterns yet. Run the analysis. If the evidence is thin, it may honestly return nothing.'),
     h('details', null, h('summary', null, 'Re-run the analysis, or add a finding of your own'), h('div', { class: 'stack', style: 'margin-top:12px' },
       h('div', { class: 'row' }, btn('Run analysis', function () { runAnalysis(); render(); }, { id: 'run', s: true, line: true }), i.lastRun ? h('span', { class: 'small sub' }, 'Last run ' + day(i.lastRun.at) + ' on ' + plural(i.lastRun.sources, 'unique asset') + ', codebook v' + i.lastRun.codebook + '.') : null),
@@ -264,18 +265,18 @@ function ivDetail(v) {
   var F = function (label, key, o) { return field(label, v, key, Object.assign({ id: v.id, area: true, rows: 3, wide: true, after: touch }, o || {})); };
   var B = function (label, key) { return field(label, v.brief, key, { id: v.id, area: true, rows: 2, wide: true, after: touch }); };
   return h('div', { class: 'stack' },
-    h('div', null, h('button', { type: 'button', class: 'link', id: 'back-iv', onclick: function () { S.ui.iv = null; render.viewChanged = true; render(); } }, '← All opportunities')),
+    h('div', null, h('button', { type: 'button', class: 'link', id: 'back-iv', onclick: function () { S.ui.iv = null; render.viewChanged = true; render(); } }, 'All opportunities')),
     h('article', { class: 'card stack' },
       h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(PRIORITY[v.priority]), v.signedOff ? chip('Signed off', 'ok') : chip('Not signed off', 'warn'), v.draftedBy === 'claude' && !v.signedOff ? chip('AI draft: edit it', 'warn') : null),
         field('What is the opportunity, in a line?', v, 'title', { id: v.id, after: function () { save(); } }),
         h('p', { class: 'small sub' }, 'Rests on ' + fs.map(function (f) { return f.id + ' ' + f.title; }).join('; ') + '.'),
         broken ? h('p', { class: 'note warn small' }, 'A finding this rests on is no longer accepted, or its evidence changed. Review it before signing off.') : null,
         S.ai ? h('div', null, btn('Draft every section with AI', function () { draftIntervention(v); }, { s: true, line: true, id: 'draftiv-' + v.id })) : null),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '1. Why it matters'), h('div', { class: 'form' },
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'Why it matters'), h('div', { class: 'form' },
         F('The discovery', 'discovery'), F('What it could be worth: more customers, a higher price or something new to sell', 'significance'), F('The choice the brand would be making', 'opportunity'), F('Why customers would respond, until it’s tested', 'mechanism', { rows: 2 }))),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '2. What to do'), h('div', { class: 'claim act' }, h('div', { class: 'form' }, F('What to protect, change, stop or develop', 'intervention'))),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'What to do'), h('div', { class: 'claim act' }, h('div', { class: 'form' }, F('What to protect, change, stop or develop', 'intervention'))),
         h('details', { open: !!(v.briefFor || v.brief.objective) }, h('summary', null, 'Commissioning brief'), h('div', { class: 'form', style: 'margin-top:8px' }, field('Who is being briefed', v, 'briefFor', { id: v.id, wide: true, ph: 'Creative agency, research partner, marketing team…', after: touch }), B('Objective', 'objective'), B('Audience', 'audience'), B('Proposition or territory', 'territory'), B('Deliverables', 'deliverables'), B('Constraints', 'constraints')))),
-      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, '3. How you will know'), h('div', { class: 'form' }, F('How you’d test it, and what result would change your mind', 'evaluation'), field('Portfolio decision', v, 'priority', { id: v.id, options: PRIORITY, rerender: true })),
+      h('div', { class: 'stack tight' }, h('p', { class: 'step-h' }, 'How you will know'), h('div', { class: 'form' }, F('How you’d test it, and what result would change your mind', 'evaluation'), field('Portfolio decision', v, 'priority', { id: v.id, options: PRIORITY, rerender: true })),
         h('details', null, h('summary', null, 'Record your judgements'), h('div', { class: 'stack tight', style: 'margin-top:8px' }, h('div', { class: 'form' }, field('Strategic relevance', v, 'relevance', { id: v.id, options: lmh }), field('Evidence strength', v, 'strength', { id: v.id, options: lmh }), field('Effort', v, 'effort', { id: v.id, options: lmh }), field('Risk', v, 'risk', { id: v.id, options: lmh }), field('Reversibility', v, 'reversibility', { id: v.id, options: lmh })),
           h('p', { class: 'small sub' }, 'Shown as recorded. They are not combined into a score, and no revenue forecast is attached.')))),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'so-' + v.id, checked: v.signedOff, onchange: function (e) {
@@ -289,18 +290,18 @@ function viewInterventions(i) {
   if (cur) return ivDetail(cur);
   return h('div', { class: 'stack' },
     i.interventions.length ? h('div', { class: 'card flat' }, h('div', { class: 'frows' }, i.interventions.map(function (v) {
-      return h('button', { type: 'button', class: 'frow', id: 'row-' + v.id, onclick: function () { S.ui.iv = v.id; render.viewChanged = true; render(); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, PRIORITY[v.priority] + ' · rests on ' + v.findingIds.join(', ')), h('strong', null, v.title || 'Untitled opportunity'), v.intervention ? h('span', { class: 'small' }, v.intervention.slice(0, 150)) : null), v.signedOff ? chip('Signed off', 'ok') : chip('Draft', 'warn'));
+      return h('button', { type: 'button', class: 'frow', id: 'row-' + v.id, onclick: function () { S.ui.iv = v.id; render.viewChanged = true; render(); } }, h('span', { class: 'what' }, h('span', { class: 'small sub' }, PRIORITY[v.priority] + ', rests on ' + v.findingIds.join(', ')), h('strong', null, v.title || 'Untitled opportunity'), v.intervention ? h('span', { class: 'small' }, v.intervention.slice(0, 150)) : null), v.signedOff ? chip('Signed off', 'ok') : chip('Draft', 'warn'));
     }))) : h('p', { class: 'note info' }, 'Choose a finding you’ve accepted and develop it into an opportunity.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Develop an opportunity'), h('p', { class: 'small sub' }, 'Choose the accepted findings it rests on.'),
-      h('div', { class: 'stack tight', style: 'gap:8px' }, acc.map(function (f) { return h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'pk-' + f.id, onchange: function (e) { pick[f.id] = e.target.checked; } }), f.id + ' · ' + f.title); })),
+      h('div', { class: 'stack tight', style: 'gap:8px' }, acc.map(function (f) { return h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'pk-' + f.id, onchange: function (e) { pick[f.id] = e.target.checked; } }), f.id + ', ' + f.title); })),
       h('div', null, btn('Start', function () { var fs = acc.filter(function (f) { return pick[f.id]; }); if (!fs.length) return toast('Choose at least one accepted finding.'); S.ui.iv = newIntervention(fs).id; render.viewChanged = true; render(); }, { s: true, id: 'new-iv', arrow: true }))));
 }
 function viewPlanPage(i) {
   var U = S.ui, tab = U.planTab || 'iv';
-  if (!accepted().length) return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan'), h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Accept a finding first'), h('p', null, 'The plan is built from the findings you accept.'), h('div', null, btn('Review the findings', function () { go('findings'); }, { arrow: true }))));
+  if (!accepted().length) return h('div', { class: 'stack' }, head('Plan'), h('div', { class: 'card stack tight' }, h('h2', { class: 'h3' }, 'Accept a finding first'), h('p', null, 'The plan is built from the findings you accept.'), h('div', null, btn('Review the findings', function () { go('findings'); }, { arrow: true }))));
   if (tab === 'iv' && U.iv && i.interventions.some(function (v) { return v.id === U.iv; })) return viewInterventions(i);
   var n = i.interventions.length, so = i.interventions.filter(function (v) { return v.signedOff; }).length;
-  return h('div', { class: 'stack' }, head('Stage 5 of 5', 'Plan', 'Turn what you’ve found into opportunities worth backing, and brief them.'),
+  return h('div', { class: 'stack' }, head('Plan', 'Turn what you’ve found into opportunities worth backing, and brief them.'),
     subtabs({ iv: 'Opportunities' + (n ? ' ' + so + '/' + n : ''), plan: 'Diagnosis and roadmap', out: i.report.approved ? 'Approved: export' : 'Approve and export' }, tab, function (k) { U.planTab = k; render(); }, 'Plan views'),
     tab === 'iv' ? viewInterventions(i) : bodyOf(viewPlan, i),
     tab === 'iv' && n ? h('div', { class: 'nextbar' }, btn('Next: diagnosis and roadmap', function () { U.planTab = 'plan'; render.viewChanged = true; render(); }, { arrow: true })) : null,
@@ -311,9 +312,9 @@ function viewPlanPage(i) {
 function reportBlocks(i) {
   var B = [], all = sources(), sub = subject(), acc = accepted(), uniq = all.filter(C.unique), c = cfg();
   var p = function (t) { if (t) B.push({ k: 'p', t: t }); }, lab = function (l, t) { if (t) { B.push({ k: 'lab', t: l }); B.push({ k: 'p', t: t }); } };
-  if (i.demo) B.push({ k: 'stamp', t: 'Demonstration · Fictional brands and data · Not a client case study' });
+  if (i.demo) B.push({ k: 'stamp', t: 'Demonstration, with fictional brands and data. Not a client case study' });
   B.push({ k: 'h1', t: 'Brand Development Plan: ' + (i.name || 'Untitled') });
-  p('More & Other / Brand Advantage · ' + DECISIONS[i.decisionType] + ' · ' + (i.report.approved ? 'Version ' + i.report.version + ', approved ' + day(i.report.at) : 'Draft, not approved') + '.');
+  p('Brand Advantage by More & Other. ' + DECISIONS[i.decisionType] + '. ' + (i.report.approved ? 'Version ' + i.report.version + ', approved ' + day(i.report.at) : 'Draft, not approved') + '.');
   B.push({ k: 'h2', t: 'Executive diagnosis' }); lab('Business objective', i.objective); p(i.plan.diagnosis || 'Not written yet.');
   if (i.decisionType === 'rebrand' && i.plan.route) lab('Rebrand route', ROUTES[i.plan.route]);
   lab('Caveats and unresolved evidence gaps', i.plan.caveats);
@@ -409,7 +410,7 @@ function viewPlan(i) {
         btn('Source register CSV', function () { var t = B.filter(function (b) { return b.k === 'table' && b.head[0] === 'ID'; })[0]; download(slug + '-source-register.csv', csv([t.head].concat(t.rows))); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-src' }),
         btn('Theme table CSV', function () { download(slug + '-themes.csv', csv(themeRows())); }, { s: true, line: true, disabled: !i.report.approved || !S.dl, id: 'ex-themes' })),
       h('p', { class: 'small sub' }, (S.dl ? '' : 'Saving files is not available in this view. ') + 'The HTML export opens in Word and prints to PDF.' + (i.demo ? ' Demonstration exports carry the fictional-data label.' : ''))),
-    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile' }, hingeSvg(1, 1, 'More & Other')), blocksDom(B))));
+    h('div', null, h('p', { class: 'label', style: 'margin-bottom:10px' }, 'Preview'), h('div', { class: 'doc' }, h('div', { class: 'tile' }, hingeSvg(1, 1, ['#F2B233', '#1D2CC4', '#E8613A', '#F0A7A1'], 'More & Other')), blocksDom(B))));
 }
 
 /* ---------- method ---------- */
@@ -418,14 +419,14 @@ function viewMethod(i) {
   var num = function (label, key, hint) { var o = { v: view[key] }; return field(label, o, 'v', { id: key, type: 'number', step: key === 'minAssets' || key === 'minBrandAssets' || key === 'rareMinN' || key === 'reviewMinN' ? 1 : 0.05, min: 0, hint: hint, after: function () { if (isFinite(o.v) && o.v >= 0) { c[key] = o.v; log('Threshold changed', key + ' = ' + o.v); C.dedup(sources(), cfg()); save(); } } }); };
   var connectors = [['Client uploads: text, PDF text layer, images', 'Working', ''], ['Pasted text and CSV import of manual captures', 'Working', ''], ['Websites', 'Not available', 'Paste the text or import a CSV.'], ['Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library', 'Manual only', 'Capture by hand and import. No API connection.'], ['Google Trends and Search Console exports', 'Not built', ''], ['PowerPoint, Word, video frames, audio, OCR', 'Not built', 'These files are recorded as not analysed.'], ['Image and text embeddings, visual similarity', 'Not built', 'Resemblance is lexical and verbal only.'], ['Teams, client reviewers, tenant isolation, billing', 'Not built', 'Cases are private to one account.'], ['Monitoring and review of proposed work', 'Not built', 'Baselines and report versions are recorded ready for it.']];
   return h('div', { class: 'stack' },
-    head('Reference', 'How the numbers are made', 'Change any threshold to suit your category. Every change is recorded.'),
+    head('How the numbers are made', 'Change any threshold to suit your category. Every change is recorded.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Working thresholds'),
       h('div', { class: 'form' }, num('Smallest denominator for a finding', 'minAssets', 'assets'), num('Assets a brand needs to be compared', 'minBrandAssets', 'assets'), num('Convention: subject share at least', 'sharedSubject', '0 to 1'), num('Convention: competitor presence at least', 'sharedPresence', '0 to 1'), num('Rare: competitor presence at most', 'rarePresenceMax', '0 to 1'), num('Review gap: share of reviews at least', 'reviewShare', '0 to 1'), num('Review gap and drift: own assets at most', 'expressedMax', '0 to 1'), num('Proof gap: unsupported share at least', 'proofGap', '0 to 1'), num('Close-pair lexical similarity', 'simThreshold', '0 to 1'), num('Variant: shared wording at least', 'nearDup', '0 to 1')),
       h('p', { class: 'small sub' }, 'Changing a threshold changes which patterns are proposed. Run the analysis again afterwards; accepted findings whose numbers move are flagged for a second look.')),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Codebook v' + C.CODEBOOK_VERSION + ((i.customTags || []).length ? ' plus ' + plural(i.customTags.length, 'custom code') : '')),
       h('p', { class: 'small sub' }, 'Objective codes record that something is present. Interpretive codes are a reading of tone or intent and deserve more scepticism. The keyword rules are shown so you can see exactly why a rule fired.'),
       h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, ['ID', 'Code', 'Dimension', 'Kind', 'Definition', 'Not', 'Keyword rules'].map(function (x) { return h('th', { scope: 'col' }, x); }))),
-        h('tbody', null, book().map(function (t) { return h('tr', null, h('td', null, t.id), h('th', { scope: 'row' }, t.name), h('td', null, C.DIMS[t.dim]), h('td', null, t.kind === 'interpretive' ? 'Interpretive' : 'Objective'), h('td', null, t.def), h('td', null, t.excl || ''), h('td', { class: 'small', style: 'min-width:250px;word-break:break-word' }, (t.hints || []).join('  ·  '))); })))),
+        h('tbody', null, book().map(function (t) { return h('tr', null, h('td', null, t.id), h('th', { scope: 'row' }, t.name), h('td', null, C.DIMS[t.dim]), h('td', null, t.kind === 'interpretive' ? 'Interpretive' : 'Objective'), h('td', null, t.def), h('td', null, t.excl || ''), h('td', { class: 'small', style: 'min-width:250px;word-break:break-word' }, (t.hints || []).join(', '))); })))),
       h('details', null, h('summary', null, 'Add a custom code for this investigation'), h('div', { class: 'form', style: 'margin-top:8px' },
         field('Name', N, 'name', { id: 'newt', after: function () {} }), field('Dimension', N, 'dim', { id: 'newt', after: function () {}, options: C.DIMS }), field('Kind', N, 'kind', { id: 'newt', after: function () {}, options: { objective: 'Objective', interpretive: 'Interpretive' } }), field('Read from', N, 'on', { id: 'newt', after: function () {}, options: { text: 'Source text', visual: 'Visual note' } }),
         field('Definition', N, 'def', { id: 'newt', after: function () {}, wide: true }), field('Keywords, separated by commas', N, 'hints', { id: 'newt', after: function () {}, wide: true, hint: 'plain words or phrases; optional' }),
@@ -447,11 +448,11 @@ function render() {
   root.textContent = ''; paintSave(); paintBusy();
   var home = !i || S.view === 'investigations';
   document.body.className = home ? 'on-cob' : S.view === 'overview' ? 'on-cob in-case' : 'in-case';
-  document.getElementById('hd').className = 'hd' + (home || S.view === 'overview' ? ' hd--cob' : '') + (window.scrollY > 24 ? ' stuck' : '');
+  document.getElementById('hd').className = 'hd' + (home || S.view === 'overview' ? ' on-cob' : '') + (window.scrollY > 24 ? ' stuck' : '');
   document.getElementById('demo').hidden = !(i && i.demo && !home);
   if (home) add(root, [viewHome()]);
   else if (S.view === 'overview') {
-    add(root, [h('header', { class: 'case' }, h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link', id: 'back-all', onclick: function () { go('investigations'); } }, '← All investigations'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ' · ' + i.category : '')), h('h1', null, i.name || 'Untitled investigation'), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'hingebox' }, hingeBoard(i, journey(i))))),
+    add(root, [h('header', { class: 'case' }, h('div', { class: 'plane g-ros', 'aria-hidden': 'true' }), h('div', { class: 'wrap' }, h('div', null, h('button', { type: 'button', class: 'link', id: 'back-all', onclick: function () { go('investigations'); } }, 'All investigations'), h('h1', null, i.name || 'Untitled investigation'), h('p', { class: 'k' }, (i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation') + (i.category ? ': ' + i.category : '')), i.objective ? h('p', { class: 'd' }, DECISIONS[i.decisionType] + ': ' + i.objective) : null), h('div', { class: 'hingebox' }, hingeBoard(i, journey(i))))),
       h('main', { class: 'band' }, h('div', { class: 'wrap' }, viewOverview(i)))]);
   } else {
     /* Each stage opens on its own ground of colour; the working area below it stays white. */
@@ -459,7 +460,7 @@ function render() {
     if (top && top.classList.contains('head')) top.remove(); else top = null;
     add(root, [
       h('nav', { class: 'steps', 'aria-label': 'Stages of the investigation' }, h('div', { class: 'wrap' },
-        h('button', { type: 'button', class: 'crumb', id: 'tab-overview', onclick: function () { go('overview'); } }, '← ' + (i.name || 'Untitled')),
+        h('button', { type: 'button', class: 'crumb', id: 'tab-overview', onclick: function () { go('overview'); } }, (i.name || 'Untitled')),
         h('ol', null, STEPS.map(function (s, k) { var st = J[s[0]]; return h('li', null, h('button', { type: 'button', id: 'tab-' + s[0], class: st.s, 'aria-current': S.view === s[0] ? 'step' : null, onclick: function () { go(s[0]); } }, h('span', { class: 'no', 'aria-hidden': 'true' }, st.s === 'done' ? '✓' : k + 1), s[1], h('span', { class: 'vh' }, ', ' + STATE_LABEL[st.s]))); })))),
       top ? h('header', { class: 'stage st-' + S.view }, h('div', { class: 'wrap' }, top)) : null,
       h('main', { class: 'band' }, h('div', { class: 'wrap' }, view))]);

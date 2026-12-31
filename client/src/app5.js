@@ -55,13 +55,14 @@ function readPanel(i, list) {
   if (!reads.length) return h('div', { class: 'card stack tight', id: 'read-empty' }, h('h3', { class: 'h3' }, 'No strategic read yet'),
     h('p', null, S.ai ? 'The AI reads every source and the counted patterns, then drafts a short answer and up to six findings for you to edit. Each one has to quote the evidence or it is dropped.' : 'AI drafting is switched off here. Read the patterns below and add findings of your own.'), write ? h('div', null, write) : null);
   return h('div', { class: 'stack', id: 'read' },
-    i.read && (i.read.answer || i.read.by) ? h('div', { class: 'answer stack tight' }, h('p', { class: 'label' }, 'The short answer'),
+    i.read && (i.read.answer || i.read.by) ? h('div', { class: 'answer' },
       S.ui.editAnswer ? field('The short answer', i.read, 'answer', { id: 'read', area: true, rows: 5, after: function () { i.read.by = ''; i.report.approved = false; save(); } }) : h('p', { class: 'big', id: 'answer-text' }, i.read.answer || 'Not written yet.'),
+      h('p', { class: 'label' }, 'The short answer'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'link', style: 'color:inherit', id: 'edit-answer', onclick: function () { S.ui.editAnswer = !S.ui.editAnswer; render(); } }, S.ui.editAnswer ? 'Done' : 'Edit'),
         i.read.by === 'demo' ? h('span', { class: 'small' }, 'Written by hand for the demonstration, with counts taken from the engine.') : i.read.by === 'claude' ? h('span', { class: 'small' }, 'Drafted by AI. It is yours to change.') : null)) : null,
     h('div', { class: 'stack tight' }, live.map(function (f, k) {
       return h('button', { type: 'button', class: 'readrow', id: 'row-' + f.id, onclick: function () { openFinding(f.id); } },
-        h('span', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'n' }, 'Finding ' + (k + 1)), fStatus(f)), h('strong', { class: 'big' }, f.title), h('span', { class: 'small' }, h('strong', null, 'The move: '), f.move));
+        h('span', { class: 'ti' }, h('strong', { class: 'big' }, f.title), h('span', { class: 'n' }, 'Finding ' + (k + 1), fStatus(f))), h('span', { class: 'mv' }, h('strong', null, 'The move: '), f.move));
     })),
     write ? h('div', null, write) : null);
 }
@@ -73,13 +74,13 @@ function readDetail(f, list) {
   var part = function (cls, label, key, rows) { return h('div', { class: 'claim ' + cls }, E ? field(label, f, key, { id: f.id, area: true, rows: rows || 4, after: touch }) : [h('p', { class: 'label' }, label), h('p', null, f[key] || 'Not written.')]); };
   var pats = i.findings.filter(function (x) { return (f.basedOn || []).indexOf(x.key) >= 0 && !x.gone; });
   return h('div', { class: 'stack' },
-    h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { type: 'button', class: 'link', id: 'back-findings', onclick: function () { U.editRead = null; openFinding(null); } }, '← All findings'), h('span', { class: 'small sub' }, 'Finding ' + (k + 1) + ' of ' + reads.length)),
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('button', { type: 'button', class: 'link', id: 'back-findings', onclick: function () { U.editRead = null; openFinding(null); } }, 'All findings'), h('span', { class: 'small sub' }, 'Finding ' + (k + 1) + ' of ' + reads.length)),
     h('article', { class: 'card stack' },
       h('div', { class: 'stack tight' }, h('div', { class: 'row' }, chip(f.engine), fStatus(f), byChip(f)), E ? field('Headline', f, 'title', { id: f.id, after: touch }) : h('h2', { class: 'h2' }, f.title)),
       part('fact', 'The argument', 'observation', 5),
       h('div', { class: 'stack tight' }, h('p', { class: 'label' }, 'In their words'), h('div', { class: 'quotes' }, (f.quotes || []).map(function (q) {
         var s = sources().filter(function (x) { return x.id === q.id; })[0];
-        return h('blockquote', { class: 'quote' }, h('p', null, '“' + q.quote + '”'), h('p', { class: 'small sub row' }, s ? bname(s.brandId) + ' · ' + (C.TYPES[s.type] || s.type) + (s.sentiment ? ', ' + s.sentiment : '') + (s.volume ? ', ' + fmt(s.volume) + ' searches a month' : '') : '', srcChip(q.id)));
+        return h('blockquote', { class: 'quote' }, h('p', null, '“' + q.quote + '”'), h('p', { class: 'small sub row' }, s ? bname(s.brandId) + ', ' + (C.TYPES[s.type] || s.type) + (s.sentiment ? ', ' + s.sentiment : '') + (s.volume ? ', ' + fmt(s.volume) + ' searches a month' : '') : '', srcChip(q.id)));
       }))),
       part('interp', 'Why it matters (judgement)', 'interpretation'),
       (f.lenses || []).length ? h('div', { class: 'stack tight', id: 'lenses-' + f.id }, h('p', { class: 'label' }, 'Through the frameworks'), h('div', { class: 'rows small' }, f.lenses.map(function (l) { return h('p', null, h('strong', null, lensName(l.id) + ': '), l.text); })), h('p', { class: 'small sub' }, 'Each school reads the same evidence differently. These are offered for debate.')) : null,
@@ -123,7 +124,7 @@ function viewSignals(i) {
         h('p', { class: 'small sub' }, 'Monthly estimates as entered from a keyword tool. Share is each brand’s part of the branded searches in this evidence, and is not market share.')] : none('search demand', 'Import keyword volumes by CSV on the Evidence step, with type “search”.')),
     G.has.search && G.search.cat.length ? h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'What buyers search for'),
       sigTable('Category search terms', ['Search term', 'Monthly searches'], G.search.cat.slice(0, 12).map(function (s) { return [s.text, fmt(s.volume)]; })),
-      G.search.topics.length ? h('p', { class: 'small' }, h('strong', null, 'By code: '), G.search.topics.slice(0, 6).map(function (x) { return x.tag.name + ' ' + fmt(x.vol); }).join(' · ')) : null) : null,
+      G.search.topics.length ? h('p', { class: 'small' }, h('strong', null, 'By code: '), G.search.topics.slice(0, 6).map(function (x) { return x.tag.name + ' ' + fmt(x.vol); }).join(', ')) : null) : null,
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Reviews by brand'),
       G.has.reviews ? [sigTable('Review sentiment by brand', ['Brand', 'Reviews', 'Positive', 'Negative', 'Most common complaint'], G.reviews.filter(function (r) { return r.N; }).map(function (r) { return [r.brand.name, r.N, r.pos, r.neg, top(r.negTags)]; })),
         h('p', { class: 'small sub' }, 'Sentiment is as recorded on each review. Reviews are self-selected and are not a survey.')] : none('reviews', 'Add reviews for the brand and its competitors, with sentiment recorded.')),
@@ -136,6 +137,6 @@ var LAYERS = [['ad', 'Advertising', 'Meta, Google and LinkedIn ad libraries'], [
 function layersCard() {
   var all = sources().filter(C.unique), n = function (t) { return all.filter(function (s) { return s.type === t; }).length; };
   return h('details', { class: 'card', id: 'layers' }, h('summary', null, 'Evidence layers: ' + LAYERS.filter(function (l) { return n(l[0]); }).length + ' of ' + LAYERS.length + ' collected'),
-    h('div', { class: 'stack tight', style: 'margin-top:12px' }, sigTable('Evidence layers', ['Layer', 'Sources'], LAYERS.map(function (l) { return [l[1] + ' · ' + l[2], n(l[0])]; })),
+    h('div', { class: 'stack tight', style: 'margin-top:12px' }, sigTable('Evidence layers', ['Layer', 'Sources'], LAYERS.map(function (l) { return [l[1] + ': ' + l[2], n(l[0])]; })),
       h('p', { class: 'small sub' }, 'Paste, upload or import each layer as a CSV.')));
 }

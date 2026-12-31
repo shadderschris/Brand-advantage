@@ -20,16 +20,15 @@ function boardAt(t) {
   return ps.map((Q) => Q.map(f));
 }
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const PIECE_COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
-
-  var COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
   var NS = 'http://www.w3.org/2000/svg';
   var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  return function (from, to, label) {
+  return function (from, to, colours, label) {
     var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '-500 -578 1000 1000'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label || '');
+    var end = [].concat.apply([], boardAt(to)), xs = end.map(function (p) { return p[0]; }), ys = end.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, xs), y0 = Math.min.apply(0, ys);
+    svg.setAttribute('viewBox', [x0, y0, Math.max.apply(0, xs) - x0, Math.max.apply(0, ys) - y0].join(' ')); svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet');
+    if (label) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label); } else svg.setAttribute('aria-hidden', 'true');
     svg.style.overflow = 'visible';
-    var polys = [0, 1, 2, 3].map(function (i) { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('fill', COLOURS[i]); svg.appendChild(p); return p; });
+    var polys = [0, 1, 2, 3].map(function (i) { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('fill', colours[i]); svg.appendChild(p); return p; });
     function draw(t) { boardAt(t).forEach(function (Q, i) { polys[i].setAttribute('points', Q.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ')); }); }
     draw(still ? to : from);
     if (!still && from !== to) { var t0 = null; var step = function (now) { if (t0 === null) t0 = now; var k = Math.min(1, (now - t0) / 900); draw(from + (to - from) * easeInOut(k)); if (k < 1) requestAnimationFrame(step); }; setTimeout(function () { requestAnimationFrame(step); }, 250); }

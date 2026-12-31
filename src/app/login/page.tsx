@@ -1,12 +1,9 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 
-import { boardAt } from '../../lib/hinge';
-import { Foot, Head } from '../Chrome';
+import Pieces from '../Pieces';
+import { Foot, Head, Lines } from '../Chrome';
 import { ACCESS } from '../links';
-import './login.css';
-
-const TRI = boardAt(0), COLOURS = ['#F2B233', '#EFE6D6', '#E8613A', '#F0A7A1'];
 
 const NOTES: Record<string, string> = {
   link: 'That sign-in link has expired or was already used. Ask for a new one.',
@@ -28,32 +25,33 @@ export default function Login() {
   }
   return (
     <>
-    <Head />
-    <div className="bl g-cob">
-      <main className="wrap">
-        <div className="say">
-          <svg viewBox="-500 -578 1000 867" aria-hidden="true">{TRI.map((Q, i) => <polygon key={i} points={Q.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')} fill={COLOURS[i]} />)}</svg>
-          <h1>Sign in to Brand Advantage</h1>
-        </div>
-        <div className="form">
+      <a className="skip" href="#main">Skip to content</a>
+      <Head />
+      <main id="main" className="sm">
+        <section className="talk g-cob"><div className="wrap split-g">
+          <div>
+            <h1><Lines of={['Sign in to', 'Brand Advantage']} /></h1>
+            <p className="lead">We’ll email you a link to sign in, so there’s no password to remember.</p>
+            <div className="direct"><p>Don’t have access yet?</p><a href={ACCESS}>Request access</a></div>
+            <Pieces />
+          </div>
+          <div className="card">
             {state === 'sent' ? (
-              <p role="status" className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p>
+              <div role="status"><h2 className="cd-h">Check your inbox</h2><p className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p></div>
             ) : (
-              <>
-                <p className="lede">We’ll email you a link to sign in, so there’s no password to remember.</p>
-                <form onSubmit={send}>
-                  <label htmlFor="email">Work email</label>
+              <form className="fm" onSubmit={send}>
+                <div className="w">
+                  <label className="l" htmlFor="email">Work email</label>
                   <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  <button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
-                </form>
-              </>
+                </div>
+                <div className="fsub w"><button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button></div>
+              </form>
             )}
-            {note ? <p role="alert" className="note">{note}</p> : null}
-            <p className="small">Brand Advantage is in private beta. <a href={ACCESS}>Request access</a></p>
-        </div>
+            {note ? <p role="alert" className="out err">{note}</p> : null}
+          </div>
+        </div></section>
       </main>
-    </div>
-    <Foot />
+      <Foot />
     </>
   );
 }

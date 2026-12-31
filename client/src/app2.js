@@ -1,7 +1,7 @@
 /* ---------- shell ---------- */
-function btn(label, fn, o) { o = o || {}; return h('button', { type: 'button', class: 'b' + (o.line ? ' line' : '') + (o.s ? ' s' : '') + (o.on ? ' on' : ''), id: o.id, disabled: o.disabled, title: o.title, onclick: fn }, label, o.arrow ? h('span', { class: 'ar', 'aria-hidden': 'true' }, '→') : null); }
+function btn(label, fn, o) { o = o || {}; return h('button', { type: 'button', class: 'b' + (o.line ? ' line' : '') + (o.s ? ' s' : '') + (o.on ? ' on' : ''), id: o.id, disabled: o.disabled, title: o.title, onclick: fn }, label); }
 function chip(text, cls) { return h('span', { class: 'chip' + (cls ? ' ' + cls : '') }, text); }
-function head(kick, title, lede, cls) { if (head.off) return null; return h('div', { class: 'head' }, kick ? h('p', { class: 'kick' }, kick) : null, h('h2', { class: cls || 'h2' }, title), lede ? h('p', { class: 'lede' }, lede) : null); }
+function head(title, lede, cls) { if (head.off) return null; return h('div', { class: 'head' }, h('h2', { class: cls || 'h2' }, title), lede ? h('p', { class: 'lede' }, lede) : null); }
 function field(label, obj, key, o) {
   o = o || {}; var id = 'f-' + key + '-' + (o.id || obj.id || 'x'), input;
   if (o.options) { input = h('select', { id: id }, Object.keys(o.options).map(function (k) { return h('option', { value: k }, o.options[k]); })); }
@@ -33,13 +33,13 @@ function showSource(id) {
   var s = srcById(id), d = document.getElementById('dlg'); if (!s) return toast(id + ' is no longer in the evidence library.');
   d.textContent = '';
   add(d, [h('div', { class: 'in stack tight' },
-    h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { class: 'h3', id: 'dlg-t' }, s.id + ' · ' + bname(s.brandId)), btn('Close', function () { d.close(); }, { line: true, s: true })),
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { class: 'h3', id: 'dlg-t' }, s.id + ', ' + bname(s.brandId)), btn('Close', function () { d.close(); }, { line: true, s: true })),
     h('div', { class: 'src' }, h('div', { class: 'meta' }, chip(C.TYPES[s.type] || s.type), s.channel ? chip(s.channel) : null, s.volume ? chip(String(s.volume).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' searches a month') : null, stateChips(s)),
       s.title ? h('p', { class: 'label' }, s.title) : null, s.text ? h('p', { class: 'quote', style: 'white-space:pre-wrap' }, s.text.slice(0, 4000) + (s.text.length > 4000 ? ' …' : '')) : null,
       s.image ? h('img', { class: 'thumb', src: s.image, alt: s.visual || 'Uploaded image for ' + s.id }) : null,
       s.visual ? h('p', { class: 'vis' }, 'Visual note: ' + s.visual) : null, s.parseNote ? h('p', { class: 'small sub' }, s.parseNote) : null),
     h('div', { class: 'row' }, (s.obs || []).filter(function (o) { return o.status !== 'rejected'; }).map(function (o) { var t = tagById(o.tag); return chip(t ? t.name : o.tag); })),
-    h('p', { class: 'small sub' }, 'Captured ' + (s.capturedAt || 'date not recorded') + ' · ' + (RIGHTS[s.rights] || s.rights) + (s.hash ? ' · hash ' + s.hash.slice(0, 12) : '')))]);
+    h('p', { class: 'small sub' }, 'Captured ' + (s.capturedAt || 'date not recorded') + ', ' + (RIGHTS[s.rights] || s.rights) + (s.hash ? ', hash ' + s.hash.slice(0, 12) : '')))]);
   d.setAttribute('aria-labelledby', 'dlg-t'); d.showModal();
 }
 function gate(i) {
@@ -59,14 +59,14 @@ function viewHome() {
       h('div', null, h('h3', null, i.name || 'Untitled investigation'), h('p', { class: 'small' }, i.demo ? 'Demonstration with fictional data' : i.mode === 'preview' ? 'Intelligence preview' : 'Full brand investigation')),
       h('div', { class: 'inv-d' },
         h('p', null, h('strong', null, DECISIONS[i.decisionType]), i.objective ? h('br') : null, i.objective || null),
-        h('p', { class: 'small sub' }, [i.category, S.src[i.id] ? plural(n, 'unique asset') : null, 'updated ' + longDay(i.updatedAt)].filter(Boolean).join(' · ')),
+        h('p', { class: 'small sub' }, [i.category, S.src[i.id] ? plural(n, 'unique asset') : null, 'updated ' + longDay(i.updatedAt)].filter(Boolean).join(', ')),
         h('div', { class: 'row' }, chip(statusOf(i), i.report.approved ? 'ok' : ''), chip(i.report.approved ? 'Report v' + i.report.version + ' approved' : 'Report not approved'))),
       h('div', { class: 'row inv-a' }, btn('Open', function () { openInv(i.id, 'overview'); }, { id: 'open-' + i.id }),
         i.demo ? null : twoStep('Delete', 'Confirm delete', function () { Store.delInv(i, S.src[i.id] || []); S.invs = S.invs.filter(function (x) { return x !== i; }); delete S.src[i.id]; render(); })));
   };
   var storeLine = Store.mode === 'account' ? (window.BA_HOSTED ? 'Saved to your workspace, on every device you use.' : 'Your investigations are saved privately to your account and follow you across devices.') : Store.mode === 'browser' ? 'Account storage was not available in this view, so investigations are saved in this browser only.' : Store.mode === 'starting' ? 'Connecting to storage.' : 'Storage is unavailable in this view. Anything you create will be lost when you close the page.';
   return h('main', null,
-    h('section', { class: 'hero' }, h('div', { class: 'wrap' }, h('h1', null, 'Investigations'),
+    h('section', { class: 'hero' }, h('div', { class: 'plane g-per', 'aria-hidden': 'true' }), pieces(0.4), h('div', { class: 'wrap' }, h('h1', null, 'Investigations'),
       h('p', { class: 'lede' }, 'When everyone can do more, what makes you worth choosing?'),
       h('div', { class: 'row' }, btn('New investigation', function () { var i = blankInv(); S.invs.push(i); S.src[i.id] = []; S.cur = i.id; resetUi(); log('Investigation created', ''); save(); go('brief'); }, { id: 'new-inv', disabled: Store.mode === 'starting' }), h('span', { class: 'small' }, storeLine)))),
     h('div', { class: 'wrap band stack' },
@@ -87,21 +87,21 @@ function viewSetup(i) {
     return h('div', { class: 'form', style: 'align-items:end' },
       field(b.role === 'subject' ? 'Subject brand' : 'Comparator', b, 'name', { id: b.id, after: function () { if (b.role === 'subject') i.name = b.name; save(); }, rerender: b.role === 'subject' }),
       b.role === 'subject' ? h('p', { class: 'small sub' }, 'The brand under investigation.') : field('Role', b, 'role', { id: b.id, options: { direct: ROLES.direct, substitute: ROLES.substitute, aspirational: ROLES.aspirational }, after: function () { evidenceChanged('Comparator role changed'); }, rerender: true }),
-      b.role === 'subject' ? null : field('Why it belongs in the set', b, 'note', { id: b.id, wide: true }),
+      b.role === 'subject' ? null : field('Why it belongs in the set', b, 'note', { id: b.id, wide: true, area: true, rows: 1 }),
       b.role === 'subject' ? null : h('div', { class: 'row wide' },
         h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'ap-' + b.id, checked: b.approved !== false, onchange: function (e) { b.approved = e.target.checked; log(b.approved ? 'Comparator approved' : 'Comparator approval removed', b.name); evidenceChanged('Comparison set changed'); render(); } }), 'Approved for this investigation'),
         b.origin === 'claude' ? chip('Suggested by AI, unverified', 'warn') : null, b.role !== 'direct' ? chip('Adjacent: kept out of the direct benchmark') : null,
         twoStep('Remove', n ? 'It has ' + plural(n, 'source') + ': remove those first' : 'Confirm remove', function () { if (n) return; i.brands = i.brands.filter(function (x) { return x !== b; }); log('Comparator removed', b.name); save(); render(); })));
   };
   return h('div', { class: 'stack' },
-    head('Stage 1 of 5', 'Brief', 'Start with the decision your business has to make, and who you’re up against.'),
+    head('Brief', 'Start with the decision your business has to make, and who you’re up against.'),
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'The decision'),
       h('div', { class: 'form' },
-        field('Brand under investigation', sub, 'name', { id: 'subject', after: function () { i.name = sub.name; save(); }, rerender: true }), field('Category', i, 'category', { rerender: true }),
+        field('Brand under investigation', sub, 'name', { id: 'subject', after: function () { i.name = sub.name; save(); }, rerender: true, wide: true }), field('Category', i, 'category', { rerender: true, wide: true }),
         field('Decision the business faces', i, 'decisionType', { options: DECISIONS, rerender: true, wide: true }),
         field('Business objective', i, 'objective', { area: true, wide: true, ph: 'What is the business trying to achieve?', rerender: true })),
       h('details', null, h('summary', null, 'Scope: market, dates, success and exclusions'), h('div', { class: 'form', style: 'margin-top:8px' },
-        field('Mode', i, 'mode', { options: { full: 'Full brand investigation', preview: 'Intelligence preview (public data, 1 to 3 findings)' } }), field('Brand website', i, 'url', { type: 'url', hint: 'kept as a reference' }),
+        field('Mode', i, 'mode', { options: { full: 'Full brand investigation', preview: 'Intelligence preview (public data, 1 to 3 findings)' } }), field('Brand website', i, 'url', { type: 'url', hint: 'for reference' }),
         field('What success would look like', i, 'success', { area: true, rows: 2 }), field('Explicitly out of scope', i, 'outOfScope', { area: true, rows: 2 }),
         field('Geography', i, 'geography'), field('Language', i, 'language'),
         field('Evidence window from', i, 'periodFrom', { type: 'date' }), field('Evidence window to', i, 'periodTo', { type: 'date' })))),
@@ -118,7 +118,7 @@ function viewSetup(i) {
 function viewEvidence(i) {
   var all = sources(), U = S.ui, uniq = all.filter(C.unique), uncoded = uniq.filter(function (s) { return !C.coded(s); });
   var named = i.brands.filter(function (b) { return b.name; });
-  if (!named.length) return h('div', { class: 'stack' }, head('Evidence', 'Name the subject brand first'), h('div', null, btn('Go to the brief', function () { go('setup'); }, { arrow: true })));
+  if (!named.length) return h('div', { class: 'stack' }, h('p', null, 'Name the brand you’re investigating before you add its evidence.'), h('div', null, btn('Go to the brief', function () { go('setup'); }, { arrow: true })));
   var A = U.add || (U.add = { brandId: named[0].id, type: 'ad', channel: '', rights: 'public-link', capturedAt: day(now()) });
   if (!brand(A.brandId)) A.brandId = named[0].id;
   var val = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -211,7 +211,7 @@ function sourceRow(s) {
         s.type === 'review' ? field('Review sentiment', s, 'sentiment', { id: s.id, options: { '': 'Not recorded', positive: 'Positive', negative: 'Negative', mixed: 'Mixed' }, after: function () { saveSrc(s); } }) : null,
         field('Rights and access', s, 'rights', { id: s.id, options: RIGHTS, after: function () { saveSrc(s); } })),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'ex-' + s.id, checked: s.excluded, onchange: function (e) { s.excluded = e.target.checked; log(s.excluded ? 'Source excluded' : 'Source included', s.id); saveSrc(s); evidenceChanged('Exclusion changed'); S.ui.openSrc = s.id; render(); } }), 'Exclude from analysis (it stays in the register and is listed as an exclusion)'),
-      h('p', { class: 'small sub' }, 'Captured ' + (s.capturedAt || 'date not recorded') + (s.url ? ' · ' + s.url : '') + (s.fileName ? ' · ' + s.fileName : '') + ' · added by ' + s.origin + (s.hash ? ' · hash ' + s.hash.slice(0, 12) : '') + (s.coded ? ' · codebook v' + s.coded.version : '')),
+      h('p', { class: 'small sub' }, 'Captured ' + (s.capturedAt || 'date not recorded') + (s.url ? ', ' + s.url : '') + (s.fileName ? ', ' + s.fileName : '') + ', added by ' + s.origin + (s.hash ? ', hash ' + s.hash.slice(0, 12) : '') + (s.coded ? ', codebook v' + s.coded.version : '')),
       h('div', { class: 'row' }, s.image && C.usable(s) ? btn('Describe this image with AI', function () { describeImage(s); }, { s: true, line: true, disabled: !S.ai }) : null,
         twoStep('Delete source', 'Confirm delete', function () { S.src[S.cur] = sources().filter(function (x) { return x !== s; }); Store.delSrc(s); log('Source deleted', s.id); evidenceChanged('Source deleted'); render(); })))]);
   };
@@ -242,13 +242,13 @@ function viewCoverage(i) {
   };
   var needNote = gaps.length || uncoded || thin.length;
   return h('div', { class: 'stack' },
-    head('Coverage', 'What was collected, what is missing and what was left out', 'Missing evidence is shown as missing. It is never counted as zero activity.'),
+    head('What was collected, what is missing and what was left out', 'Missing evidence is shown as missing. It is never counted as zero activity.'),
     h('div', { class: 'card stack tight' },
       h('div', { class: 'scroll' }, h('table', null, h('caption', { class: 'vh' }, 'Unique usable assets by brand and source type'),
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Brand'), types.map(function (t) { return h('th', { scope: 'col' }, C.TYPES[t]); }), h('th', { scope: 'col', class: 'num' }, 'Unique'), h('th', { scope: 'col', class: 'num' }, 'Duplicates'), h('th', { scope: 'col', class: 'num' }, 'Not analysed'), h('th', { scope: 'col', class: 'num' }, 'Not coded'))),
         h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', { scope: 'row' }, r.brand.name, h('br'), h('span', { class: 'small sub', style: 'font-weight:400' }, ROLES[r.brand.role] + (r.brand.approved === false ? ', not approved' : ''))), types.map(function (t) { return cell(r, t); }), h('td', { class: 'num' }, r.unique), h('td', { class: 'num' }, r.dup), h('td', { class: 'num' }, r.failed), h('td', { class: 'num' }, r.uncoded)); })))),
       h('p', { class: 'small sub' }, 'Duplicates and close variants count once, and nothing is weighted by media spend.')),
-    problems.length ? h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Failures and exclusions'), h('div', { class: 'rows small' }, problems.map(function (s) { return h('div', { class: 'row' }, srcChip(s.id), h('span', null, bname(s.brandId) + ' · ' + (s.fileName || s.title || C.TYPES[s.type]) + ' · ' + (s.excluded ? 'Excluded by a strategist' : s.parseNote || 'Not analysed'))); }))) : null,
+    problems.length ? h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, 'Failures and exclusions'), h('div', { class: 'rows small' }, problems.map(function (s) { return h('div', { class: 'row' }, srcChip(s.id), h('span', null, bname(s.brandId) + ': ' + (s.fileName || s.title || C.TYPES[s.type]) + '. ' + (s.excluded ? 'Excluded by a strategist' : s.parseNote || 'Not analysed'))); }))) : null,
     h('div', { class: 'card stack tight' }, h('h3', { class: 'h3' }, i.manifest.approved ? 'Manifest approved' : 'Approve the evidence'),
       gaps.length ? h('div', { class: 'note warn' }, h('p', { class: 'label' }, plural(gaps.length, 'gap') + ' against what was expected'), h('p', { class: 'small' }, gaps.join('; ') + '. Collect it, or mark it unavailable if it does not exist or cannot be accessed.')) : h('p', { class: 'note' }, 'No gaps against expected advertising and website evidence.'),
       thin.length ? h('p', { class: 'note warn small' }, thin.join(', ') + (thin.length === 1 ? ' has' : ' have') + ' fewer than ' + cfg().minBrandAssets + ' unique assets and will be left out of category presence rather than counted as not using a theme.') : null,

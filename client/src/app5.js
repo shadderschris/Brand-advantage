@@ -57,7 +57,7 @@ function readPanel(i, list) {
   return h('div', { class: 'stack', id: 'read' },
     i.read && (i.read.answer || i.read.by) ? h('div', { class: 'answer' },
       S.ui.editAnswer ? field('The short answer', i.read, 'answer', { id: 'read', area: true, rows: 5, after: function () { i.read.by = ''; i.report.approved = false; save(); } }) : h('p', { class: 'big', id: 'answer-text' }, i.read.answer || 'Not written yet.'),
-      h('p', { class: 'label' }, 'The short answer'),
+      S.ui.editAnswer ? null : h('p', { class: 'label' }, 'The short answer'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'link', style: 'color:inherit', id: 'edit-answer', onclick: function () { S.ui.editAnswer = !S.ui.editAnswer; render(); } }, S.ui.editAnswer ? 'Done' : 'Edit'),
         i.read.by === 'demo' ? h('span', { class: 'small' }, 'Written by hand for the demonstration, with counts taken from the engine.') : i.read.by === 'claude' ? h('span', { class: 'small' }, 'Drafted by AI. It is yours to change.') : null)) : null,
     h('div', { class: 'stack tight' }, live.map(function (f, k) {

@@ -9,7 +9,7 @@ function field(label, obj, key, o) {
   else input = h('input', { id: id, type: o.type || 'text', placeholder: o.ph, step: o.step, min: o.min, max: o.max });
   input.value = obj[key] == null ? '' : obj[key];
   input.addEventListener('change', function () { obj[key] = o.type === 'number' ? Number(input.value) : input.value; if (o.after) o.after(); else save(); if (o.rerender) render(); });
-  return h('label', { class: 'f' + (o.wide ? ' wide' : ''), for: id }, h('span', null, label, o.hint ? h('span', { class: 'h' }, ' ' + o.hint) : null), input);
+  return h('label', { class: 'f' + (o.wide ? ' wide' : ''), for: id }, h('span', null, label, o.hint ? ' ' : null, o.hint ? h('span', { class: 'h' }, o.hint) : null), input);
 }
 function twoStep(label, confirmLabel, fn, o) {
   var b = btn(label, function () { if (b.dataset.armed) return fn(); b.dataset.armed = '1'; b.firstChild.textContent = confirmLabel; setTimeout(function () { delete b.dataset.armed; if (b.firstChild) b.firstChild.textContent = label; }, 4000); }, Object.assign({ line: true, s: true }, o || {}));

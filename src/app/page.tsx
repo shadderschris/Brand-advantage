@@ -1,5 +1,5 @@
 import Motion from './Motion';
-import Pieces, { Piece } from './Pieces';
+import Pieces from './Pieces';
 import { Foot, Head, Lines } from './Chrome';
 import { ACCESS, ASSESSMENT, CONTACT } from './links';
 import { boardAt } from '../lib/hinge';
@@ -12,9 +12,9 @@ export const metadata = {
 const YOUR_OTHER = CONTACT + '?topic=your-other';
 
 const VALUES = [
-  ['Choice', 'Why customers pick you when there are cheaper or better known alternatives.', 'g-cob'],
-  ['Price', 'How much more they’ll pay for you, and what makes it feel worth it.', 'g-ros'],
-  ['Permission', 'What else they’d happily buy from you, given what you’re already known for.', 'g-saf'],
+  ['Choice', 'Why customers pick you when there are cheaper or better known alternatives.'],
+  ['Price', 'How much more they’ll pay for you, and what makes it feel worth it.'],
+  ['Permission', 'What else they’d happily buy from you, given what you’re already known for.'],
 ];
 const STEPS = [
   ['Define your market', 'Set out the decision you’re facing and the competitors you’re up against.'],
@@ -23,11 +23,11 @@ const STEPS = [
   ['Identify opportunities', 'Find the ground your brand could own, with the evidence behind it.'],
   ['Decide what to do next', 'Turn the best opportunities into briefs your teams can act on.'],
 ];
-const SCHOOLS: [string, string, string, number, string][] = [
-  ['Distinctiveness', 'How easily do people recognise you?', 'g-cob', 0, 'var(--saf)'],
-  ['Meaningful difference', 'What makes you worth choosing over the alternatives?', 'g-saf', 3, 'var(--cob)'],
-  ['Behavioural science', 'Where could choosing you be easier?', 'g-ink', 2, 'var(--saf)'],
-  ['Long and short', 'Are you building future demand as well as today’s sales?', 'g-ros', 1, 'var(--cob)'],
+const SCHOOLS = [
+  ['Distinctiveness', 'How easily do people recognise you?'],
+  ['Meaningful difference', 'What makes you worth choosing over the alternatives?'],
+  ['Behavioural science', 'Where could choosing you be easier?'],
+  ['Long and short', 'Are you building future demand as well as today’s sales?'],
 ];
 
 const DIM = ['#34314F', '#2B2842', '#3C3959', '#312E4A'], LIT = ['var(--saf)', 'var(--bone)', 'var(--per)', 'var(--ros)'];
@@ -53,6 +53,13 @@ function Same() {
     </svg>
   );
 }
+
+/** How many out of how many, one mark each. */
+const Tally = ({ n, of }: { n: number; of: number }) => (
+  <svg className="tally" viewBox={`0 0 ${of * 1.3 - 0.3} 1`} style={{ ['--n' as string]: of }} aria-hidden="true">
+    {Array.from({ length: of }, (_, i) => <rect key={i} x={i * 1.3} width="1" height="1" className={i < n ? 'on' : undefined} />)}
+  </svg>
+);
 
 export default function Home() {
   return (
@@ -81,11 +88,13 @@ export default function Home() {
           </div>
         </div></section>
 
-        <section className="sec g-bone"><div className="wrap">
-          <h2><Lines of={['A strong brand makes a business', 'worth more than what it sells']} /></h2>
-          <div className="cards level">{VALUES.map(([t, d, g]) => <article key={t} className={g}><h3>{t}</h3><p>{d}</p></article>)}</div>
-          <div className="acts"><a className="go" href={ASSESSMENT}>Take the free Brand Value Assessment</a></div>
-        </div></section>
+        <section className="sec worth g-bone">
+          <div className="wrap">
+            <h2><Lines of={['A strong brand makes a business', 'worth more than what it sells']} /></h2>
+            <div className="acts"><a className="go" href={ASSESSMENT}>Take the free Brand Value Assessment</a></div>
+            <ul className="rise">{VALUES.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+          </div>
+        </section>
 
         <section className="sec split walk g-paper" id="how"><div className="wrap">
           <div className="stick">
@@ -103,27 +112,30 @@ export default function Home() {
               <p className="note">Illustrative example, using a fictional software company</p>
             </div>
           </div>
-          <div className="wrap"><div className="two level">
-            <article className="g-cob">
+          <div className="wrap proof">
+            <figure><figcaption>What customers say</figcaption><blockquote>“Support is the reason we renewed. A real person who knows finance, not a ticket queue.”</blockquote></figure>
+            <div>
               <p className="sub">What we found</p>
               <h3><Lines of={['Customers renew for the accountant,', 'and the advertising leaves her out']} /></h3>
-              <div className="d"><h4>What customers say</h4><p>“Support is the reason we renewed. A real person who knows finance, not a ticket queue.”</p></div>
-              <div className="d"><h4>The evidence</h4><p>5 of 8 reviews credit the specialists. 1 of 15 adverts mentions them.</p></div>
-            </article>
-            <article className="g-paper">
+              <Tally n={5} of={8} /><p>5 of 8 reviews credit the specialists.</p>
+              <Tally n={1} of={15} /><p>1 of 15 adverts mentions them.</p>
+            </div>
+            <div>
               <p className="sub">What we’d do</p>
               <h3><Lines of={['Lead with the named specialist, and', 'prove it with named customers']} /></h3>
-              <div className="d"><h4>The commercial opportunity</h4><p>A reason to choose the company that none of its competitors is advertising.</p></div>
-              <div className="d"><h4>What would prove it wrong</h4><p>Buyers who read “comes with an expert” as “needs an expert”.</p></div>
-            </article>
-          </div></div>
+              <h4>The commercial opportunity</h4><p>A reason to choose the company that none of its competitors is advertising.</p>
+              <h4>What would prove it wrong</h4><p>Buyers who read “comes with an expert” as “needs an expert”.</p>
+            </div>
+          </div>
         </section>
 
-        <section className="sec split g-paper"><div className="wrap">
-          <h2><Lines of={['Built on decades of', 'marketing science']} /></h2>
-          <div className="t"><p className="lead">The experts disagree about what makes brands grow, so Brand Advantage reads your market through four schools of thought.</p></div>
-        </div></section>
-        <ul className="briefs schools">{SCHOOLS.map(([n, q, g, i, fill]) => <li key={n} className={g}><h3>{n}</h3><p>{q}</p><Piece n={i} fill={fill} /></li>)}</ul>
+        <section className="sec g-saf">
+          <div className="wrap split-g">
+            <h2><Lines of={['Built on decades of', 'marketing science']} /></h2>
+            <div className="t"><p className="lead">The experts disagree about what makes brands grow, so Brand Advantage reads your market through four schools of thought.</p></div>
+          </div>
+          <ul className="wrap asks">{SCHOOLS.map(([n, q]) => <li key={n}><p>{q}</p><h3>{n}</h3></li>)}</ul>
+        </section>
 
         <picture className="photo">
           <source media="(max-width:860px)" srcSet="/brand/eclipse-phone.jpg" width={1440} height={960} />

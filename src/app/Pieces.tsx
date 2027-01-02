@@ -13,10 +13,3 @@ export default function Pieces({ to = 0, from = to, colours = DEFAULT, cls = '',
     </svg>
   );
 }
-
-/** One piece on its own, cropped by the edge of whatever holds it. */
-export function Piece({ n, t = 1, fill }: { n: number; t?: number; fill: string }) {
-  const Q = boardAt(t)[n].map((p) => [p[0] / 1000, p[1] / 1000]);
-  const x0 = Math.min(...Q.map((p) => p[0])), x1 = Math.max(...Q.map((p) => p[0])), y0 = Math.min(...Q.map((p) => p[1])), y1 = Math.max(...Q.map((p) => p[1]));
-  return <svg viewBox={[x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(4)).join(' ')} aria-hidden="true"><polygon points={Q.map((p) => p[0].toFixed(4) + ',' + p[1].toFixed(4)).join(' ')} style={{ fill }} /></svg>;
-}

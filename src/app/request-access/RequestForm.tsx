@@ -55,27 +55,25 @@ export default function RequestForm() {
       <a className="skip" href="#main">Skip to content</a>
       <Head />
       <main id="main" className="sm">
-        <section className="talk ra g-cob"><div className="wrap split-g">
-          <div>
-            <h1 ref={done} tabIndex={-1}>{sent ? <Lines of={['We have', 'your request']} /> : <Lines of={['Request access to', 'Brand Advantage']} />}</h1>
-            <p className="lead">{sent ? 'Thank you for telling us what you need to decide.' : 'Tell us which brand you’d like to look at and what you need to decide. We’ll be in touch about access.'}</p>
-            {sent ? null : <div className="direct"><p>Already have access?</p><a href="/login">Sign in</a></div>}
-            <Pieces />
-          </div>
-          <div className="card">
-            {sent ? (
-              <div role="status">
-                <h2 className="cd-h">Thank you, {sent.name}</h2>
-                <p className="sent">We’ll be in touch at {sent.email} about access for {sent.brand}.</p>
-                <div className="acts"><a className="btn" href="/">Back to Brand Advantage</a></div>
-              </div>
-            ) : (
-              <form className="fm" ref={form} onSubmit={send} onChange={clear} noValidate>
+        <section className="talk ra g-cob"><div className="wrap">
+          <h1 ref={done} tabIndex={-1}>{sent ? <Lines of={['We have', 'your request']} /> : <Lines of={['Request access to', 'Brand Advantage']} />}</h1>
+          <p className="lead">{sent ? 'Thank you for telling us what you need to decide.' : 'Tell us which brand you’d like to look at and what you need to decide. We’ll be in touch about access.'}</p>
+        </div><Pieces to={.42} cls="big" /></section>
+        <section className="write g-bone"><div className="wrap">
+          {sent ? (
+            <div role="status">
+              <h2 className="cd-h">Thank you, {sent.name}</h2>
+              <p className="sent">We’ll be in touch at {sent.email} about access for {sent.brand}.</p>
+              <div className="acts"><a className="btn" href="/">Back to Brand Advantage</a></div>
+            </div>
+          ) : (
+            <form className="fm" ref={form} onSubmit={send} onChange={clear} noValidate>
+              <div className="lines">
                 {input('name', 'Your name', { type: 'text', autoComplete: 'name', required: true })}
                 {input('email', 'Work email', { type: 'email', autoComplete: 'email', required: true })}
                 {input('brand', 'Brand to look at', { type: 'text', autoComplete: 'organization', required: true })}
                 {input('website', 'Its website', { type: 'text', inputMode: 'url', autoComplete: 'url', autoCapitalize: 'none', placeholder: 'company.com', required: true })}
-                <div className="fd w">
+                <div className="fd">
                   <label className="l" htmlFor="ra-decision">What do you need to decide?</label>
                   <select id="ra-decision" name="decision" defaultValue="" required aria-invalid={errs.decision ? true : undefined} aria-describedby={errs.decision ? 'e-decision' : undefined}>
                     <option value="" disabled>Choose one</option>
@@ -83,17 +81,23 @@ export default function RequestForm() {
                   </select>
                   {errs.decision ? <span className="er" id="e-decision">{errs.decision}</span> : null}
                 </div>
-                <div className="fd w">
+                <div className="fd">
                   <label className="l" htmlFor="ra-competitors">Who do you lose customers to? <i>(optional)</i></label>
                   <input id="ra-competitors" name="competitors" type="text" autoComplete="off" />
                 </div>
-                <input className="hp" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                <div className="fsub w"><button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Request access'}</button><p className="small">Brand Advantage is in private beta.</p></div>
-                {state === 'failed' ? <p role="alert" className="out err w">Sorry, your request didn’t send, and nothing has reached us. Please try again in a moment.</p> : null}
-                <p className="small w">We’ll only use these details to respond to your request. See our <a href={PRIVACY}>privacy policy</a>.</p>
-              </form>
-            )}
-          </div>
+              </div>
+              <input className="hp" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <div className="fin">
+                <div className="direct"><p>Already have access?</p><a href="/login">Sign in</a></div>
+                <div className="go1">
+                  <button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Request access'}</button>
+                  {state === 'failed' ? <p role="alert" className="out err">Sorry, your request didn’t send, and nothing has reached us. Please try again in a moment.</p> : null}
+                  <p className="small">Brand Advantage is in private beta.</p>
+                  <p className="small">We’ll only use these details to respond to your request. See our <a href={PRIVACY}>privacy policy</a>.</p>
+                </div>
+              </div>
+            </form>
+          )}
         </div></section>
       </main>
       <Foot />

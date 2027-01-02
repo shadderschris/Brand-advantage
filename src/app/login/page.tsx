@@ -28,28 +28,25 @@ export default function Login() {
       <a className="skip" href="#main">Skip to content</a>
       <Head />
       <main id="main" className="sm">
-        <section className="talk g-cob"><div className="wrap split-g">
-          <div>
-            <h1><Lines of={['Sign in to', 'Brand Advantage']} /></h1>
-            <p className="lead">We’ll email you a link to sign in, so there’s no password to remember.</p>
-            <div className="direct"><p>Don’t have access yet?</p><a href={ACCESS}>Request access</a></div>
-            <Pieces />
-          </div>
-          <div className="card">
-            {state === 'sent' ? (
-              <div role="status"><h2 className="cd-h">Check your inbox</h2><p className="sent">If that address has access, a sign-in link is on its way. It works once, on this device.</p></div>
-            ) : (
+        <section className="talk in g-cob"><div className="wrap">
+          <h1><Lines of={state === 'sent' ? ['Check', 'your inbox'] : ['Sign in to', 'Brand Advantage']} /></h1>
+          {state === 'sent' ? (
+            <p className="lead" role="status">If that address has access, a sign-in link is on its way. It works once, on this device.</p>
+          ) : (
+            <>
+              <p className="lead">We’ll email you a link to sign in, so there’s no password to remember.</p>
               <form className="fm" onSubmit={send}>
-                <div className="w">
+                <div className="fd">
                   <label className="l" htmlFor="email">Work email</label>
                   <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
-                <div className="fsub w"><button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button></div>
+                {note ? <p role="alert" className="out err">{note}</p> : null}
+                <button className="btn" type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending' : 'Email me a sign-in link'}</button>
               </form>
-            )}
-            {note ? <p role="alert" className="out err">{note}</p> : null}
-          </div>
-        </div></section>
+            </>
+          )}
+          <div className="direct"><p>Don’t have access yet?</p><a href={ACCESS}>Request access</a></div>
+        </div><Pieces to={.62} cls="big" /></section>
       </main>
       <Foot />
     </>
